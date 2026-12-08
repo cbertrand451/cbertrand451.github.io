@@ -563,3 +563,9 @@ User requested shelf-support, simpler frontal Alma Mater, symmetrical book/tasse
 
 ## Book tassel and gentle ambient navigation motion
 Latest user pass: short two-layer hook-over tassel, centered vertical Education spine title, scattered crumpled paper beside sheets, independently pulsing drawer glows and 5px card bob, consistent teal pipe top, centered flamingo and symmetrical drum impact splash. See docs/design-ideas/019-book-cabinet-motion-and-water-impact.md. Hero unchanged.
+
+## Data Science book and layered splash
+Spine now reads Data Science for Dummies, centered vertically. Larger simpler splash v02 renders behind drums plus foreground foam; claw rotates upward with arm partly hidden. See docs/design-ideas/020-data-science-book-and-layered-splash.md.
+
+## Clean project diagrams and corrected shelf supports
+Three SVG card diagrams rebuilt with closed panel/node boundaries and clean connectors. Hero v10 desktop/mobile uses one shelf post at each end, continuous to desktop; duplicate inner right post removed. Only source monitor registration constants updated; approved scrolling preserved. See docs/design-ideas/021-clean-card-graphics-and-single-shelf-posts.md.

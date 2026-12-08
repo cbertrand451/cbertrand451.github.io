@@ -1,0 +1,5 @@
+# Built-in image edit prompt
+
+Input: assets/art/extras-splash-v01.png (edit target).
+
+Use case: precise-object-edit. Edit the supplied pixel-water impact splash into a SIMPLER, BOLDER, TALLER pixel-art water splash sprite for a retro portfolio. Keep the approximately symmetric impact composition, dark navy shadows, teal/cyan water, white foam and genuine transparent background. No drum or other object. Reduce detail substantially: broad flat clusters, only 5-6 colors, clearly stepped pixel contours, fewer small droplets, no thin noisy details or blue fringes. Two upward/outward splash wings flank a wide EMPTY central space for a drum to be composited in front; wings rise higher than before. Across the bottom a LOW curved foam and ripple strip will be used as a separately layered foreground. Fit the art tightly in a landscape canvas about 3:2, with only 4% transparent padding, no huge blank area above the highest droplet. Fully transparent background. No text, no glow, no scenery, no floor, no drum. Final reads as water erupting around the bottom of a dropped cylindrical drum; not an ocean wave.

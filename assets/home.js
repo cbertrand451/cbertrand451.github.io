@@ -14,7 +14,7 @@
     const ratio = art.naturalWidth && art.naturalHeight ? art.naturalWidth/art.naturalHeight : 16/9;
     const renderedHeight = scene.clientWidth/ratio;
     const mobile = art.currentSrc.includes('desk-shadow-mobile');
-    const display = mobile ? {x:.482072,y:.406654,width:.65} : {x:.5,y:.428253,width:.56};
+    const display = mobile ? {x:.481408,y:.403064,width:.63745} : {x:.5,y:.428699,width:.555635};
     // Move the artwork to the stationary heading, never the heading to the artwork.
     const sceneTop = innerHeight*.5-renderedHeight*display.y;
     scene.style.top = `${sceneTop}px`;
