@@ -1,0 +1,34 @@
+/* Shared animated height profile; all hero rules remain in their approved files. */
+.portfolio .bell-nav{isolation:isolate;gap:12px;padding:0;height:clamp(300px,40vh,410px);min-height:300px;margin:100px auto 94px}
+.portfolio .bell-line{inset:0;width:100%;height:100%;z-index:1;opacity:1!important;transition:none}
+.portfolio .bell-line path{stroke:#e1e2dc;stroke-width:5;stroke-linejoin:miter;stroke-linecap:butt}
+.portfolio .bar,.portfolio .bar:is(:hover,:focus-visible,.is-preview,.is-active){flex:1;z-index:2;transition:none;outline-offset:8px}
+.portfolio .bar-face,.portfolio .bar:is(:hover,:focus-visible,.is-preview,.is-active) .bar-face{height:var(--level,44%);border:2px solid #8a9089;background:linear-gradient(90deg,#424640,#61665f 48%,#3b403a);box-shadow:inset 3px 0 #ffffff0c,inset -4px 0 #0005;transition:background .4s,border-color .4s,transform .4s;overflow:visible}
+.portfolio .bar:not(.is-active) :is(.bar-title,.bar-arrow,.pixel-emblem,.drawers,.section-art){opacity:0!important}
+.portfolio .bar .bar-caption{color:#c4c9c0!important;font-size:clamp(13px,1.3vw,16px)}
+.portfolio .bar.is-active{z-index:5}
+.portfolio .bar.is-active .bar-face{border-color:var(--accent);background:linear-gradient(color-mix(in srgb,var(--accent) 55%,#111),color-mix(in srgb,var(--accent) 27%,#111));transform:scaleX(1.035)}
+.portfolio .bar.is-active :is(.bar-title,.bar-arrow,.pixel-emblem,.drawers,.section-art){opacity:1}
+.portfolio .bar.is-active .bar-caption{color:var(--accent)!important}
+.portfolio .bar-title{font-size:clamp(21px,2.6vw,34px);left:12px;bottom:16px;z-index:5}
+.portfolio .drawers{opacity:0;inset:22px 12px 14px}
+.portfolio .projects.is-active .bar-face{background:#77747c}
+.portfolio .section-art{position:absolute;pointer-events:none;width:clamp(190px,24vw,290px);height:auto;right:-28%;top:-11%;z-index:4;image-rendering:pixelated;opacity:0;transform:translate3d(0,32px,0) scale(.88);transform-origin:45% 85%;transition:opacity .3s,transform .65s cubic-bezier(.22,.8,.25,1)}
+.portfolio .bar.is-active .section-art{transform:translate3d(0,-10px,0) scale(1)}
+.portfolio .bar.is-active .pixel-emblem{transform:translateY(0)}
+/* Hollow pixel pipe with a visibly open rim. */
+.portfolio .skills.is-active .bar-face{background:linear-gradient(90deg,#0b5048 0 10%,#278e76 10% 22%,#57c9a6 22% 30%,#22846f 30% 70%,#125d50 70% 88%,#083f37 88%);border-color:#78d5b5;box-shadow:inset 4px 0 #97ebbd55,inset -5px 0 #0005}
+.portfolio .skills .bar-face:before{content:'';position:absolute;left:-8px;right:-8px;top:-12px;height:26px;border:3px solid #74caa9;background:linear-gradient(#031d19 0 40%,#0c3930 40% 57%,#48b38e 57% 72%,#176951 72%);box-shadow:0 5px #062d25;opacity:0;transition:opacity .3s}
+.portfolio .skills.is-active .bar-face:before{opacity:1}
+@media(max-width:700px){
+  .portfolio .bell-nav{height:290px;min-height:290px;gap:7px;margin:100px auto 145px}
+  .portfolio .bar .bar-caption{font-size:12px}
+  .portfolio .bar-title{font-size:19px;left:7px;bottom:12px}
+  .portfolio .section-art{width:175px;right:-54%;top:-10%}
+  .portfolio .skills.is-active .section-art{right:-40%}
+  .portfolio .drawers{inset:18px 5px 10px}
+  .portfolio .skills .bar-face:before{left:-4px;right:-4px;height:22px;top:-10px;border-width:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio :is(.bar,.bar-face,.bar-title,.bar-caption,.section-art,.pixel-emblem,.drawers,.bell-line),.portfolio .bar-face:before{transition:none!important}
+}

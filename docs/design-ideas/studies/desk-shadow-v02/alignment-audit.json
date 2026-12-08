@@ -1,0 +1,62 @@
+[
+  {
+    "displayWidth": 708,
+    "opacity": "1",
+    "overflow": false,
+    "size": [
+      1280,
+      800
+    ],
+    "textWidth": 541,
+    "xError": 0,
+    "yError": 0.04
+  },
+  {
+    "displayWidth": 422,
+    "opacity": "1",
+    "overflow": false,
+    "size": [
+      768,
+      1024
+    ],
+    "textWidth": 324,
+    "xError": 0,
+    "yError": 0.04
+  },
+  {
+    "displayWidth": 244,
+    "opacity": "1",
+    "overflow": false,
+    "size": [
+      390,
+      844
+    ],
+    "textWidth": 214,
+    "xError": 0,
+    "yError": -0.13
+  },
+  {
+    "displayWidth": 198,
+    "opacity": "1",
+    "overflow": false,
+    "size": [
+      320,
+      700
+    ],
+    "textWidth": 174,
+    "xError": 0,
+    "yError": 0.13
+  },
+  {
+    "displayWidth": 1067,
+    "opacity": "1",
+    "overflow": false,
+    "size": [
+      1920,
+      1080
+    ],
+    "textWidth": 719,
+    "xError": 0,
+    "yError": 0.04
+  }
+]

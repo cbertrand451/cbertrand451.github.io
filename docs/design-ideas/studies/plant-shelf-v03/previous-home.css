@@ -1,0 +1,46 @@
+/* Shelf-first homepage. Ordinary flow scrolling; no camera or monitor. */
+.plant-home{background:#000;overflow-x:clip}
+html{scroll-behavior:smooth}
+.plant-hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;position:relative;padding-bottom:55px;overflow:clip}
+.shelf-scene{width:100%;height:calc(100vw / 3);max-height:610px;position:relative;flex:none;margin-top:-2px}
+.shelf-art{position:absolute;left:50%;top:0;transform:translateX(-50%);width:100%;height:auto;overflow:visible;image-rendering:pixelated}
+.shelf-art image{image-rendering:pixelated}
+.vine-sway{transform-box:view-box;animation:vine-sway 9s ease-in-out infinite;transform-origin:330px 415px}
+.vines-middle{transform-origin:900px 415px;animation-duration:11s;animation-delay:-4s}
+.vines-right{transform-origin:1710px 415px;animation-duration:10s;animation-delay:-2s;animation-direction:reverse}
+@keyframes vine-sway{0%,100%{transform:rotate(-.3deg) translateY(0)}50%{transform:rotate(.3deg) translateY(1px)}}
+.plant-hero h1{font-size:clamp(56px,8.2vw,140px);line-height:1.08;font-weight:600;letter-spacing:-.055em;margin:clamp(35px,4vw,80px) 24px 40px;text-align:center;color:#eeeFE7;text-shadow:0 3px #aeb5a5,0 6px #535e4d,0 10px #1f2b1d}
+.hero-explore{font-size:28px;color:#a6b49b;margin-top:auto;padding:16px 32px;line-height:1}
+.hero-explore:hover{color:#fff}
+.portfolio{--detail-opacity:1;max-width:1280px;margin:0 auto;min-height:100svh;padding:80px 5vw 72px;scroll-margin-top:0;outline:none;display:flex;flex-direction:column;background:#000}
+.portfolio .intro{padding:0;max-width:760px}
+.portfolio .intro>p{font-size:clamp(17px,1.7vw,21px);line-height:1.6;color:#c5cbbf}
+.portfolio .intro .explore{margin-top:22px!important}
+.portfolio .bell-nav{height:clamp(260px,39vh,420px);min-height:260px;margin:70px auto 70px;width:min(100%,960px)}
+.portfolio .bar-face{background:linear-gradient(#616661,#30362f)}
+.portfolio .bell-nav:has(.bar:hover),.portfolio .bell-nav:has(.bar:focus-visible){--bar-active:1}
+.portfolio .bar:is(:hover,:focus-visible){flex:1.18}
+.portfolio .bar:is(:hover,:focus-visible) .bar-face{height:100%;background:linear-gradient(color-mix(in srgb,var(--accent) 55%,#111),color-mix(in srgb,var(--accent) 27%,#111));border-color:var(--accent)}
+.portfolio .projects:is(:hover,:focus-visible) .bar-face{background:#77747c}
+.portfolio .bar:is(:hover,:focus-visible) :is(.bar-title,.bar-arrow,.pixel-emblem,.drawers){opacity:1}
+.portfolio .bar:is(:hover,:focus-visible) .pixel-emblem{transform:translateY(0)}
+.portfolio .bar:is(:hover,:focus-visible) .bar-caption{color:var(--accent)}
+.portfolio-contact{display:flex;justify-content:center;gap:30px;font-size:15px;color:#adb9a6;padding:26px 0 0;border-top:1px solid #222b20;margin-top:auto}
+.portfolio-contact a:hover{color:#fff}
+.motion-toggle{position:fixed;right:20px;bottom:12px;background:#000c;padding:8px;font-size:12px;z-index:10;color:#a8b29f}
+.page-wipe{position:fixed}
+.reduce-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(min-width:1840px){.shelf-scene{height:610px}.shelf-art{width:1840px}.shelf-scene:before{content:'';position:absolute;top:320px;left:0;right:0;height:20px;background:#161c18}}
+@media(max-width:700px){
+  .plant-hero{min-height:95svh;padding-bottom:35px}
+  .shelf-scene{height:310px;margin-top:0}
+  .shelf-art{width:930px;max-width:none}
+  .plant-hero h1{font-size:clamp(49px,12.5vw,72px);margin:50px 16px 30px;letter-spacing:-.055em}
+  .hero-explore{font-size:24px}
+  .portfolio{padding:55px 18px 80px;min-height:100svh}
+  .portfolio .intro>p{font-size:17px;line-height:1.5}
+  .portfolio .bell-nav{height:270px;margin:45px auto 142px;min-height:270px;gap:6px}
+  .portfolio .bar-caption{height:110px;font-size:12px}
+  .portfolio-contact{font-size:14px;gap:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vine-sway{animation:none}}

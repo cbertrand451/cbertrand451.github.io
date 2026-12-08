@@ -1,0 +1,43 @@
+/* Still plants and a native sticky greeting: no timed or one-way scroll state. */
+html{scroll-behavior:smooth}
+.plant-home{background:#000;overflow-x:clip;--greeting-size:clamp(64px,9.4vw,160px)}
+.greeting-track{position:relative;display:flow-root;padding-top:calc(50svh - var(--greeting-size)*.55)}
+.vine-scene{position:absolute;inset:0 0 auto;height:100svh;overflow:clip;pointer-events:none}
+.vine-scene:before{content:'';position:absolute;inset:0 0 auto;height:22vw;background:linear-gradient(180deg,rgba(221,238,255,.17),rgba(214,235,253,.09) 48%,rgba(214,235,253,.035) 85%,transparent);pointer-events:none}
+.vine-art{display:block;position:absolute;top:0;left:50%;transform:translateX(-50%);width:100%;height:auto;image-rendering:pixelated}
+.greeting-track h1{position:sticky;top:calc(50svh - var(--greeting-size)*.55);z-index:2;font-size:var(--greeting-size);line-height:1.1;font-weight:600;letter-spacing:-.055em;margin:0 20px;text-align:center;color:#eeefe7;text-shadow:0 3px #aeb5a5,0 6px #535e4d,0 10px #1f2b1d}
+.greeting-runway{height:calc(90svh - var(--greeting-size)*.55)}
+.greeting-h{display:inline-block;width:.50em;height:.65em;fill:currentColor;overflow:visible;vertical-align:baseline;filter:drop-shadow(0 3px #aeb5a5) drop-shadow(0 3px #535e4d) drop-shadow(0 4px #1f2b1d)}
+.scroll-hint{position:absolute;top:calc(100svh - 78px);left:50%;transform:translateX(-50%);padding:12px 24px;font-size:25px;line-height:1;color:#c0cbb6;transition:opacity .2s;z-index:3}
+.scroll-hint.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.scroll-hint:hover{color:#fff}
+.portfolio{--detail-opacity:1;max-width:1280px;margin:0 auto;min-height:100svh;padding:35px 5vw 72px;scroll-margin-top:145px;outline:none;display:flex;flex-direction:column;background:#000}
+.portfolio .intro{padding:0;max-width:760px}
+.portfolio .intro>p{font-size:clamp(17px,1.7vw,21px);line-height:1.6;color:#c5cbbf}
+.portfolio .intro .explore{margin-top:22px!important}
+.portfolio .bell-nav{height:clamp(260px,39vh,420px);min-height:260px;margin:70px auto;width:min(100%,960px)}
+.portfolio .bar-face{background:linear-gradient(#616661,#30362f)}
+.portfolio .bell-nav:has(.bar:hover),.portfolio .bell-nav:has(.bar:focus-visible){--bar-active:1}
+.portfolio .bar:is(:hover,:focus-visible){flex:1.18}
+.portfolio .bar:is(:hover,:focus-visible) .bar-face{height:100%;background:linear-gradient(color-mix(in srgb,var(--accent) 55%,#111),color-mix(in srgb,var(--accent) 27%,#111));border-color:var(--accent)}
+.portfolio .projects:is(:hover,:focus-visible) .bar-face{background:#77747c}
+.portfolio .bar:is(:hover,:focus-visible) :is(.bar-title,.bar-arrow,.pixel-emblem,.drawers){opacity:1}
+.portfolio .bar:is(:hover,:focus-visible) .pixel-emblem{transform:translateY(0)}
+.portfolio .bar:is(:hover,:focus-visible) .bar-caption{color:var(--accent)}
+.portfolio-contact{display:flex;justify-content:center;gap:30px;font-size:15px;color:#adb9a6;padding:26px 0 0;border-top:1px solid #222b20;margin-top:auto}
+.portfolio-contact a:hover{color:#fff}
+.page-wipe{position:fixed}
+@media(max-width:700px){
+  .plant-home{--greeting-size:clamp(50px,13vw,78px)}
+  .vine-art{width:100%;min-height:0}
+  .vine-art{top:0}
+  .vine-scene:before{height:22vw}
+  .greeting-track h1{margin:0 15px}
+  .portfolio{padding:28px 18px 65px;scroll-margin-top:95px}
+  .portfolio .intro>p{font-size:17px;line-height:1.5}
+  .portfolio .bell-nav{height:270px;margin:45px auto 142px;min-height:270px;gap:6px}
+  .portfolio .bar-caption{height:110px;font-size:12px}
+  .portfolio-contact{font-size:14px;gap:24px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+

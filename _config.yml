@@ -1,0 +1,7 @@
+# Exclude working notes/reference photos from GitHub Pages' source-root Jekyll build.
+exclude:
+  - docs
+  - scripts
+  - PORTFOLIO_CONTEXT.md
+  - README.md
+  - dist
