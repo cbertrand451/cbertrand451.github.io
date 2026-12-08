@@ -111,7 +111,7 @@
 .claw-pop{width:140%;right:40%;top:28%;--from-x:55%;--fly-x:0px;--from-r:80deg;--fly-r:80deg;transform-origin:50% 50%;z-index:2;transition-delay:.06s}
 /* Mirror direction horizontally, keeping the wave upright and based on the floor. */
 .splash-pop{width:175%;left:-37.5%;top:auto;bottom:-20px;transition-delay:.12s;--from-y:30px;--from-r:0deg;--fly-r:0deg}
-.splash-rear{z-index:2}.splash-front{z-index:4;clip-path:inset(74% 0 0 0)}
+.splash-rear{z-index:2}.splash-front{z-index:4}
 @media(max-width:700px){
   .portfolio .bell-nav{height:285px;min-height:285px;gap:8px;margin:170px auto 150px}
   .portfolio .bar .bar-caption{font-size:12px}

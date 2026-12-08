@@ -569,3 +569,6 @@ Spine now reads Data Science for Dummies, centered vertically. Larger simpler sp
 
 ## Clean project diagrams and corrected shelf supports
 Three SVG card diagrams rebuilt with closed panel/node boundaries and clean connectors. Hero v10 desktop/mobile uses one shelf post at each end, continuous to desktop; duplicate inner right post removed. Only source monitor registration constants updated; approved scrolling preserved. See docs/design-ideas/021-clean-card-graphics-and-single-shelf-posts.md.
+
+## Independent water sprites
+User requested genuinely separate generated front and rear splashes because the clipped duplicate cut across the drum. Two new v03 sprites now wrap around drum z3 with rear z2 and front z4, no clipping; bottom rim remains visible. See docs/design-ideas/022-independent-front-and-rear-water-sprites.md.

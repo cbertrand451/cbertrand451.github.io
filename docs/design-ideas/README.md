@@ -38,3 +38,5 @@ Latest refinement: [019 — Book, cabinet motion and water impact](019-book-cabi
 Latest refinement: [020 — Data Science book and layered splash](020-data-science-book-and-layered-splash.md).
 
 Latest refinement: [021 — Clean card graphics and single shelf supports](021-clean-card-graphics-and-single-shelf-posts.md).
+
+Latest refinement: [022 — Independent front and rear water sprites](022-independent-front-and-rear-water-sprites.md).
