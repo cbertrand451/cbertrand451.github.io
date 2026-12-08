@@ -1,34 +1,139 @@
-/* Shared animated height profile; all hero rules remain in their approved files. */
-.portfolio .bell-nav{isolation:isolate;gap:12px;padding:0;height:clamp(300px,40vh,410px);min-height:300px;margin:100px auto 94px}
-.portfolio .bell-line{inset:0;width:100%;height:100%;z-index:1;opacity:1!important;transition:none}
+/* Shared distribution and independent illustrated layers. */
+.portfolio .bell-nav{isolation:isolate;gap:16px;padding:0;height:clamp(310px,40vh,390px);min-height:310px;width:min(100%,920px);margin:175px auto 116px;overflow:visible}
+.portfolio .bell-line{inset:0;width:100%;height:100%;z-index:1;opacity:1!important;transition:none;overflow:visible}
 .portfolio .bell-line path{stroke:#e1e2dc;stroke-width:5;stroke-linejoin:miter;stroke-linecap:butt}
-.portfolio .bar,.portfolio .bar:is(:hover,:focus-visible,.is-preview,.is-active){flex:1;z-index:2;transition:none;outline-offset:8px}
-.portfolio .bar-face,.portfolio .bar:is(:hover,:focus-visible,.is-preview,.is-active) .bar-face{height:var(--level,44%);border:2px solid #8a9089;background:linear-gradient(90deg,#424640,#61665f 48%,#3b403a);box-shadow:inset 3px 0 #ffffff0c,inset -4px 0 #0005;transition:background .4s,border-color .4s,transform .4s;overflow:visible}
-.portfolio .bar:not(.is-active) :is(.bar-title,.bar-arrow,.pixel-emblem,.drawers,.section-art){opacity:0!important}
+.portfolio .bar,.portfolio .bar:is(:hover,:focus-visible,.is-preview,.is-active){flex:1;z-index:2;transition:none;outline-offset:8px;touch-action:manipulation}
+.portfolio .bar-face,.portfolio .bar:is(:hover,:focus-visible,.is-preview,.is-active) .bar-face{height:var(--level,44%);width:100%;border:2px solid #80867f;background:linear-gradient(90deg,#3b403a,#5d625c 48%,#343932);box-shadow:inset 3px 0 #ffffff0c,inset -4px 0 #0005;transition:background .35s,border-color .35s;overflow:visible}
+.portfolio .bar.is-leaving{z-index:5}.portfolio .bar.is-active{z-index:8}
+.portfolio .bar.is-active .bar-face{border-color:transparent;background:transparent;box-shadow:none;transform:none}
 .portfolio .bar .bar-caption{color:#c4c9c0!important;font-size:clamp(13px,1.3vw,16px)}
-.portfolio .bar.is-active{z-index:5}
-.portfolio .bar.is-active .bar-face{border-color:var(--accent);background:linear-gradient(color-mix(in srgb,var(--accent) 55%,#111),color-mix(in srgb,var(--accent) 27%,#111));transform:scaleX(1.035)}
-.portfolio .bar.is-active :is(.bar-title,.bar-arrow,.pixel-emblem,.drawers,.section-art){opacity:1}
 .portfolio .bar.is-active .bar-caption{color:var(--accent)!important}
-.portfolio .bar-title{font-size:clamp(21px,2.6vw,34px);left:12px;bottom:16px;z-index:5}
-.portfolio .drawers{opacity:0;inset:22px 12px 14px}
-.portfolio .projects.is-active .bar-face{background:#77747c}
-.portfolio .section-art{position:absolute;pointer-events:none;width:clamp(190px,24vw,290px);height:auto;right:-28%;top:-11%;z-index:4;image-rendering:pixelated;opacity:0;transform:translate3d(0,32px,0) scale(.88);transform-origin:45% 85%;transition:opacity .3s,transform .65s cubic-bezier(.22,.8,.25,1)}
-.portfolio .bar.is-active .section-art{transform:translate3d(0,-10px,0) scale(1)}
-.portfolio .bar.is-active .pixel-emblem{transform:translateY(0)}
-/* Hollow pixel pipe with a visibly open rim. */
-.portfolio .skills.is-active .bar-face{background:linear-gradient(90deg,#0b5048 0 10%,#278e76 10% 22%,#57c9a6 22% 30%,#22846f 30% 70%,#125d50 70% 88%,#083f37 88%);border-color:#78d5b5;box-shadow:inset 4px 0 #97ebbd55,inset -5px 0 #0005}
-.portfolio .skills .bar-face:before{content:'';position:absolute;left:-8px;right:-8px;top:-12px;height:26px;border:3px solid #74caa9;background:linear-gradient(#031d19 0 40%,#0c3930 40% 57%,#48b38e 57% 72%,#176951 72%);box-shadow:0 5px #062d25;opacity:0;transition:opacity .3s}
-.portfolio .skills.is-active .bar-face:before{opacity:1}
+.portfolio .bar-title{font-size:clamp(21px,2.5vw,31px);left:12px;bottom:18px;z-index:15;pointer-events:none;text-shadow:0 2px #06121bd9;opacity:0!important;transition:opacity .25s}
+.portfolio .bar.is-active .bar-title,.portfolio .bar.is-active .bar-arrow{opacity:1!important}
+.portfolio .bar-arrow{right:10px;bottom:10px;z-index:16}
+.bar-skin{position:absolute;inset:-2px;display:block;opacity:0;pointer-events:none;transition:opacity .3s;z-index:3}
+.is-active .bar-skin{opacity:1}
+.bar-pop{position:absolute;display:block;pointer-events:none;height:auto;image-rendering:pixelated;opacity:0;z-index:7;transform:translate(var(--from-x,0px),var(--from-y,32px)) rotate(var(--from-r,-6deg)) scale(.55);transform-origin:50% 80%;transition:opacity .22s,transform .75s cubic-bezier(.22,1.3,.32,1);will-change:transform}
+.is-active .bar-pop{opacity:1;transform:translate(var(--fly-x,0px),var(--fly-y,0px)) rotate(var(--fly-r,0deg)) scale(1)}
+.portfolio .bar:not(.is-active) .bar-title,.portfolio .bar:not(.is-active) .bar-arrow{opacity:0!important}
+/* Orange book spine, bronze statue behind it, and separate gold tassel. */
+.book-skin{background:linear-gradient(90deg,#9c431d 0 5%,#d15e24 5% 13%,#ec7a31 13% 22%,#ed7e35 22% 78%,#ec7a31 78% 87%,#d15e24 87% 95%,#9c431d 95%);border:3px solid #172a44;box-shadow:inset 3px 0 #ffc477,inset -3px 0 #ffc477,0 5px #0d1420;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px);z-index:5}
+.book-skin:before,.book-skin:after{content:'';position:absolute;left:10%;right:10%;height:3px;background:#e9b75e;box-shadow:0 4px #6e371c}
+.book-skin:before{top:24px}.book-skin:after{bottom:24px}
+.spine-band{position:absolute;left:0;right:0;height:17px;background:#142c4a;border-block:2px solid #d9aa58}
+.band-top{top:38px}.band-bottom{bottom:38px}
+.spine-stitch{position:absolute;left:10%;right:10%;top:13px;bottom:13px;border-inline:1px dashed #ffbf6e88}
+.education .bar-title{left:25%;color:#fff1cc;font-weight:600;text-shadow:2px 0 #793b23}
+.alma-pop{width:112%;left:-6%;right:auto;top:auto;bottom:73%;z-index:4;--from-y:75px;--fly-x:0px;--fly-r:0deg}
+.blocki-pop{width:78%;left:60%;top:23%;--from-x:-70%;--fly-x:27%;--fly-r:9deg;transition-delay:.06s}
+.tassel-back,.tassel-pop{height:60%;width:auto;max-width:80%;left:35%;top:-12px;--from-y:15px;--fly-r:0deg;transform-origin:50% 2%;transition-delay:.03s}
+.tassel-back{z-index:4}.tassel-pop{z-index:9;clip-path:inset(13% 0 0 0)}
+/* Skyscraper with rooftop equipment and individual window panes. */
+.skyscraper-skin{border:3px solid #233e5d;background:repeating-linear-gradient(90deg,transparent 0 22%,#6786a733 22% 24%),linear-gradient(90deg,#172e48,#456b8a 43%,#1d3a57 83%);box-shadow:inset 5px 0 #789bb7,inset -7px 0 #091929,5px 6px #071320}
+.window-grid{position:absolute;inset:22px 12px 20px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(10,1fr);gap:7px 6px}
+.window-grid i{background:#101f32;border-top:2px solid #6f8b9f;box-shadow:inset 2px 0 #244d6d}
+.window-grid .lit{background:#d3b87d;box-shadow:inset 3px 0 #f3d79b;border-color:#f9ddb4}
+.rooftop{position:absolute;bottom:100%;left:14%;width:72%;height:21px;border:3px solid #21364c;background:#5f7d93;box-shadow:inset 0 4px #94a8b3}
+.antenna{position:absolute;left:55%;bottom:100%;height:38px;width:4px;background:#abc0c9;box-shadow:4px 0 #273c50}
+.antenna:before{content:'';position:absolute;top:-5px;left:-1px;width:6px;height:6px;background:#ed8569;box-shadow:0 11px #b0c3cd}
+.hvac{position:absolute;left:5%;bottom:0;width:27%;height:15px;background:repeating-linear-gradient(#243b50 0 2px,#849ba7 2px 4px);border:2px solid #192d40}
+.roof-box{position:absolute;right:7%;bottom:0;width:20%;height:11px;background:#34516b;border-top:3px solid #b1bac1}
+.building-plinth{position:absolute;left:-4px;right:-4px;bottom:-5px;height:10px;background:#60778a;border:3px solid #1c2f42}
+.experience .bar-title{color:#eef5f5}
+.company-tcs{width:93%;right:90%;top:5%;--from-x:80%;--fly-x:-8px;--fly-r:-8deg}
+.company-ncsa{width:70%;right:101%;top:34%;--from-x:85%;--fly-x:-12px;--fly-r:4deg;transition-delay:.08s}
+.company-dads{width:110%;right:85%;top:64%;--from-x:80%;--fly-x:-20px;--fly-r:-6deg;transition-delay:.14s}
+.chicago-pin{left:56%;top:-108px;width:110px;text-align:center;--from-y:55px;--fly-x:10px;--fly-r:3deg}
+.pin-marker{display:block;margin:0 auto;width:40px;height:50px;background:#e9845c;clip-path:polygon(20% 0,80% 0,100% 20%,100% 55%,50% 100%,0 55%,0 20%)}
+.pin-marker i{display:block;position:relative;top:10px;margin:auto;width:15px;height:15px;background:#ffedd2;box-shadow:inset 4px 4px #bf5b3e}
+.pin-dot{display:block;width:12px;height:4px;margin:3px auto 5px;background:#7a98a6}
+.pin-label{font-size:17px;color:#e9dcc3;background:#102033;padding:2px 6px;border:1px solid #61788e}
+.office-paper{width:70%;left:92%;top:12%;--fly-r:12deg;--from-x:-60%;transition-delay:0s!important}
+.paper-two{width:55%;left:119%;top:44%;--fly-r:-16deg}
+.paper-ball{width:32%;left:142%;top:22%;--from-x:-120%;--fly-r:16deg;transition-delay:0s!important}.ball-two{width:29%;left:109%;top:73%}
+/* Cabinet drawers have separate bays, dark interiors and offset fronts. */
+.cabinet-skin{background:linear-gradient(90deg,#484a52 0 5%,#9a9ba4 5% 9%,#727580 9% 88%,#424550 88% 96%,#292c36 96%);border:3px solid #2d303b;box-shadow:inset 3px 0 #c1c0c8,5px 6px #12131c}
+.cabinet-cap{position:absolute;left:-4px;right:-4px;top:-7px;height:12px;background:#a5a6ad;border:3px solid #41434e;box-shadow:0 4px #20232c}
+.drawer-bay{position:absolute;left:9px;right:13px;height:26%;border:3px solid #333540;background:#151720;box-shadow:inset 0 4px #05060d}
+.drawer-1{top:7%;--open-x:0px;--open-y:8px;--drawer-glow:#76d8e4}.drawer-2{top:37%;--open-x:0px;--open-y:17px;--drawer-glow:#bea5f4}.drawer-3{top:67%;--open-x:0px;--open-y:12px;--drawer-glow:#efbc76}
+.drawer-bay:before{content:'';position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--drawer-glow) 75%,#151720),#151720 60%);box-shadow:0 -2px 13px color-mix(in srgb,var(--drawer-glow) 60%,transparent);opacity:0;transition:opacity .5s .08s}
+.is-active .drawer-bay:before{opacity:1}
+.drawer-front{position:absolute;inset:0;background:linear-gradient(90deg,#777b86,#a9a9af 65%,#686c78);border:2px solid #363a46;box-shadow:inset 0 3px #d3d0d7,inset -4px 0 #343845,3px 5px #090d1599;transform:translate(0,0);transition:transform .7s cubic-bezier(.2,1.2,.3,1)}
+.is-active .drawer-front{transform:translate(var(--open-x),var(--open-y))}
+.drawer-front:before{content:'';position:absolute;left:0;right:0;top:-3px;height:3px;background:color-mix(in srgb,var(--drawer-glow) 65%,#a4a9ae);box-shadow:0 -2px 6px color-mix(in srgb,var(--drawer-glow) 50%,transparent)}
+.drawer-label{position:absolute;left:25%;right:25%;top:10px;height:12px;background:#dedad1;border:2px solid #53535a;box-shadow:inset 0 2px #b6b4b4}
+.drawer-handle{position:absolute;left:27%;right:27%;top:32px;height:8px;border:2px solid #323843;background:#b9bac1;box-shadow:0 4px #3d414f}
+.drawer-keyhole{position:absolute;right:9px;bottom:9px;width:4px;height:6px;background:#30323e;border-top:2px solid #d0cbd0}
+.cabinet-feet{position:absolute;left:7px;right:9px;height:5px;bottom:-8px;border-inline:12px solid #3b3d48}
+.projects .bar-title{left:11px;font-size:24px;color:#f4f0e7;z-index:14;text-shadow:2px 1px #272a37}
+.project-card{width:110%;padding:5px;background:#eee7d7;border:3px solid var(--card-color);box-shadow:4px 5px #0b111e,0 0 14px color-mix(in srgb,var(--card-color) 20%,transparent);z-index:8}
+.card-mini{display:block;background:#142137;border:2px solid #8c9da1}.card-mini svg{display:block;width:100%;height:auto}
+.card-name{display:block;font-size:12px;color:#242a39;text-align:center;padding-top:4px;line-height:1.1}
+.pipelines-card{top:8%;right:48%;--card-color:#76d8e4;--from-x:40%;--fly-x:-52%;--fly-y:-35px;--fly-r:-10deg}
+.models-card{top:37%;left:50%;--card-color:#bea5f4;--from-x:-45%;--fly-x:63%;--fly-y:-24px;--fly-r:10deg;transition-delay:.07s}
+.agents-card{top:67%;right:40%;--card-color:#efbc76;--from-x:30%;--fly-x:-60%;--fly-y:-10px;--fly-r:-7deg;transition-delay:.14s}
+/* Thick open pipe, two separate spring paths and three independent ML plots. */
+.pipe-skin{--pipe-fill:linear-gradient(90deg,#073c33 0 9%,#24866d 9% 20%,#77d5ad 20% 25%,#31a180 25% 42%,#238469 42% 72%,#125b4b 72% 88%,#062e29 88%);background:var(--pipe-fill);border:3px solid #0d5747;box-shadow:inset 4px 0 #89e0b55c,inset -5px 0 #001a17,4px 5px #061f1c}
+.pipe-rim{position:absolute;left:-13px;right:-13px;top:-19px;height:45px;background:var(--pipe-fill);border:4px solid #0d5747;box-shadow:0 6px #052f27,5px 4px #08221e;z-index:10;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%,0 6px)}
+.pipe-opening{position:absolute;inset:1px 1px 20px;background:#041b17;border-top:3px solid #142f25;box-shadow:inset 4px 4px #000c}
+.pipe-lip{position:absolute;left:0;right:0;bottom:0;height:19px;background:var(--pipe-fill);border-top:3px solid #77d5ad;box-shadow:inset 0 -4px #125b4b}
+.pipe-bottom{position:absolute;left:-4px;right:-4px;bottom:-4px;height:12px;background:#15583f;border:3px solid #297953}
+.skills .bar-title{color:#f0f9df;left:15px}
+.skills-bag{width:145%;right:73%;top:14%;--from-x:55%;--fly-x:0px;--fly-y:-8px;--fly-r:-8deg;z-index:11}
+.skills-laptop{width:125%;left:78%;top:14%;--from-x:-55%;--fly-x:0px;--fly-y:-8px;--fly-r:7deg;z-index:11;transition-delay:.04s}
+.ml-plot{width:73%;left:14%;top:-18px;--from-y:70px;z-index:8;filter:drop-shadow(2px 3px #051b18)}
+.ml-plot svg{display:block;width:100%;height:auto;overflow:visible}
+.ml-linear{--fly-x:-50%;--fly-y:-46px;--fly-r:-12deg;transition-delay:.08s}
+.ml-logistic{--fly-x:48%;--fly-y:-76px;--fly-r:8deg;transition-delay:.14s}
+.ml-clusters{--fly-x:-10%;--fly-y:-117px;--fly-r:-4deg;transition-delay:.2s}
+.pipe-sparks{position:absolute;left:50%;top:-13px;width:0;height:0;z-index:12;pointer-events:none}
+.pipe-sparks i{position:absolute;left:-2px;top:0;width:4px;height:4px;background:var(--spark-color);opacity:0}
+.is-active .pipe-sparks i{animation:pipe-spark .8s var(--spark-delay) ease-out both}
+@keyframes pipe-spark{0%{opacity:0;transform:translate(0,8px) scale(.5)}12%{opacity:1}60%{opacity:.9}100%{opacity:0;transform:translate(var(--spark-x),var(--spark-y)) rotate(var(--spark-r)) scale(.6)}}
+/* Equal-width drum shells, chrome lugs and independent mascots. */
+.drums-skin{overflow:visible}
+.drum{position:absolute;left:0;right:0;border:3px solid #202635;box-shadow:inset 4px 0 #fff2,inset -8px 0 #0005,4px 4px #080f1c}
+.drum-snare{top:0;height:25%;background:repeating-linear-gradient(90deg,#5b7995 0 14%,#849eb5 14% 16%,#476982 16% 29%)}
+.drum-tom{top:28%;height:29%;background:linear-gradient(90deg,#7d314c,#bb6382 28%,#8e3e60 76%,#4b263e)}
+.drum-floor{top:60%;height:40%;background:linear-gradient(90deg,#173e52,#2b6d78 28%,#20566a 76%,#0e293e)}
+.drum-head{position:absolute;left:-3px;right:-3px;top:-6px;height:16px;border:3px solid #bbbfbd;background:#c9c5b7;box-shadow:inset 0 4px #667580,0 4px #293b48;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 5px,100% 100%,0 100%,0 5px)}
+.drum-lugs{position:absolute;left:8px;right:8px;top:16px;bottom:8px;background:repeating-linear-gradient(90deg,#d4d3c7 0 3px,#526579 3px 6px,transparent 6px calc(33.33% - 1px));border-block:2px solid #526270}
+.drum-bottom{position:absolute;left:-3px;right:-3px;bottom:-3px;height:9px;background:#9faeb4;border-top:3px solid #4c5e70;box-shadow:0 3px #122639}
+.floor-legs{position:absolute;left:5px;right:5px;bottom:-12px;height:14px;border-inline:4px solid #aab6b6}
+.extracurriculars .bar-title{left:14px;font-size:clamp(18px,2.3vw,27px);color:#fff0db}
+.flamingo-pop{width:90%;left:-25%;top:-139px;--from-y:95px;--fly-x:-4%;--fly-r:-6deg;z-index:2}
+.claw-pop{width:140%;right:40%;top:28%;--from-x:55%;--fly-x:0px;--fly-r:-10deg;z-index:2;transition-delay:.06s}
+/* Mirror direction horizontally, keeping the wave upright and based on the floor. */
+.wave-pop{width:150%;right:90%;left:auto;top:auto;bottom:-9px;z-index:4;transition-delay:.12s;transform:translate(45%,18px) scale(.55) scaleX(-1)}
+.is-active .wave-pop{transform:translate(0,0) scale(1) scaleX(-1)}
 @media(max-width:700px){
-  .portfolio .bell-nav{height:290px;min-height:290px;gap:7px;margin:100px auto 145px}
+  .portfolio .bell-nav{height:285px;min-height:285px;gap:8px;margin:170px auto 150px}
   .portfolio .bar .bar-caption{font-size:12px}
   .portfolio .bar-title{font-size:19px;left:7px;bottom:12px}
-  .portfolio .section-art{width:175px;right:-54%;top:-10%}
-  .portfolio .skills.is-active .section-art{right:-40%}
-  .portfolio .drawers{inset:18px 5px 10px}
-  .portfolio .skills .bar-face:before{left:-4px;right:-4px;height:22px;top:-10px;border-width:2px}
+  .portfolio .bar-arrow{font-size:12px;right:3px;bottom:5px}
+  .portfolio .bar-face,.portfolio .bar:is(:hover,:focus-visible,.is-preview,.is-active) .bar-face{border-width:1px}
+  .book-skin{border-width:2px}.spine-band{height:14px}.band-top{top:31px}.band-bottom{bottom:31px}
+  .education .bar-title{left:19%;font-size:20px}
+  .alma-pop{width:145%;left:-22.5%;right:auto;top:auto;bottom:90%}.tassel-back,.tassel-pop{height:51%;max-width:90%;left:25%;top:-10px}.blocki-pop{width:86%;left:49%;top:28%;--fly-x:15%;--fly-r:8deg}
+  .skyscraper-skin{border-width:2px}.window-grid{inset:18px 6px 14px;gap:6px 3px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(14,1fr)}
+  .window-grid i{border-top-width:1px}.rooftop{height:16px;border-width:2px}.antenna{height:30px;width:3px}
+  .company-tcs{width:103%;right:83%;top:8%;--fly-x:-6px}.company-ncsa{width:85%;right:96%;top:36%;--fly-x:-6px}.company-dads{width:120%;right:78%;top:66%;--fly-x:-6px}
+  .chicago-pin{width:83px;left:20%;top:-104px;--fly-x:0px}.pin-label{font-size:13px}.pin-marker{width:32px;height:42px}.pin-marker i{width:12px;height:12px;top:8px}
+  .office-paper{width:95%;left:78%}.paper-two{width:65%;left:94%}.paper-ball{width:49%;left:110%}
+  .drawer-bay{left:4px;right:5px;border-width:2px}.drawer-1{--open-x:0px;--open-y:7px}.drawer-2{--open-x:0px;--open-y:13px}.drawer-3{--open-x:0px;--open-y:10px}
+  .drawer-label{left:15%;right:15%;height:9px;top:9px}.drawer-handle{left:20%;right:20%;height:6px;top:28px}.drawer-keyhole{right:5px;bottom:6px}
+  .projects .bar-title{left:6px;font-size:20px}.project-card{width:135%;padding:3px;border-width:2px}.card-name{font-size:9px;padding-top:3px}
+  .pipelines-card{right:40%;--fly-x:-36%;--fly-y:-29px}.models-card{left:39%;--fly-x:43%;--fly-y:-12px}.agents-card{right:32%;--fly-x:-42%;--fly-y:-5px}
+  .pipe-rim{left:-8px;right:-8px;top:-16px;height:39px;border-width:3px}.pipe-opening{bottom:18px}.pipe-lip{height:17px}
+  .skills-bag{width:160%;right:72%;top:24%;--fly-x:0px;--fly-y:-8px;--fly-r:-10deg}
+  .skills-laptop{width:130%;left:70%;top:26%;--fly-x:0px;--fly-y:-8px;--fly-r:8deg}
+  .ml-plot{width:100%;left:0;top:-18px}.ml-linear{--fly-x:-43%;--fly-y:-37px}.ml-logistic{--fly-x:43%;--fly-y:-68px}.ml-clusters{--fly-x:-3%;--fly-y:-104px}
+  .drum{border-width:2px}.drum-head{height:13px;border-width:2px;top:-5px}.drum-lugs{left:5px;right:5px;top:13px;bottom:7px;background:repeating-linear-gradient(90deg,#d4d3c7 0 2px,#526579 2px 4px,transparent 4px calc(50% - 1px))}
+  .flamingo-pop{width:110%;left:-45%;top:-119px}.claw-pop{width:160%;right:40%;top:32%;--fly-x:0px}.wave-pop{width:170%;left:auto;right:85%;top:auto;bottom:-6px}
 }
+@media(max-width:359px){.portfolio .bell-nav{gap:6px}.portfolio .bar .bar-caption{font-size:11px}.portfolio .bar-title{font-size:17px}.skills-laptop{max-width:23vw}.project-card .card-name{font-size:8px}}
 @media(prefers-reduced-motion:reduce){
-  .portfolio :is(.bar,.bar-face,.bar-title,.bar-caption,.section-art,.pixel-emblem,.drawers,.bell-line),.portfolio .bar-face:before{transition:none!important}
+  .portfolio :is(.bar,.bar-face,.bar-title,.bar-pop,.bar-skin,.drawer-front,.bell-line){transition:none!important;animation:none!important}
+  .pipe-sparks i{animation:none!important;opacity:0!important}
+  .drawer-bay:before{transition:none!important}
 }

@@ -4,6 +4,7 @@ Keep one numbered Markdown brief per concept, with its source references in a ne
 
 | Idea | Status |
 | --- | --- |
+| [017 — Complete illustrated navigation pass](017-complete-illustrated-navigation-pass.md) | Full autonomous pass: repaired hero, book/tassel, skyscraper/papers, ajar cabinet/cards, separate Skills components/ML plots, drum stack and mascots. Awaiting review. |
 | [016 — Reactive curve and technical Skills](016-reactive-curve-and-technical-skills.md) | Equal idle bars/flat thick line; active distribution shifts; book/tassel and ajar drawers recorded; technical toolbox and pipe revision. |
 | [015 — Skills toolbox and mobile previews](015-skills-toolbox-and-mobile-previews.md) | Toolbox chosen; first tap previews, second opens. First art/interaction pass. |
 | [013 — Subtle pixel-art refinement](013-subtle-pixel-art-refinement.md) | Slightly stronger pixel definition; preserve scene and approved motion. |
@@ -28,3 +29,6 @@ Reference files are source material, not public website assets. The original des
 
 
 
+
+
+Latest refinement: [018 — Navigation art and layer refinements](018-navigation-art-and-layer-refinements.md). Current implementation and verification for the December 8 review pass.

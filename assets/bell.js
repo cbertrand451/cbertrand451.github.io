@@ -37,7 +37,15 @@
     else { frame=0; lastTime=0; }
   }
   function update() {
-    active = selected || focused || hovered;
+    const next = selected || focused || hovered;
+    if (active && active !== next) {
+      const previous = active;
+      previous.classList.add('is-leaving');
+      clearTimeout(previous.leaveTimer);
+      previous.leaveTimer = setTimeout(() => previous.classList.remove('is-leaving'),700);
+    }
+    active = next;
+    active?.classList.remove('is-leaving');
     nav.classList.toggle('has-preview',Boolean(active));
     bars.forEach(bar => bar.classList.toggle('is-active',bar===active));
     if (!frame) frame=requestAnimationFrame(animate);

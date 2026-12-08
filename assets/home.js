@@ -14,7 +14,7 @@
     const ratio = art.naturalWidth && art.naturalHeight ? art.naturalWidth/art.naturalHeight : 16/9;
     const renderedHeight = scene.clientWidth/ratio;
     const mobile = art.currentSrc.includes('desk-shadow-mobile');
-    const display = mobile ? {x:.486,y:.417,width:.65} : {x:.5,y:.422,width:.56};
+    const display = mobile ? {x:.482072,y:.406654,width:.65} : {x:.5,y:.428253,width:.56};
     // Move the artwork to the stationary heading, never the heading to the artwork.
     const sceneTop = innerHeight*.5-renderedHeight*display.y;
     scene.style.top = `${sceneTop}px`;
@@ -37,8 +37,8 @@
     hint.classList.toggle('is-hidden',hidden);
     hint.setAttribute('aria-hidden',String(hidden));
     hint.tabIndex = hidden ? -1 : 0;
-    // Subtle 12% dimming only; natural under-desk artwork remains the main transition.
-    scene.style.opacity = String(1-.12*Math.max(0,Math.min(1,scrollY/(innerHeight*.3))));
+    // A restrained 18% scroll dim softens the image while preserving the approved motion.
+    scene.style.opacity = String(1-.18*Math.max(0,Math.min(1,scrollY/(innerHeight*.55))));
   }
   addEventListener('scroll',syncHint,{passive:true});
   addEventListener('resize',() => {alignGreeting();syncHint();});
@@ -65,3 +65,4 @@
   });
   addEventListener('pageshow',() => {navigating = false;document.querySelector('.page-wipe').classList.remove('active');});
 })();
+
