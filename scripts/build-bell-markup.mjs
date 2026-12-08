@@ -47,7 +47,7 @@ const skills = skin('pipe-skin','<span class="pipe-rim"><i class="pipe-opening">
 const drum = (name) => `<span class="drum ${name}"><i class="drum-head"></i><i class="drum-lugs"></i><i class="drum-bottom"></i></span>`;
 const extracurriculars = skin('drums-skin',drum('drum-snare')+drum('drum-tom')+drum('drum-floor')+'<span class="floor-legs"></span>')
   + art('flamingo-pop','extras-flamingo-v02.png')
-  + art('claw-pop','extras-claw-v01.png')
+  + art('claw-pop','extras-claw-v02.png')
   + art('splash-pop splash-rear','extras-splash-rear-v03.png')
   + art('splash-pop splash-front','extras-splash-front-v03.png');
 const bar = (key,title,color,contents) => `<a class="bar ${key}" href="${key}/" aria-label="${title}" style="--accent:${color}"><span class="bar-face">${contents}</span><span class="bar-caption">${title}</span><span class="bar-arrow" aria-hidden="true">↗</span></a>`;

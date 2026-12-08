@@ -40,3 +40,5 @@ Latest refinement: [020 — Data Science book and layered splash](020-data-scien
 Latest refinement: [021 — Clean card graphics and single shelf supports](021-clean-card-graphics-and-single-shelf-posts.md).
 
 Latest refinement: [022 — Independent front and rear water sprites](022-independent-front-and-rear-water-sprites.md).
+
+Latest refinement: [023 — Raised bear paw reaching from drum side](023-raised-bear-paw-from-drum-side.md).

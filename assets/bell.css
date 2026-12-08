@@ -108,7 +108,7 @@
 .floor-legs{position:absolute;left:5px;right:5px;bottom:-12px;height:14px;border-inline:4px solid #aab6b6}
 .extracurriculars .bar-title{left:14px;font-size:clamp(18px,2.3vw,27px);color:#fff0db}
 .flamingo-pop{width:90%;left:5%;top:-139px;--from-y:95px;--fly-x:0px;--fly-r:0deg;z-index:2}
-.claw-pop{width:140%;right:40%;top:28%;--from-x:55%;--fly-x:0px;--from-r:80deg;--fly-r:80deg;transform-origin:50% 50%;z-index:2;transition-delay:.06s}
+.claw-pop{width:125%;left:-100%;right:auto;top:20%;--from-x:55%;--fly-x:0px;--from-r:0deg;--fly-r:0deg;transform-origin:90% 85%;z-index:2;transition-delay:.06s}
 /* Mirror direction horizontally, keeping the wave upright and based on the floor. */
 .splash-pop{width:175%;left:-37.5%;top:auto;bottom:-20px;transition-delay:.12s;--from-y:30px;--from-r:0deg;--fly-r:0deg}
 .splash-rear{z-index:2}.splash-front{z-index:4}
@@ -136,7 +136,7 @@
   .skills-laptop{width:130%;left:70%;top:26%;--fly-x:0px;--fly-y:-8px;--fly-r:8deg}
   .ml-plot{width:100%;left:0;top:-18px}.ml-linear{--fly-x:-43%;--fly-y:-37px}.ml-logistic{--fly-x:43%;--fly-y:-68px}.ml-clusters{--fly-x:-3%;--fly-y:-104px}
   .drum{border-width:2px}.drum-head{height:13px;border-width:2px;top:-5px}.drum-lugs{left:5px;right:5px;top:13px;bottom:7px;background:repeating-linear-gradient(90deg,#d4d3c7 0 2px,#526579 2px 4px,transparent 4px calc(50% - 1px))}
-  .flamingo-pop{width:110%;left:-5%;top:-119px}.claw-pop{width:160%;right:40%;top:32%;--fly-x:0px}.splash-pop{width:175%;left:-37.5%;bottom:-13px}
+  .flamingo-pop{width:110%;left:-5%;top:-119px}.claw-pop{width:150%;left:-120%;right:auto;top:25%;--fly-x:0px}.splash-pop{width:175%;left:-37.5%;bottom:-13px}
 }
 @media(max-width:359px){.portfolio .bell-nav{gap:6px}.portfolio .bar .bar-caption{font-size:11px}.portfolio .bar-title{font-size:17px}.skills-laptop{max-width:23vw}.project-card .card-name{font-size:8px}}
 @media(prefers-reduced-motion:reduce){
