@@ -32,3 +32,5 @@ Reference files are source material, not public website assets. The original des
 
 
 Latest refinement: [018 — Navigation art and layer refinements](018-navigation-art-and-layer-refinements.md). Current implementation and verification for the December 8 review pass.
+
+Latest refinement: [019 — Book, cabinet motion and water impact](019-book-cabinet-motion-and-water-impact.md).

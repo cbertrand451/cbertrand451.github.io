@@ -560,3 +560,6 @@ User authorized finishing all specified hero/bar changes without clarification w
 
 ## December 8 navigation refinement pass
 User requested shelf-support, simpler frontal Alma Mater, symmetrical book/tassel layering, stationary experience papers, aligned glowing drawers with three category cards, closer pipe components with brief sparks, rear-layer flamingo/claw, left-facing approach wave, and removal of on-bar titles. Implemented and browser-checked at desktop and 390/320px mobile widths. Preserve approved greeting motion. Full notes: docs/design-ideas/018-navigation-art-and-layer-refinements.md. New art awaits review; nothing deployed.
+
+## Book tassel and gentle ambient navigation motion
+Latest user pass: short two-layer hook-over tassel, centered vertical Education spine title, scattered crumpled paper beside sheets, independently pulsing drawer glows and 5px card bob, consistent teal pipe top, centered flamingo and symmetrical drum impact splash. See docs/design-ideas/019-book-cabinet-motion-and-water-impact.md. Hero unchanged.

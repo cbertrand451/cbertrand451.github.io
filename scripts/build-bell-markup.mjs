@@ -15,10 +15,10 @@ const modelGraphic = svg('<path d="M9 11V64H93" fill="none" stroke="#7681a1" str
 const agentGraphic = svg('<g fill="none" stroke="#efbc76" stroke-width="2"><path d="M38 6H62V25H38ZM8 45H32V65H8ZM68 45H92V65H68ZM50 25V34H20V45M50 34H80V45M32 55H68"/><path d="M16 51 21 55 16 59M40 55H54M72 53 78 59 86 49M45 12 49 16 45 20M53 20H58"/></g><path d="M25 39 20 44 15 39M75 39 80 44 85 39" fill="none" stroke="#f3d4a7" stroke-width="2"/>');
 const card = (name, title, drawing) => pop(`project-card ${name}`,`<span class="card-mini">${drawing}</span><span class="card-name">${title}</span>`);
 
-const education = skin('book-skin','<span class="spine-band band-top"></span><span class="spine-band band-bottom"></span><span class="spine-stitch"></span>')
+const education = skin('book-skin','<span class="spine-band band-top"></span><span class="spine-band band-bottom"></span><span class="spine-stitch"></span><span class="book-title">Education</span>')
   + art('alma-pop','education-alma-v02.png')
-  + art('tassel-back','education-tassel-v01.png')
-  + art('tassel-pop','education-tassel-v01.png')
+  + art('tassel-back','education-tassel-rear-v02.svg')
+  + art('tassel-pop','education-tassel-front-v02.svg')
   + art('blocki-pop','block-i-v01.svg');
 const windows = Array.from({length:40},(_,i)=>`<i class="${[2,6,9,14,20,23,27,30,35,38].includes(i)?'lit':''}"></i>`).join('');
 const experience = skin('skyscraper-skin',`<span class="rooftop"><i class="antenna"></i><i class="hvac"></i><i class="roof-box"></i></span><span class="window-grid">${windows}</span><span class="building-plinth"></span>`)
@@ -47,7 +47,7 @@ const drum = (name) => `<span class="drum ${name}"><i class="drum-head"></i><i c
 const extracurriculars = skin('drums-skin',drum('drum-snare')+drum('drum-tom')+drum('drum-floor')+'<span class="floor-legs"></span>')
   + art('flamingo-pop','extras-flamingo-v02.png')
   + art('claw-pop','extras-claw-v01.png')
-  + art('wave-pop','extras-wave-v01.png');
+  + art('splash-pop','extras-splash-v01.png');
 const bar = (key,title,color,contents) => `<a class="bar ${key}" href="${key}/" aria-label="${title}" style="--accent:${color}"><span class="bar-face">${contents}</span><span class="bar-caption">${title}</span><span class="bar-arrow" aria-hidden="true">↗</span></a>`;
 const markup = `<nav class="bell-nav" aria-label="Explore my portfolio">
   <svg class="bell-line" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 208 H1000"/></svg>

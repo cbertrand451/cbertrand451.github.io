@@ -26,8 +26,9 @@
 .education .bar-title{left:25%;color:#fff1cc;font-weight:600;text-shadow:2px 0 #793b23}
 .alma-pop{width:112%;left:-6%;right:auto;top:auto;bottom:73%;z-index:4;--from-y:75px;--fly-x:0px;--fly-r:0deg}
 .blocki-pop{width:78%;left:60%;top:23%;--from-x:-70%;--fly-x:27%;--fly-r:9deg;transition-delay:.06s}
-.tassel-back,.tassel-pop{height:60%;width:auto;max-width:80%;left:35%;top:-12px;--from-y:15px;--fly-r:0deg;transform-origin:50% 2%;transition-delay:.03s}
-.tassel-back{z-index:4}.tassel-pop{z-index:9;clip-path:inset(13% 0 0 0)}
+.tassel-back,.tassel-pop{height:auto;width:31%;max-width:none;left:61%;top:-7px;--from-y:15px;--fly-r:0deg;--from-r:0deg;transform-origin:50% 2%;transition-delay:.03s}
+.tassel-back{z-index:4}.tassel-pop{z-index:9}
+.book-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(180deg);writing-mode:vertical-rl;font-size:clamp(18px,2.3vw,28px);letter-spacing:2px;color:#172c4a;text-shadow:1px 1px #ffc477;font-weight:600}
 /* Skyscraper with rooftop equipment and individual window panes. */
 .skyscraper-skin{border:3px solid #233e5d;background:repeating-linear-gradient(90deg,transparent 0 22%,#6786a733 22% 24%),linear-gradient(90deg,#172e48,#456b8a 43%,#1d3a57 83%);box-shadow:inset 5px 0 #789bb7,inset -7px 0 #091929,5px 6px #071320}
 .window-grid{position:absolute;inset:22px 12px 20px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(10,1fr);gap:7px 6px}
@@ -50,14 +51,19 @@
 .pin-label{font-size:17px;color:#e9dcc3;background:#102033;padding:2px 6px;border:1px solid #61788e}
 .office-paper{width:70%;left:92%;top:12%;--fly-r:12deg;--from-x:-60%;transition-delay:0s!important}
 .paper-two{width:55%;left:119%;top:44%;--fly-r:-16deg}
-.paper-ball{width:32%;left:142%;top:22%;--from-x:-120%;--fly-r:16deg;transition-delay:0s!important}.ball-two{width:29%;left:109%;top:73%}
+.paper-ball{width:27%;left:164%;top:10%;--from-x:-120%;--fly-r:16deg;transition-delay:0s!important}.ball-two{width:25%;left:100%;top:53%}
 /* Cabinet drawers have separate bays, dark interiors and offset fronts. */
 .cabinet-skin{background:linear-gradient(90deg,#484a52 0 5%,#9a9ba4 5% 9%,#727580 9% 88%,#424550 88% 96%,#292c36 96%);border:3px solid #2d303b;box-shadow:inset 3px 0 #c1c0c8,5px 6px #12131c}
 .cabinet-cap{position:absolute;left:-4px;right:-4px;top:-7px;height:12px;background:#a5a6ad;border:3px solid #41434e;box-shadow:0 4px #20232c}
 .drawer-bay{position:absolute;left:9px;right:13px;height:26%;border:3px solid #333540;background:#151720;box-shadow:inset 0 4px #05060d}
 .drawer-1{top:7%;--open-x:0px;--open-y:8px;--drawer-glow:#76d8e4}.drawer-2{top:37%;--open-x:0px;--open-y:17px;--drawer-glow:#bea5f4}.drawer-3{top:67%;--open-x:0px;--open-y:12px;--drawer-glow:#efbc76}
 .drawer-bay:before{content:'';position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--drawer-glow) 75%,#151720),#151720 60%);box-shadow:0 -2px 13px color-mix(in srgb,var(--drawer-glow) 60%,transparent);opacity:0;transition:opacity .5s .08s}
-.is-active .drawer-bay:before{opacity:1}
+.is-active .drawer-bay:before{opacity:1;animation:drawer-breathe var(--glow-duration,3.7s) var(--glow-phase,0s) ease-in-out infinite}
+.drawer-1{--glow-duration:3.7s;--glow-phase:-.8s}.drawer-2{--glow-duration:4.9s;--glow-phase:-2.2s}.drawer-3{--glow-duration:4.3s;--glow-phase:-1.4s}
+@keyframes drawer-breathe{0%,100%{opacity:.46;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.4)}}
+.is-active .project-card{animation:card-bob var(--float-duration,4s) var(--float-phase,0s) ease-in-out infinite}
+.pipelines-card{--float-duration:4.6s;--float-phase:-.7s}.models-card{--float-duration:5.3s;--float-phase:-2s}.agents-card{--float-duration:4.1s;--float-phase:-1.3s}
+@keyframes card-bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
 .drawer-front{position:absolute;inset:0;background:linear-gradient(90deg,#777b86,#a9a9af 65%,#686c78);border:2px solid #363a46;box-shadow:inset 0 3px #d3d0d7,inset -4px 0 #343845,3px 5px #090d1599;transform:translate(0,0);transition:transform .7s cubic-bezier(.2,1.2,.3,1)}
 .is-active .drawer-front{transform:translate(var(--open-x),var(--open-y))}
 .drawer-front:before{content:'';position:absolute;left:0;right:0;top:-3px;height:3px;background:color-mix(in srgb,var(--drawer-glow) 65%,#a4a9ae);box-shadow:0 -2px 6px color-mix(in srgb,var(--drawer-glow) 50%,transparent)}
@@ -75,7 +81,7 @@
 /* Thick open pipe, two separate spring paths and three independent ML plots. */
 .pipe-skin{--pipe-fill:linear-gradient(90deg,#073c33 0 9%,#24866d 9% 20%,#77d5ad 20% 25%,#31a180 25% 42%,#238469 42% 72%,#125b4b 72% 88%,#062e29 88%);background:var(--pipe-fill);border:3px solid #0d5747;box-shadow:inset 4px 0 #89e0b55c,inset -5px 0 #001a17,4px 5px #061f1c}
 .pipe-rim{position:absolute;left:-13px;right:-13px;top:-19px;height:45px;background:var(--pipe-fill);border:4px solid #0d5747;box-shadow:0 6px #052f27,5px 4px #08221e;z-index:10;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%,0 6px)}
-.pipe-opening{position:absolute;inset:1px 1px 20px;background:#041b17;border-top:3px solid #142f25;box-shadow:inset 4px 4px #000c}
+.pipe-opening{position:absolute;inset:1px 1px 20px;background:var(--pipe-fill);border-top:3px solid #77d5ad}
 .pipe-lip{position:absolute;left:0;right:0;bottom:0;height:19px;background:var(--pipe-fill);border-top:3px solid #77d5ad;box-shadow:inset 0 -4px #125b4b}
 .pipe-bottom{position:absolute;left:-4px;right:-4px;bottom:-4px;height:12px;background:#15583f;border:3px solid #297953}
 .skills .bar-title{color:#f0f9df;left:15px}
@@ -101,11 +107,10 @@
 .drum-bottom{position:absolute;left:-3px;right:-3px;bottom:-3px;height:9px;background:#9faeb4;border-top:3px solid #4c5e70;box-shadow:0 3px #122639}
 .floor-legs{position:absolute;left:5px;right:5px;bottom:-12px;height:14px;border-inline:4px solid #aab6b6}
 .extracurriculars .bar-title{left:14px;font-size:clamp(18px,2.3vw,27px);color:#fff0db}
-.flamingo-pop{width:90%;left:-25%;top:-139px;--from-y:95px;--fly-x:-4%;--fly-r:-6deg;z-index:2}
+.flamingo-pop{width:90%;left:5%;top:-139px;--from-y:95px;--fly-x:0px;--fly-r:0deg;z-index:2}
 .claw-pop{width:140%;right:40%;top:28%;--from-x:55%;--fly-x:0px;--fly-r:-10deg;z-index:2;transition-delay:.06s}
 /* Mirror direction horizontally, keeping the wave upright and based on the floor. */
-.wave-pop{width:150%;right:90%;left:auto;top:auto;bottom:-9px;z-index:4;transition-delay:.12s;transform:translate(45%,18px) scale(.55) scaleX(-1)}
-.is-active .wave-pop{transform:translate(0,0) scale(1) scaleX(-1)}
+.splash-pop{width:160%;left:-30%;top:auto;bottom:-22px;z-index:4;transition-delay:.12s;--from-y:30px;--from-r:0deg;--fly-r:0deg}
 @media(max-width:700px){
   .portfolio .bell-nav{height:285px;min-height:285px;gap:8px;margin:170px auto 150px}
   .portfolio .bar .bar-caption{font-size:12px}
@@ -114,12 +119,13 @@
   .portfolio .bar-face,.portfolio .bar:is(:hover,:focus-visible,.is-preview,.is-active) .bar-face{border-width:1px}
   .book-skin{border-width:2px}.spine-band{height:14px}.band-top{top:31px}.band-bottom{bottom:31px}
   .education .bar-title{left:19%;font-size:20px}
-  .alma-pop{width:145%;left:-22.5%;right:auto;top:auto;bottom:90%}.tassel-back,.tassel-pop{height:51%;max-width:90%;left:25%;top:-10px}.blocki-pop{width:86%;left:49%;top:28%;--fly-x:15%;--fly-r:8deg}
+  .alma-pop{width:145%;left:-22.5%;right:auto;top:auto;bottom:90%}.tassel-back,.tassel-pop{height:auto;width:43%;max-width:none;left:54%;top:-5px}.blocki-pop{width:86%;left:49%;top:28%;--fly-x:15%;--fly-r:8deg}
+  .book-title{font-size:17px;letter-spacing:1px}
   .skyscraper-skin{border-width:2px}.window-grid{inset:18px 6px 14px;gap:6px 3px;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(14,1fr)}
   .window-grid i{border-top-width:1px}.rooftop{height:16px;border-width:2px}.antenna{height:30px;width:3px}
   .company-tcs{width:103%;right:83%;top:8%;--fly-x:-6px}.company-ncsa{width:85%;right:96%;top:36%;--fly-x:-6px}.company-dads{width:120%;right:78%;top:66%;--fly-x:-6px}
   .chicago-pin{width:83px;left:20%;top:-104px;--fly-x:0px}.pin-label{font-size:13px}.pin-marker{width:32px;height:42px}.pin-marker i{width:12px;height:12px;top:8px}
-  .office-paper{width:95%;left:78%}.paper-two{width:65%;left:94%}.paper-ball{width:49%;left:110%}
+  .office-paper{width:95%;left:78%}.paper-two{width:65%;left:94%}.paper-ball{width:36%;left:168%;top:9%}.ball-two{width:31%;left:73%;top:53%}
   .drawer-bay{left:4px;right:5px;border-width:2px}.drawer-1{--open-x:0px;--open-y:7px}.drawer-2{--open-x:0px;--open-y:13px}.drawer-3{--open-x:0px;--open-y:10px}
   .drawer-label{left:15%;right:15%;height:9px;top:9px}.drawer-handle{left:20%;right:20%;height:6px;top:28px}.drawer-keyhole{right:5px;bottom:6px}
   .projects .bar-title{left:6px;font-size:20px}.project-card{width:135%;padding:3px;border-width:2px}.card-name{font-size:9px;padding-top:3px}
@@ -129,11 +135,12 @@
   .skills-laptop{width:130%;left:70%;top:26%;--fly-x:0px;--fly-y:-8px;--fly-r:8deg}
   .ml-plot{width:100%;left:0;top:-18px}.ml-linear{--fly-x:-43%;--fly-y:-37px}.ml-logistic{--fly-x:43%;--fly-y:-68px}.ml-clusters{--fly-x:-3%;--fly-y:-104px}
   .drum{border-width:2px}.drum-head{height:13px;border-width:2px;top:-5px}.drum-lugs{left:5px;right:5px;top:13px;bottom:7px;background:repeating-linear-gradient(90deg,#d4d3c7 0 2px,#526579 2px 4px,transparent 4px calc(50% - 1px))}
-  .flamingo-pop{width:110%;left:-45%;top:-119px}.claw-pop{width:160%;right:40%;top:32%;--fly-x:0px}.wave-pop{width:170%;left:auto;right:85%;top:auto;bottom:-6px}
+  .flamingo-pop{width:110%;left:-5%;top:-119px}.claw-pop{width:160%;right:40%;top:32%;--fly-x:0px}.splash-pop{width:160%;left:-30%;bottom:-13px}
 }
 @media(max-width:359px){.portfolio .bell-nav{gap:6px}.portfolio .bar .bar-caption{font-size:11px}.portfolio .bar-title{font-size:17px}.skills-laptop{max-width:23vw}.project-card .card-name{font-size:8px}}
 @media(prefers-reduced-motion:reduce){
   .portfolio :is(.bar,.bar-face,.bar-title,.bar-pop,.bar-skin,.drawer-front,.bell-line){transition:none!important;animation:none!important}
   .pipe-sparks i{animation:none!important;opacity:0!important}
-  .drawer-bay:before{transition:none!important}
+  .drawer-bay:before{transition:none!important;animation:none!important;filter:none!important}
+  .is-active .project-card{animation:none!important;translate:0 0}
 }
