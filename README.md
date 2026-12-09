@@ -10,7 +10,7 @@ Run `node scripts/serve.mjs`, then open <http://127.0.0.1:4173>. The server bind
 
 The current homepage opens with a pixel-art recreation of the user's shelf/computer photo, extending into naturally dark under-desk space. It scrolls upward normally, with a subtle dim capped at12% after scrolling begins; no decay or cutoff mask. Greeting starts registered to the monitor, fits its display width, moves toward viewport center and lands above intro, reversing upward. Full mobile monitor retained. No zoom/stretch or plant animation.
 
-Bell bars currently establish geometry, color, focus, expansion and separate-page navigation. Their emblems/cabinet are simple interaction studies; detailed Alma Mater, Python, project scenes, paw, flamingo and wave artwork remains to be made. The five destination pages contain only an initial factual content foundation. Their illustrated designs and individual project pages follow homepage approval. The private IS-477 project remains pending access and a descriptive public title.
+The homepage hero and illustrated bell navigation are established; preserve their approved artwork and motion. Education has the approved Foellinger campus hero, shorter title handoff, compact cream degree paper with navy leather backing, and a framed desktop portrait. Relevant Coursework uses a horizontal timeline with arrow navigation through four academic years; its 21 school-linked courses retain nine chronological terms. The other four destination pages remain factual scaffolds. The private IS-477 project remains pending access and a descriptive public title.
 
 ## Edit
 
@@ -18,6 +18,7 @@ Bell bars currently establish geometry, color, focus, expansion and separate-pag
 - `assets/site.css`: responsive layout, typography and interaction styles.
 - `assets/home.js`: artwork-height-aware greeting alignment, opening distance, scroll hint and bar-to-page transition.
 - `assets/home.css`: opaque width-fitted scene, bounded sticky greeting and normal scroll layout.
+- `education/index.html`, `assets/education.css`, `assets/education.js`: dedicated Education page, responsive campus scene, reversible title handoff, degree paper and chronological coursework map.
 - `assets/art/desk-shadow-desktop-v02.png`: extended desktop art with natural under-desk shadows and separated lamp/jar.
 - `assets/art/desk-shadow-mobile-v02.png`: extended mobile portrait art with complete monitor frame/stand and separated lamp/jar. Earlier images and cutoff mask are retained but unused.
 - `assets/fonts/`: bundled Pixelify Sans and Open Font License.
