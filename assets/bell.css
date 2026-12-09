@@ -28,7 +28,7 @@
 .blocki-pop{width:78%;left:60%;top:23%;--from-x:-70%;--fly-x:27%;--fly-r:9deg;transition-delay:.06s}
 .tassel-back,.tassel-pop{height:auto;width:31%;max-width:none;left:61%;top:-7px;--from-y:15px;--fly-r:0deg;--from-r:0deg;transform-origin:50% 2%;transition-delay:.03s}
 .tassel-back{z-index:4}.tassel-pop{z-index:9}
-.book-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font-size:clamp(14px,1.6vw,19px);letter-spacing:0;color:#172c4a;text-shadow:1px 1px #ffc477;font-weight:600}
+.book-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;text-align:center;line-height:1.15;font-size:clamp(14px,1.6vw,19px);letter-spacing:0;color:#172c4a;text-shadow:1px 1px #ffc477;font-weight:600}
 /* Skyscraper with rooftop equipment and individual window panes. */
 .skyscraper-skin{border:3px solid #233e5d;background:repeating-linear-gradient(90deg,transparent 0 22%,#6786a733 22% 24%),linear-gradient(90deg,#172e48,#456b8a 43%,#1d3a57 83%);box-shadow:inset 5px 0 #789bb7,inset -7px 0 #091929,5px 6px #071320}
 .window-grid{position:absolute;inset:22px 12px 20px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(10,1fr);gap:7px 6px}

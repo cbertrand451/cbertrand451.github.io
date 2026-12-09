@@ -16,7 +16,7 @@ const modelGraphic = svg('<rect x="8" y="10" width="84" height="56" fill="#14213
 const agentGraphic = svg('<path d="M50 26V36H20V43M50 36H80V43" fill="none" stroke="#efbc76" stroke-width="2"/><path d="M16 40 20 45 24 40ZM76 40 80 45 84 40Z" fill="#efbc76"/><g fill="#142137" stroke="#efbc76" stroke-width="2"><rect x="38" y="8" width="24" height="18"/><rect x="8" y="46" width="24" height="20"/><rect x="68" y="46" width="24" height="20"/></g><g fill="#efbc76"><rect x="44" y="13" width="4" height="4"/><rect x="52" y="13" width="4" height="4"/><rect x="46" y="20" width="8" height="2"/></g><path d="M14 51 19 56 14 61M22 61H27M73 56 78 61 87 51" fill="none" stroke="#f3d4a7" stroke-width="2"/>');
 const card = (name, title, drawing) => pop(`project-card ${name}`,`<span class="card-mini">${drawing}</span><span class="card-name">${title}</span>`);
 
-const education = skin('book-skin','<span class="spine-band band-top"></span><span class="spine-band band-bottom"></span><span class="spine-stitch"></span><span class="book-title">Data Science for Dummies</span>')
+const education = skin('book-skin','<span class="spine-band band-top"></span><span class="spine-band band-bottom"></span><span class="spine-stitch"></span><span class="book-title">Data Science<br>for Dummies</span>')
   + art('alma-pop','education-alma-v02.png')
   + art('tassel-back','education-tassel-rear-v02.svg')
   + art('tassel-pop','education-tassel-front-v02.svg')
