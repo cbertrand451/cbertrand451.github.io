@@ -1,9 +1,6 @@
 /* Centered monitor art, native stationary greeting, and subtle scene dimming. */
 (() => {
   'use strict';
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let navigating = false;
-  const reduced = () => motion.matches;
   const hint = document.querySelector('.scroll-hint');
   const scene = document.querySelector('.room-scene');
   const art = scene.querySelector('.room-art');
@@ -48,21 +45,6 @@
   syncHint();
   document.querySelectorAll('.bar').forEach(link => {
     link.setAttribute('aria-label',link.querySelector('.bar-caption').textContent);
-    link.addEventListener('click',event => {
-      if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-      if(navigating){event.preventDefault();return;}
-      if(reduced())return;
-      event.preventDefault();navigating = true;
-      const rect = link.querySelector('.bar-face').getBoundingClientRect();
-      const wipe = document.querySelector('.page-wipe');
-      Object.assign(wipe.style,{left:`${rect.left}px`,top:`${rect.top}px`,width:`${rect.width}px`,height:`${rect.height}px`,borderColor:link.style.getPropertyValue('--accent')});
-      requestAnimationFrame(() => {
-        wipe.classList.add('active');
-        requestAnimationFrame(() => Object.assign(wipe.style,{left:'0px',top:'0px',width:`${innerWidth}px`,height:`${innerHeight}px`}));
-      });
-      setTimeout(() => location.assign(link.href),480);
-    });
   });
-  addEventListener('pageshow',() => {navigating = false;document.querySelector('.page-wipe').classList.remove('active');});
 })();
 
