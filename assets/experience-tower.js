@@ -9,7 +9,7 @@
   if (!renderer) { status.textContent = '3D preview unavailable in this browser'; window.experienceTower={select:()=>{}}; return; }
   const palette = {top:'#7895aa',front:'#345a78',side:'#19364e',edge:'#a0b8c5',dark:'#101e30',glass:'#294b65',light:'#e3c17c',floor:'#a3acb5'};
   const W=185, D=125, H=75;
-  let opened=0, active=3, requested=3, angle=40, sequence=0, pieces=[], currentFloor=null, opacity=1, destination=0, worldOffset=[0,0,0], hovered=null, pointer=null;
+  let opened=0, active=3, requested=3, angle=40, sequence=0, pieces=[], currentFloor=null, opacity=1, destination=0, worldOffset=[0,0,0], hovered=null, pointer=null, roomFrame=0, ncsaStarted=null, roomLastFrame=0, ncsaState=null, dadsStarted=null, dadsState=null;
   const clamp = x => Math.max(0, Math.min(1,x));
   const smooth = x => { x=clamp(x); return x*x*(3-2*x); };
   const phase = (p,a,b) => smooth((p-a)/(b-a));
@@ -43,19 +43,44 @@
     box(x+91,y+79,z+33,5,5,9,['#8099a6','#455d6d','#263e50']);
     box(x+78,y+83,z+40,36,4,24,['#aac3cc','#71c0ca','#294759']);
     face([[x+82,y+82.7,z+44],[x+110,y+82.7,z+44],[x+110,y+82.7,z+60],[x+82,y+82.7,z+60]],['#8fbcc8','#dfb87c','#9fbfd5','#9cd6d3'][idx]);
-    for(let j=0;j<3;j++)line([x+85,y+82.5,z+48+j*4],[x+102-j*3,y+82.5,z+48+j*4],'#244759');
+    if(idx>1)for(let j=0;j<3;j++)line([x+85,y+82.5,z+48+j*4],[x+102-j*3,y+82.5,z+48+j*4],'#244759');
     box(x+83,y+59,z+33,28,12,2,['#8497a2','#40596c','#314758']);
-    box(x+113,y+66,z+34,8,8,9,['#e8dac0','#bdb9aa','#868e8e']);
+    if(idx!==0)box(x+113,y+66,z+34,8,8,9,['#e8dac0','#bdb9aa','#868e8e']);
     box(x+86,y+29,z+10,26,25,9,['#3e566c','#203446','#172b3d']);
-    box(x+91,y+20,z+4,6,7,10,['#657f90','#3f596a','#233d50']);
-    box(x+84,y+25,z+19,7,7,23,['#71828b','#39465b','#273448']);
-    box(x+89,y+31,z+22,19,17,24,['#637d9a','#405b7b','#2a4262']);
-    box(x+91,y+34,z+46,14,13,14,['#cfb18a','#b28b6c','#806754']);
-    box(x+89,y+34,z+58,18,15,5,['#3c3638','#292a32','#20232c']);
-    box(x+103,y+44,z+33,6,18,5,['#647e9a','#4b6787','#304760']);
+    // Complete chair: centred pedestal, cross base and a full-width padded back.
+    box(x+96,y+38,z+3,6,6,9,['#657f90','#3f596a','#233d50']);
+    box(x+88,y+39,z+1,24,4,3,['#5c7385','#344b60','#24384c']);
+    box(x+98,y+29,z+1,4,24,3,['#5c7385','#344b60','#24384c']);
+    box(x+84,y+24,z+19,30,7,27,['#71899d','#394f67','#273d54']);
+    face([[x+87,y+23.7,z+23],[x+111,y+23.7,z+23],[x+111,y+23.7,z+43],[x+87,y+23.7,z+43]],'#2b4059');
+    line([x+89,y+23.5,z+40],[x+109,y+23.5,z+40],'#506981');
+    // Shared portrait cues: light shirt, navy trousers and swept, side-parted blonde hair.
+    box(x+89,y+31,z+22,19,17,24,['#e7edf1','#c8d9e6','#8eaac4']);
+    for(const px of [90,100]){
+      box(x+px,y+43,z+19,7,16,7,['#314b6c','#223954','#172b43']);
+      box(x+px,y+54,z+4,6,5,17,['#314b6c','#223954','#172b43']);
+      box(x+px,y+54,z+1,7,10,4,['#54565a','#333941','#222a33']);
+    }
+    box(x+91,y+34,z+46,14,13,14,['#e8c9ac','#d8b396','#b58f74']);
+    box(x+96,y+47,z+51,4,2,4,['#e8c9ac','#d8b396','#b58f74']);
+    box(x+89,y+33,z+58,18,16,4,['#d7c18d','#b6a173','#96835d']);
+    box(x+89,y+33,z+54,18,3,6,['#d4bc85','#bda678','#96835d']);
+    box(x+89,y+36,z+55,3,10,5,['#d7c18d','#b6a173','#96835d']);
+    box(x+104,y+36,z+55,3,9,4,['#ccb582','#b09a6d','#8f7b56']);
+    box(x+90,y+35,z+62,7,12,2,['#e4d09c','#c4af7f','#ac9669']);
+    box(x+98,y+36,z+62,8,11,1,['#d9c18c','#bda573','#a28c60']);
+    box(x+91,y+42,z+64,6,5,1,['#e6d4a4','#cbb98b','#b5a075']);
+    box(x+103,y+44,z+33,6,15,5,['#e7edf1','#c8d9e6','#8eaac4']);
+    box(x+104,y+59,z+33,5,6,4,['#e8c9ac','#d8b396','#b58f74']);
     // Simple role-specific props are illustrative, not employment claims.
-    if(idx===0){box(x+16,y+85,z+5,25,25,43,['#7d8e98','#293f54','#1d2f43']);for(let i=0;i<4;i++)frontWindow(x+20,y+84,z+12+i*8,16,4,i===2);}
-    if(idx===1){box(x+25,y+70,z+5,22,30,15,['#b28b69','#8c6b4e','#594b40']);box(x+25,y+72,z+20,16,20,3,['#ded5b8','#b8b7a5','#8f9c9a']);}
+    if(idx===0){
+      const seconds=ncsaStarted===null?0:(performance.now()-ncsaStarted)/1000;
+      ncsaState=window.drawNcsaRoom({x,y,z,box,face,line,seconds,still:reduced.matches});
+    }
+    if(idx===1){
+      const seconds=dadsStarted===null?0:(performance.now()-dadsStarted)/1000;
+      dadsState=window.drawDadsRoom({x,y,z,box,face,line,seconds,still:reduced.matches});
+    }
     if(idx>=2){box(x+146,y+76,z+5,25,28,27,['#748d9a','#294354','#193044']);for(let i=0;i<3;i++)line([x+150,y+75.5,z+12+i*6],[x+165,y+75.5,z+12+i*6],'#92c9c6');}
     opacity=1;
   }
@@ -122,9 +147,27 @@
     svg.dataset.hoveredFloor=hovered===null?'':String(hovered);
     svg.dataset.activeFloor=String(active);
     svg.dataset.progress=String(opened);
+    svg.dataset.ncsaStage=active===0&&opened>=.999&&ncsaState?ncsaState.stage:'';
+    svg.dataset.ncsaDataset=active===0&&ncsaState?String(ncsaState.index+1):'';
+    svg.dataset.dadsStage=active===1&&opened>=.999&&dadsState?dadsState.stage:'';
+    svg.dataset.dadsSale=active===1&&dadsState?dadsState.category:'';
+    svg.dataset.dadsBars=active===1&&dadsState?JSON.stringify(dadsState.bars):'';
+    syncRoomAnimation();
     status.textContent=opened<.01?'Building assembled':opened>.99?'Floor open':destination===0?'Floor returning':opened<.5?'Floor separating':'Walls retracting';
     document.querySelectorAll('[data-role]').forEach((tab,index)=>tab.setAttribute('aria-expanded',String(index===active&&opened>.01)));
   }
+  function syncRoomAnimation(){
+    const running=(active===0||active===1)&&opened>=.999&&!reduced.matches&&!document.hidden;
+    if(!running){if(roomFrame)cancelAnimationFrame(roomFrame);roomFrame=0;return;}
+    if(active===0&&ncsaStarted===null)ncsaStarted=performance.now();
+    if(active===1&&dadsStarted===null)dadsStarted=performance.now();
+    if(roomFrame)return;
+    roomFrame=requestAnimationFrame(now=>{
+      roomFrame=0;
+      if(now-roomLastFrame>=40){roomLastFrame=now;render();}else syncRoomAnimation();
+    });
+  }
+  document.addEventListener('visibilitychange',()=>syncRoomAnimation());
   function cancel(){ sequence++; }
   function tween(target,duration,token){
     return new Promise(resolve=>{
@@ -141,7 +184,7 @@
   async function select(index){
     cancel();requested=index;const token=sequence;
     if(index===active&&opened>.01){await tween(0,1500,token);return;}
-    if(index!==active){if(opened>.001&&!await tween(0,1100,token))return;if(token!==sequence)return;active=index;render();}
+    if(index!==active){if(opened>.001&&!await tween(0,1100,token))return;if(token!==sequence)return;active=index;ncsaStarted=null;dadsStarted=null;render();}
     await tween(1,2100,token);
   }
   window.experienceTower={select};

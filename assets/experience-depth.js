@@ -18,6 +18,29 @@
     let hitFaces=[];
     function color(hex,alpha){return [parseInt(hex.slice(1,3),16)/255,parseInt(hex.slice(3,5),16)/255,parseInt(hex.slice(5,7),16)/255,alpha];}
     function triangle(out,vertices,rgba,bias=0){for(const p of vertices)out.push(p[0]/325-1,1-p[1]/305,p[2]+bias,...rgba);}
+    // Concave emblems need ear clipping; a triangle fan fills the Block I notches.
+    function triangulate(vertices){
+      if(vertices.length<=4)return vertices.length===3?[[0,1,2]]:[[0,1,2],[0,2,3]];
+      const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+      const area=vertices.reduce((sum,p,i)=>{const q=vertices[(i+1)%vertices.length];return sum+p[0]*q[1]-q[0]*p[1];},0);
+      const sign=area>=0?1:-1,remaining=vertices.map((_,i)=>i),triangles=[];
+      while(remaining.length>3){
+        let clipped=false;
+        for(let j=0;j<remaining.length;j++){
+          const a=remaining[(j+remaining.length-1)%remaining.length],b=remaining[j],c=remaining[(j+1)%remaining.length];
+          if(sign*cross(vertices[a],vertices[b],vertices[c])<=1e-7)continue;
+          const contains=remaining.some(i=>i!==a&&i!==b&&i!==c&&
+            sign*cross(vertices[a],vertices[b],vertices[i])>=-1e-7&&
+            sign*cross(vertices[b],vertices[c],vertices[i])>=-1e-7&&
+            sign*cross(vertices[c],vertices[a],vertices[i])>=-1e-7);
+          if(contains)continue;
+          triangles.push([a,b,c]);remaining.splice(j,1);clipped=true;break;
+        }
+        if(!clipped)break;
+      }
+      if(remaining.length===3)triangles.push([...remaining]);
+      return triangles;
+    }
     function submit(data,mode){if(!data.length)return;gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);gl.drawArrays(mode,0,data.length/7);}
     function draw(records,angle,hovered=null){
       const el=angle*Math.PI/180,si=Math.sin(el),co=Math.cos(el);
@@ -34,8 +57,9 @@
         }
         if(item.kind==='line'){for(const p of vertices)lines.push(p[0]/325-1,1-p[1]/305,p[2]-.00015,...rgba);continue;}
         // Non-selectable surfaces also block picking through the roof or ground.
-        hitFaces.push({vertices,floor:item.floor,alpha:item.alpha});
-        const tris=[];for(let i=1;i<vertices.length-1;i++)triangle(tris,[vertices[0],vertices[i],vertices[i+1]],rgba);
+        const indices=triangulate(vertices);
+        hitFaces.push({vertices,indices,floor:item.floor,alpha:item.alpha});
+        const tris=[];for(const indices3 of indices)triangle(tris,indices3.map(i=>vertices[i]),rgba);
         if(item.alpha>.995)opaque.push(...tris);else transparent.push({data:tris,depth:vertices.reduce((sum,v)=>sum+v[2],0)/vertices.length});
       }
       gl.viewport(0,0,canvas.width,canvas.height);gl.clearColor(0,0,0,0);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -47,8 +71,8 @@
       const rect=canvas.getBoundingClientRect(),x=(clientX-rect.left)*650/rect.width,y=(clientY-rect.top)*610/rect.height;
       let best=Infinity,floor=null;
       // Barycentric interpolation uses the same projected depth as the GPU.
-      for(const face of hitFaces){if(face.alpha<.2)continue;const a=face.vertices[0];for(let i=1;i<face.vertices.length-1;i++){
-        const b=face.vertices[i],c=face.vertices[i+1],d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(d)<.00001)continue;
+      for(const face of hitFaces){if(face.alpha<.2)continue;for(const indices of face.indices){
+        const [a,b,c]=indices.map(i=>face.vertices[i]),d=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);if(Math.abs(d)<.00001)continue;
         const u=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/d,v=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/d,w=1-u-v;
         if(u>=0&&v>=0&&w>=0){const depth=u*a[2]+v*b[2]+w*c[2];if(depth<best){best=depth;floor=face.floor;}}
       }}return floor;
