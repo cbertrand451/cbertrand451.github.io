@@ -42,7 +42,7 @@
     canvas.className = 'pixel-transition';
     Object.assign(canvas.style, {
       position: 'fixed', inset: '0', width: '100%', height: '100%',
-      zIndex: '10000', pointerEvents: 'auto', imageRendering: 'pixelated'
+      zIndex: '10000', pointerEvents: 'none', imageRendering: 'pixelated'
     });
     context = canvas.getContext('2d');
     if (!context) { canvas = null; return false; }
@@ -74,11 +74,22 @@
   function navigate(destination) {
     navigating = true;
     if (motion.matches || !create(false)) { location.assign(destination); return; }
-    animate(() => location.assign(destination));
+    let committed = false;
+    const commit = () => {
+      if (committed) return;
+      committed = true;
+      clearTimeout(timer);
+      location.assign(destination);
+    };
+    // Navigation must complete even if animation frames are interrupted.
+    timer = setTimeout(commit, duration + 400);
+    animate(commit);
   }
+  // Support a previously cached homepage handler during a deployed-script update.
+  window.educationPixelTransition = navigate;
   // Delegation makes this the default for internal links on current and future pages.
   document.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.defaultPrevented || event.button > 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest?.('a[href]');
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
     const url = new URL(link.href);
@@ -99,7 +110,9 @@
         Promise.allSettled([hero?.decode(), document.fonts.ready]),
         new Promise(resolve => setTimeout(resolve, 3000))
       ]);
-      if (canvas) requestAnimationFrame(() => animate(clear));
+      if (canvas && !navigating) requestAnimationFrame(() => {
+        if (canvas && !navigating) animate(clear);
+      });
     }, { once: true });
   }
   addEventListener('resize', resize);
