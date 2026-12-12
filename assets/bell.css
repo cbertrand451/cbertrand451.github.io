@@ -1,5 +1,5 @@
 /* Shared distribution and independent illustrated layers. */
-.portfolio .bell-nav{isolation:isolate;gap:16px;padding:0;height:clamp(310px,40vh,390px);min-height:310px;width:min(100%,920px);margin:175px auto 116px;overflow:visible}
+.portfolio .bell-nav{isolation:isolate;gap:16px;padding:0;height:clamp(310px,40vh,390px);min-height:310px;width:min(100%,920px);margin:48px auto 116px;overflow:visible}
 .portfolio .bell-line{inset:0;width:100%;height:100%;z-index:1;opacity:1!important;transition:none;overflow:visible}
 .portfolio .bell-line path{stroke:#e1e2dc;stroke-width:5;stroke-linejoin:miter;stroke-linecap:butt}
 .portfolio .bar,.portfolio .bar:is(:hover,:focus-visible,.is-preview,.is-active){flex:1;z-index:2;transition:none;outline-offset:8px;touch-action:manipulation}
@@ -113,7 +113,7 @@
 .splash-pop{width:175%;left:-37.5%;top:auto;bottom:-20px;transition-delay:.12s;--from-y:30px;--from-r:0deg;--fly-r:0deg}
 .splash-rear{z-index:2}.splash-front{z-index:4}
 @media(max-width:700px){
-  .portfolio .bell-nav{height:285px;min-height:285px;gap:8px;margin:170px auto 150px}
+  .portfolio .bell-nav{height:285px;min-height:285px;gap:8px;margin:48px auto 150px}
   .portfolio .bar .bar-caption{font-size:12px}
   .portfolio .bar-title{font-size:19px;left:7px;bottom:12px}
   .portfolio .bar-arrow{font-size:12px;right:3px;bottom:5px}

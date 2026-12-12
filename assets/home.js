@@ -28,7 +28,15 @@
     const halfHeight = greeting.getBoundingClientRect().height/2;
     root.style.setProperty('--greeting-half-height',`${halfHeight}px`);
     if (root.classList.contains('home-return')) {
-      const clearance = Math.max(innerHeight*.3, halfHeight*2 + 64);
+      const portfolio = document.querySelector('#portfolio');
+      const paragraphHeight = portfolio.querySelector('.intro').getBoundingClientRect().height;
+      const paragraphGap = parseFloat(getComputedStyle(portfolio).paddingTop);
+      const blockHeight = halfHeight*2 + paragraphGap + paragraphHeight;
+      const headingTop = Math.max(24, (innerHeight - blockHeight)/2);
+      const inset = headingTop + halfHeight*2;
+      root.style.setProperty('--home-return-inset', `${inset}px`);
+      // Keep the image's bottom just above this centered landing, including short screens.
+      const clearance = inset + 24;
       root.style.setProperty('--opening-height',`${Math.max(innerHeight*1.4,sceneTop+renderedHeight+clearance)}px`);
     }
     syncHint();
