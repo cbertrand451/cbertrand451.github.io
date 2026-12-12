@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220" fill="none">
+  <defs>
+    <linearGradient id="front" x1="140" y1="0" x2="860" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#bd501b"/><stop offset=".22" stop-color="#f58236"/><stop offset=".44" stop-color="#ffac65"/><stop offset=".65" stop-color="#e86c26"/><stop offset=".86" stop-color="#f99448"/><stop offset="1" stop-color="#cd5c20"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e16b27"/><stop offset=".12" stop-color="#ffac65"/><stop offset=".28" stop-color="#bf501a"/><stop offset=".72" stop-color="#bf501a"/><stop offset=".88" stop-color="#ffac65"/><stop offset="1" stop-color="#e16b27"/>
+    </linearGradient>
+  </defs>
+  <path d="M20 65H280V205H0L65 135ZM720 65H980L935 135L1000 205H720Z" fill="url(#tail)"/>
+  <path d="M140 160L280 205V145ZM860 160L720 205V145Z" fill="#84370f"/>
+  <path d="M140 20H860V165H140Z" fill="url(#front)" stroke="#db7639" stroke-width="2"/>
+  <path d="M142 24H858" stroke="#ffc28a" stroke-opacity=".65" stroke-width="3"/>
+</svg>

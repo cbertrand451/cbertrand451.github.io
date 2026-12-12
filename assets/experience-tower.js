@@ -9,7 +9,7 @@
   if (!renderer) { status.textContent = '3D preview unavailable in this browser'; window.experienceTower={select:()=>{}}; return; }
   const palette = {top:'#7895aa',front:'#345a78',side:'#19364e',edge:'#a0b8c5',dark:'#101e30',glass:'#294b65',light:'#e3c17c',floor:'#a3acb5'};
   const W=185, D=125, H=75;
-  let opened=0, active=3, requested=3, angle=40, sequence=0, pieces=[], currentFloor=null, opacity=1, destination=0, worldOffset=[0,0,0], hovered=null, pointer=null, roomFrame=0, ncsaStarted=null, roomLastFrame=0, ncsaState=null, dadsStarted=null, dadsState=null;
+  let opened=0, active=3, requested=3, angle=40, sequence=0, pieces=[], currentFloor=null, opacity=1, destination=0, worldOffset=[0,0,0], hovered=null, pointer=null, roomFrame=0, ncsaStarted=null, roomLastFrame=0, ncsaState=null, dadsStarted=null, dadsState=null, internStarted=null, internState=null, currentStarted=null, currentState=null;
   const clamp = x => Math.max(0, Math.min(1,x));
   const smooth = x => { x=clamp(x); return x*x*(3-2*x); };
   const phase = (p,a,b) => smooth((p-a)/(b-a));
@@ -38,12 +38,11 @@
     if(visibility<.01) return;
     opacity=visibility;
     // Wood desk, four legs, a monitor, keyboard and a seated pixel figure.
-    box(x+56,y+55,z+28,85,39,5,['#cfad77','#8c6b47','#69533d']);
-    for(const [xx,yy] of [[60,59],[132,59],[60,85],[132,85]]) box(x+xx,y+yy,z+5,4,4,23,['#a68b64','#685442','#493e32']);
+    box(x+56,y+55,z+28,85,39,5,idx===3?['#e5eeed','#bdced3','#8fa7b3']:['#cfad77','#8c6b47','#69533d']);
+    for(const [xx,yy] of [[60,59],[132,59],[60,85],[132,85]]) box(x+xx,y+yy,z+5,4,4,23,idx===3?['#9fb4bf','#6b869a','#40596e']:['#a68b64','#685442','#493e32']);
     box(x+91,y+79,z+33,5,5,9,['#8099a6','#455d6d','#263e50']);
     box(x+78,y+83,z+40,36,4,24,['#aac3cc','#71c0ca','#294759']);
     face([[x+82,y+82.7,z+44],[x+110,y+82.7,z+44],[x+110,y+82.7,z+60],[x+82,y+82.7,z+60]],['#8fbcc8','#dfb87c','#9fbfd5','#9cd6d3'][idx]);
-    if(idx>1)for(let j=0;j<3;j++)line([x+85,y+82.5,z+48+j*4],[x+102-j*3,y+82.5,z+48+j*4],'#244759');
     box(x+83,y+59,z+33,28,12,2,['#8497a2','#40596c','#314758']);
     if(idx!==0)box(x+113,y+66,z+34,8,8,9,['#e8dac0','#bdb9aa','#868e8e']);
     box(x+86,y+29,z+10,26,25,9,['#3e566c','#203446','#172b3d']);
@@ -81,7 +80,14 @@
       const seconds=dadsStarted===null?0:(performance.now()-dadsStarted)/1000;
       dadsState=window.drawDadsRoom({x,y,z,box,face,line,seconds,still:reduced.matches});
     }
-    if(idx>=2){box(x+146,y+76,z+5,25,28,27,['#748d9a','#294354','#193044']);for(let i=0;i<3;i++)line([x+150,y+75.5,z+12+i*6],[x+165,y+75.5,z+12+i*6],'#92c9c6');}
+    if(idx===2){
+      const seconds=internStarted===null?0:(performance.now()-internStarted)/1000;
+      internState=window.drawTcsInternRoom({x,y,z,box,face,line,seconds,still:reduced.matches});
+    }
+    if(idx===3){
+      const seconds=currentStarted===null?0:(performance.now()-currentStarted)/1000;
+      currentState=window.drawTcsCurrentRoom({x,y,z,box,face,line,seconds,still:reduced.matches});
+    }
     opacity=1;
   }
   function floor(index,selected=false) {
@@ -125,6 +131,8 @@
     // Concrete curb and cool off-white street markings, with no warm floor tint.
     box(-150,-104,-11,385,4,9,['#88959e','#586b79','#3d515f']);
     for(const x of [-116,-36,44,124])face([[x,-135,-10.8],[x+36,-135,-10.8],[x+36,-131,-10.8],[x,-131,-10.8]],'#9aa8b1');
+    // A compact forecourt leaves the tighter camera focused on the building.
+    for(const piece of pieces)piece.vertices=piece.vertices.map(([x,y,z])=>[42.5+(x-42.5)*.6,5+(y-5)*.6,z]);
     // Parcel centre: (42.5, 5). Tower centre: (92.5, 62.5).
     // Translate the complete tower, including extracted rooms, by their difference.
     worldOffset=[-50,-57.5,0];
@@ -147,20 +155,25 @@
     svg.dataset.hoveredFloor=hovered===null?'':String(hovered);
     svg.dataset.activeFloor=String(active);
     svg.dataset.progress=String(opened);
+    window.experienceLogos?.draw(active,opened);
     svg.dataset.ncsaStage=active===0&&opened>=.999&&ncsaState?ncsaState.stage:'';
     svg.dataset.ncsaDataset=active===0&&ncsaState?String(ncsaState.index+1):'';
     svg.dataset.dadsStage=active===1&&opened>=.999&&dadsState?dadsState.stage:'';
     svg.dataset.dadsSale=active===1&&dadsState?dadsState.category:'';
     svg.dataset.dadsBars=active===1&&dadsState?JSON.stringify(dadsState.bars):'';
+    svg.dataset.internStage=active===2&&opened>=.999&&internState?internState.stage:'';
+    svg.dataset.currentStage=active===3&&opened>=.999&&currentState?currentState.stage:'';
     syncRoomAnimation();
     status.textContent=opened<.01?'Building assembled':opened>.99?'Floor open':destination===0?'Floor returning':opened<.5?'Floor separating':'Walls retracting';
     document.querySelectorAll('[data-role]').forEach((tab,index)=>tab.setAttribute('aria-expanded',String(index===active&&opened>.01)));
   }
   function syncRoomAnimation(){
-    const running=(active===0||active===1)&&opened>=.999&&!reduced.matches&&!document.hidden;
+    const running=opened>=.999&&!reduced.matches&&!document.hidden;
     if(!running){if(roomFrame)cancelAnimationFrame(roomFrame);roomFrame=0;return;}
     if(active===0&&ncsaStarted===null)ncsaStarted=performance.now();
     if(active===1&&dadsStarted===null)dadsStarted=performance.now();
+    if(active===2&&internStarted===null)internStarted=performance.now();
+    if(active===3&&currentStarted===null)currentStarted=performance.now();
     if(roomFrame)return;
     roomFrame=requestAnimationFrame(now=>{
       roomFrame=0;
@@ -184,11 +197,11 @@
   async function select(index){
     cancel();requested=index;const token=sequence;
     if(index===active&&opened>.01){await tween(0,1500,token);return;}
-    if(index!==active){if(opened>.001&&!await tween(0,1100,token))return;if(token!==sequence)return;active=index;ncsaStarted=null;dadsStarted=null;render();}
+    if(index!==active){if(opened>.001&&!await tween(0,1100,token))return;if(token!==sequence)return;active=index;ncsaStarted=null;dadsStarted=null;internStarted=null;currentStarted=null;render();}
     await tween(1,2100,token);
   }
   window.experienceTower={select};
-  angleInput.addEventListener('input',()=>{angle=Number(angleInput.value);document.getElementById('tower-degrees').textContent=`${angle}°`;render();});
+  angleInput.addEventListener('input',()=>{angle=Number(angleInput.value);angleInput.setAttribute('aria-valuetext',`${angle} degrees`);render();});
   svg.addEventListener('pointermove',event=>{
     if(event.pointerType==='touch')return;
     pointer={x:event.clientX,y:event.clientY};
