@@ -82,3 +82,8 @@
 .playing-card.turtle-card{padding:0;overflow:hidden;border:1px solid #6b604f;background:#343b3a;box-shadow:4px 6px #080b14}
 .turtle-card:before,.turtle-card:after{display:none}
 .turtle-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+
+/* CrowdCue's black audio rack and title plate stay distinct from other cards. */
+.playing-card.crowdcue-card{padding:0;overflow:hidden;border:1px solid #303433;background:#121212;box-shadow:4px 6px #080b14}
+.crowdcue-card:before,.crowdcue-card:after{display:none}
+.crowdcue-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
