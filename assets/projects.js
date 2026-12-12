@@ -29,12 +29,15 @@
   });
   const step = Math.PI*2/cards.length;
   let angle = Math.PI/2, offset = 0, targetOffset = 0;
-  let radius = 400, verticalRadius = 135;
+  let radius = 400, verticalRadius = 70, launchY = 0;
   let hovered = null, focused = null, selected = null, paused = false;
   let last = 0, start = null, frame = 0, current = -1;
   function resize() {
     radius = Math.min(416,(scene.clientWidth-cards[0].offsetWidth)/2-12);
-    verticalRadius = innerWidth <= 700 ? 120 : innerHeight <= 850 ? 100 : 135;
+    verticalRadius = innerWidth <= 700 ? 70 : innerHeight <= 850 ? 55 : 70;
+    const cabinet = document.querySelector('.project-cabinet');
+    // Emerge from the top drawer, then wrap around the cabinet's upper body.
+    launchY = cabinet.offsetTop + cabinet.offsetHeight * .2 - cards[0].offsetTop - cards[0].offsetHeight / 2;
     scene.style.setProperty('--orbit-width',`${radius*2}px`);
     wake();
   }
@@ -92,9 +95,10 @@
       const ease=1-(1-progress)**3;
       const bob=reduced.matches || held ? 0 : Math.sin(elapsed*1.7+index*1.9)*4;
       const x=Math.cos(theta)*radius*ease;
-      const y=(depth*verticalRadius+bob)*ease+76*(1-ease)-Math.sin(progress*Math.PI)*65;
-      const scale=(.86+.14*(depth+1)/2)*(.2+.8*ease);
-      card.style.transform=`translate(${x}px,${y}px) rotate(${Math.cos(theta)*7*ease}deg) scale(${scale})`;
+      const y=(depth*verticalRadius+bob)*ease+launchY*(1-ease)-Math.sin(progress*Math.PI)*65;
+      const scale=(.74+.32*(depth+1)/2)*(.2+.8*ease);
+      card.style.transform=`translate(${x}px,${y}px) perspective(900px) rotateY(${-Math.cos(theta)*22*ease}deg) rotate(${Math.cos(theta)*7*ease}deg) scale(${scale})`;
+      card.classList.toggle('is-front',depth>=0);
       card.style.opacity=String(Math.min(1,progress*5));
       card.style.pointerEvents=progress>.6 ? '' : 'none';
       card.style.zIndex=String(depth>=0 ? 20+Math.round(depth*10) : 5+Math.round((depth+1)*3));

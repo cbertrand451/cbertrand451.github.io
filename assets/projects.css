@@ -27,7 +27,7 @@
 .placeholder-art svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:3;shape-rendering:crispEdges}
 .playing-card .project-name{font-size:19px;font-weight:500;white-space:nowrap}
 .card-placeholder{font-size:11px;color:#62626b;margin-top:4px}
-.orbit-slot:is(:hover,:focus-within),.orbit-slot.is-selected{z-index:60!important}
+.orbit-slot.is-front:is(:hover,:focus-within),.orbit-slot.is-front.is-selected{z-index:60!important}
 .orbit-slot:is(:hover,:focus-within) .playing-card,.orbit-slot.is-selected .playing-card{transform:translateY(-18px) scale(1.12);background:#fff6e5;box-shadow:6px 12px #080b14,0 0 28px color-mix(in srgb,var(--card-accent) 24%,transparent)}
 .playing-card:focus-visible{outline-color:var(--card-accent)}
 .project-controls{display:flex;align-items:center;justify-content:center;gap:28px;position:relative;z-index:70;margin:8px auto 0;scroll-margin:24px}
@@ -42,3 +42,12 @@
 @media(max-width:700px){.projects-page{padding:24px 14px 28px}.projects-header h1{margin-top:30px}.project-scene{--card-width:102px;--card-height:144px;height:560px;margin-top:8px}.orbit-slot{top:220px}.orbit-guide{top:220px;height:240px}.project-cabinet{top:272px;width:166px;height:245px}.project-cabinet .drawer-label{top:9px;height:12px}.project-cabinet .drawer-handle{top:30px;height:8px;border-width:2px}.cabinet-shadow{top:510px;width:240px}.playing-card{padding:12px 8px;border-width:2px}.card-corner{font-size:14px;left:8px;top:7px}.card-corner-bottom{left:auto;top:auto;right:8px;bottom:7px}.placeholder-art{width:51px;height:51px;margin:5px 0 10px}.placeholder-art svg{width:33px;height:33px}.playing-card .project-name{font-size:15px}.card-placeholder{font-size:10px}.orbit-slot:is(:hover,:focus-within) .playing-card,.orbit-slot.is-selected .playing-card{transform:translateY(-12px) scale(1.08)}.project-controls{margin-top:0;gap:22px}.orbit-options{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.orbit-slot{will-change:auto}}
 @media(min-width:701px) and (max-height:850px){.projects-page{padding-top:22px;padding-bottom:20px}.projects-header h1{font-size:44px;margin-top:16px}.project-scene{--card-width:128px;--card-height:170px;height:470px}.orbit-slot{top:190px}.orbit-guide{top:190px;height:200px}.project-cabinet{top:230px;width:176px;height:225px}.project-cabinet .drawer-label{top:9px;height:12px}.project-cabinet .drawer-handle{top:30px;height:8px}.cabinet-shadow{top:448px}.placeholder-art{width:62px;height:62px;margin:6px 0 12px}.playing-card .project-name{font-size:17px}.project-controls{margin-top:0}.orbit-options{margin-top:16px;gap:4px}}
+
+/* The rear half of the orbit passes inside the cabinet's silhouette. */
+.project-cabinet{top:48px;height:554px}
+.orbit-slot{top:245px}
+.orbit-guide{top:245px;height:140px}
+.cabinet-shadow{top:594px}
+.orbit-slot.is-front:is(:hover,:focus-within),.orbit-slot.is-front.is-selected{z-index:60!important}
+@media(max-width:700px){.project-cabinet{top:42px;height:470px}.orbit-slot{top:205px}.orbit-guide{top:205px;height:140px}.cabinet-shadow{top:505px}}
+@media(min-width:701px) and (max-height:850px){.project-cabinet{top:35px;height:415px}.orbit-slot{top:200px}.orbit-guide{top:200px;height:110px}.cabinet-shadow{top:443px}}
