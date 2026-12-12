@@ -87,3 +87,8 @@
 .playing-card.crowdcue-card{padding:0;overflow:hidden;border:1px solid #303433;background:#121212;box-shadow:4px 6px #080b14}
 .crowdcue-card:before,.crowdcue-card:after{display:none}
 .crowdcue-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+
+/* Independent Study keeps its academic folio and separate short-title panel. */
+.playing-card.study-card{padding:0;overflow:hidden;border:1px solid #765134;background:#f1e2c3;box-shadow:4px 6px #080b14}
+.study-card:before,.study-card:after{display:none}
+.study-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}

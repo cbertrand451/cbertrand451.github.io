@@ -24,7 +24,7 @@
     slot.className = 'orbit-slot';
     slot.dataset.category = index < 3 ? 'dashboard' : index < 6 ? 'ml' : 'ai';
     slot.dataset.number = number;
-    slot.dataset.title = index === 0 ? 'Illini Basketball Dashboard' : index === 1 ? 'Sea Turtle Tracker' : index === 2 ? 'CrowdCue' : `Project ${number}`;
+    slot.dataset.title = index === 0 ? 'Illini Basketball Dashboard' : index === 1 ? 'Sea Turtle Tracker' : index === 2 ? 'CrowdCue' : index === 3 ? 'Independent Study' : `Project ${number}`;
     slot.style.setProperty('--card-accent',accent);
     slot.innerHTML = `<button class="playing-card" aria-label="Project ${number}, placeholder" aria-pressed="false"><span class="card-corner" aria-hidden="true">${number}</span><span class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="${icons[index]}"/></svg></span><span class="project-name">Project ${number}</span><span class="card-placeholder">Placeholder</span><span class="card-corner card-corner-bottom" aria-hidden="true">${number}</span></button>`;
     if (index === 0) {
@@ -38,6 +38,10 @@
     if (index === 2) {
       slot.style.setProperty('--card-accent','#1db954');
       slot.innerHTML = '<button class="playing-card crowdcue-card" aria-label="CrowdCue, hold card" aria-pressed="false"><img class="crowdcue-card-art" src="../assets/art/crowdcue-card-v02.png" alt="" decoding="async"><span class="sr-only">CrowdCue</span></button>';
+    }
+    if (index === 3) {
+      slot.style.setProperty('--card-accent','#c46b31');
+      slot.innerHTML = '<button class="playing-card study-card" aria-label="Independent Study, hold card" aria-pressed="false"><img class="study-card-art" src="../assets/art/independent-study-card-v03.png" alt="" decoding="async"><span class="sr-only">Independent Study</span></button>';
     }
     orbit.append(slot);
     return slot;
@@ -179,7 +183,7 @@
     const active=selected ?? focused ?? hovered ?? nearest;
     if(active !== current) {
       readout.textContent=cards[active].dataset.title;
-      document.querySelector('.placeholder-label').textContent=active < 2 ? 'Dashboard' : active === 2 ? 'Music app' : 'Placeholder';
+      document.querySelector('.placeholder-label').textContent=active < 2 ? 'Dashboard' : active === 2 ? 'Music app' : active === 3 ? 'Lesson series' : 'Placeholder';
       current=active;
     }
     if(elapsed>.7) document.body.classList.add('cards-launched');
