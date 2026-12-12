@@ -29,23 +29,30 @@
     orbit.append(slot);
     return slot;
   });
-  const categories = {dashboard:'Dashboards', ml:'Machine Learning', ai:'Agentic AI'};
+  const categories = {all:'All projects', dashboard:'Dashboards', ml:'Machine Learning', ai:'Agentic AI'};
   const categoryButtons = [...document.querySelectorAll('[data-category]')].filter(el => el.tagName === 'BUTTON');
-  let category = 'dashboard';
-  let activeCards = cards.filter(card => card.dataset.category === category);
+  let category = 'all';
+  let activeCards = [...cards];
+  // Progress runs in both directions, so filtering files unwanted cards away
+  // while the remaining cards keep moving instead of replaying their entrance.
+  const states = cards.map((card,index) => ({
+    progress:0, visible:true, readyAt:performance.now()+850+index*85,
+    phase:index*Math.PI*2/cards.length, phaseTarget:index*Math.PI*2/cards.length,
+    launchY:0,
+  }));
   let step = Math.PI*2/activeCards.length;
   let angle = Math.PI/2, offset = 0, targetOffset = 0;
-  let radius = 400, verticalRadius = 70, launchY = 0;
+  let radius = 400, verticalRadius = 70;
   let hovered = null, focused = null, selected = null, paused = false;
   let last = 0, start = null, frame = 0, current = -1;
   function resize() {
-    const firstCard = activeCards[0];
-    radius = Math.min(416,(scene.clientWidth-firstCard.offsetWidth)/2-12);
+    radius = Math.min(416,(scene.clientWidth-parseFloat(getComputedStyle(cards[0]).width))/2-12);
     verticalRadius = innerWidth <= 700 ? 70 : innerHeight <= 850 ? 55 : 70;
     const cabinet = document.querySelector('.project-cabinet');
-    const drawer = document.querySelector('.drawer-bay.is-open');
-    // Emerge from the chosen drawer, then wrap around the cabinet's upper body.
-    launchY = cabinet.offsetTop + drawer.offsetTop + drawer.offsetHeight*.5 - parseFloat(getComputedStyle(firstCard).top);
+    cards.forEach((card,index) => {
+      const drawer=document.querySelector(`.drawer-front[data-category="${card.dataset.category}"]`).parentElement;
+      states[index].launchY=cabinet.offsetTop+drawer.offsetTop+drawer.offsetHeight*.5-parseFloat(getComputedStyle(card).top);
+    });
     scene.style.setProperty('--orbit-width',`${radius*2}px`);
     wake();
   }
@@ -60,26 +67,33 @@
   function openCategory(next) {
     if (selected !== null) select(selected);
     category = next;
-    activeCards = cards.filter(card => card.dataset.category === category);
-    cards.forEach(card => {
-      card.hidden = card.dataset.category !== category;
-      card.style.opacity = '0';
+    activeCards = cards.filter(card => category === 'all' || card.dataset.category === category);
+    cards.forEach((card,index) => {
+      const state=states[index];
+      const visible=activeCards.includes(card);
+      if (visible !== state.visible) state.readyAt=performance.now();
+      state.visible=visible;
+      if (visible) {
+        card.hidden=false;
+        const target=activeCards.indexOf(card)*Math.PI*2/activeCards.length;
+        // Pick the nearest equivalent angle to avoid a full lap on filtering.
+        state.phaseTarget=state.phase+Math.atan2(Math.sin(target-state.phase),Math.cos(target-state.phase));
+      }
+      card.firstElementChild.tabIndex=visible ? 0 : -1;
     });
     categoryButtons.forEach(button => {
       const active = button.dataset.category === category;
       button.setAttribute('aria-pressed',String(active));
-      button.closest('.drawer-bay')?.classList.toggle('is-open',active);
+      button.closest('.drawer-bay')?.classList.toggle('is-open',category === 'all' || active);
     });
     document.querySelector('#category-status').textContent = `${categories[category]} · ${activeCards.length} placeholder cards`;
     orbit.setAttribute('aria-label',`${categories[category]} placeholder project cards`);
     hovered = focused = null;
-    angle = Math.PI/2;
-    offset = targetOffset = 0;
-    start = null; last = 0; current = -1;
+    current = -1;
     step = Math.PI*2/activeCards.length;
     resize();
   }
-  categoryButtons.forEach(button => button.addEventListener('click',() => openCategory(button.dataset.category)));
+  categoryButtons.forEach(button => button.addEventListener('click',() => openCategory(button.dataset.category === category ? 'all' : button.dataset.category)));
   function rotate(direction) {
     if (selected !== null) select(selected);
     targetOffset += direction*step;
@@ -119,23 +133,35 @@
     offset+=(targetOffset-offset)*(reduced.matches ? 1 : 1-Math.exp(-dt*6));
     if(Math.abs(targetOffset-offset)<.0001) offset=targetOffset;
     let nearest=0, nearestDistance=Infinity;
-    activeCards.forEach((card,orbitIndex) => {
-      const index=cards.indexOf(card);
-      const theta=angle+offset+orbitIndex*step;
+    cards.forEach((card,index) => {
+      const state=states[index];
+      const phaseDelta=state.phaseTarget-state.phase;
+      state.phase+=phaseDelta*(reduced.matches ? 1 : 1-Math.exp(-dt*4));
+      if (reduced.matches) state.progress=state.visible ? 1 : 0;
+      else if(now>=state.readyAt) state.progress=Math.max(0,Math.min(1,state.progress+dt*(state.visible ? 1/1.1 : -1/.85)));
+      card.hidden=state.progress===0 && !state.visible;
+      if (card.hidden) return;
+      const theta=angle+offset+state.phase;
       const depth=Math.sin(theta);
-      const progress=reduced.matches ? 1 : Math.max(0,Math.min(1,(elapsed-.85-orbitIndex*.085)/1.1));
+      const progress=state.progress;
       const ease=1-(1-progress)**3;
       const bob=reduced.matches || held ? 0 : Math.sin(elapsed*1.7+index*1.9)*4;
       const x=Math.cos(theta)*radius*ease;
-      const y=(depth*verticalRadius+bob)*ease+launchY*(1-ease)-Math.sin(progress*Math.PI)*65;
+      const y=(depth*verticalRadius+bob)*ease+state.launchY*(1-ease)-Math.sin(progress*Math.PI)*65;
       const scale=(.74+.32*(depth+1)/2)*(.2+.8*ease);
       card.style.transform=`translate(${x}px,${y}px) perspective(900px) rotateY(${-Math.cos(theta)*22*ease}deg) rotate(${Math.cos(theta)*7*ease}deg) scale(${scale})`;
-      card.classList.toggle('is-front',depth>=0);
+      card.classList.toggle('is-front',depth>=0 && progress>.3);
       card.style.opacity=String(Math.min(1,progress*5));
-      card.style.pointerEvents=progress>.6 ? '' : 'none';
-      card.style.zIndex=String(depth>=0 ? 20+Math.round(depth*10) : 5+Math.round((depth+1)*3));
+      card.style.pointerEvents=progress>.6 && state.visible ? '' : 'none';
+      card.style.zIndex=String(progress<.3 ? 5 : depth>=0 ? 20+Math.round(depth*10) : 5+Math.round((depth+1)*3));
       const distance=Math.abs(Math.atan2(Math.sin(theta-Math.PI/2),Math.cos(theta-Math.PI/2)));
-      if(distance<nearestDistance) { nearestDistance=distance; nearest=index; }
+      if(state.visible && distance<nearestDistance) { nearestDistance=distance; nearest=index; }
+    });
+    // Keep a receiving drawer open until its last departing card is filed.
+    document.querySelectorAll('.drawer-bay').forEach(drawer => {
+      const type=drawer.querySelector('[data-category]').dataset.category;
+      const receiving=cards.some((card,index) => card.dataset.category===type && !states[index].visible && states[index].progress>0);
+      drawer.classList.toggle('is-open',category==='all' || category===type || receiving);
     });
     const active=selected ?? focused ?? hovered ?? nearest;
     if(active !== current) { readout.textContent=`Project ${String(active+1).padStart(2,'0')}`; current=active; }
