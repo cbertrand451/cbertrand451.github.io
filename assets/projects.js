@@ -24,12 +24,16 @@
     slot.className = 'orbit-slot';
     slot.dataset.category = index < 3 ? 'dashboard' : index < 6 ? 'ml' : 'ai';
     slot.dataset.number = number;
-    slot.dataset.title = index === 0 ? 'Illini Basketball Dashboard' : `Project ${number}`;
+    slot.dataset.title = index === 0 ? 'Illini Basketball Dashboard' : index === 1 ? 'Sea Turtle Tracker' : `Project ${number}`;
     slot.style.setProperty('--card-accent',accent);
     slot.innerHTML = `<button class="playing-card" aria-label="Project ${number}, placeholder" aria-pressed="false"><span class="card-corner" aria-hidden="true">${number}</span><span class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="${icons[index]}"/></svg></span><span class="project-name">Project ${number}</span><span class="card-placeholder">Placeholder</span><span class="card-corner card-corner-bottom" aria-hidden="true">${number}</span></button>`;
     if (index === 0) {
       slot.style.setProperty('--card-accent','#587ca0');
       slot.innerHTML = '<button class="playing-card illini-card" aria-label="Illini Basketball Dashboard, hold card" aria-pressed="false"><img class="illini-card-art" src="../assets/art/illini-basketball-card-v03.png" alt="" decoding="async"><span class="project-name"><span>Illini Basketball</span><span>Dashboard</span></span></button>';
+    }
+    if (index === 1) {
+      slot.style.setProperty('--card-accent','#a59677');
+      slot.innerHTML = '<button class="playing-card turtle-card" aria-label="Sea Turtle Tracker, hold card" aria-pressed="false"><img class="turtle-card-art" src="../assets/art/sea-turtle-card-v05.png" alt="" decoding="async"><span class="sr-only">Sea Turtle Tracker</span></button>';
     }
     orbit.append(slot);
     return slot;
@@ -171,7 +175,7 @@
     const active=selected ?? focused ?? hovered ?? nearest;
     if(active !== current) {
       readout.textContent=cards[active].dataset.title;
-      document.querySelector('.placeholder-label').textContent=active === 0 ? 'Dashboard' : 'Placeholder';
+      document.querySelector('.placeholder-label').textContent=active < 2 ? 'Dashboard' : 'Placeholder';
       current=active;
     }
     if(elapsed>.7) document.body.classList.add('cards-launched');

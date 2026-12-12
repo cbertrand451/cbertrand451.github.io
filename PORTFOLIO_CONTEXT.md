@@ -575,3 +575,17 @@ User requested genuinely separate generated front and rear splashes because the 
 
 ## Raised bear paw side attachment
 New reference-based pixel paw/forearm v02 replaces rotated old claw. Upright paw with pads and silver claws, longer curved arm, orange/navy band. Exposed portion sits beside drums; root concealed by opaque shells. Desktop/mobile reviewed. See docs/design-ideas/023-raised-bear-paw-from-drum-side.md.
+
+## Project card direction — latest user correction, December 12, 2026
+
+Every project card must have its own visual identity: subject, palette, materials, edges and composition. Consistency comes from the simple chunky pixel art, not identical navy frames. Illinois retains its recessed navy basketball display. Sea Turtle Tracker's latest draft is beach/sand themed with turquoise shallows and an independent driftwood title sign. Do not copy one card's frame onto another project. Ground each design in its repository before choosing motifs.
+
+Every card needs a planned, uncluttered title area with internal padding and sufficient contrast. Title lettering must stay inside that area, away from subject art and borders, at desktop and mobile sizes. Illinois's live title is constrained to its existing navy bottom rail (83–97% of height), with responsive font sizes. Future generation prompts must explicitly reserve the title space and its exclusion zone. Turtle v02 remains a draft for user review.
+
+Sea Turtle card correction: no physical tracker, tag, or antenna attached to the turtle. Latest review draft is `assets/art/sea-turtle-card-v03.png`, with a natural shell, much simpler pixel clusters and broad flat shading. The separate GPS route remains in the water. Beach identity and padded driftwood title sign remain. Prefer this reduced-detail style for future card work. Draft remains unpublished pending user review.
+
+Latest correction: do not publish any Sea Turtle card yet. User rejected the bright beach palette and childish feel. Seek a technical, sophisticated marine-research direction: muted mineral sand/teal/olive, natural anatomy, restrained map motifs and a separate charcoal title panel, while retaining readable pixel art. v04 explores this direction and remains an unpublished draft. Illinois title-rail spacing fix was pushed separately in fd7092f.
+
+Sea Turtle v05 draft adds a substantially deeper sand/bronze frame, stepped bevels, inner walls and shadows. The charcoal title panel sits in its own recess below a raised crossbar. Interior remains the muted marine-research design. Explicit no-publication instruction still applies until user approves publishing this turtle card.
+
+Sea Turtle v05 approved for publishing: user said "Great push that". Approved muted survey-style card is integrated as dashboard card 02 using `assets/art/sea-turtle-card-v05.png`. Its white title is already contained within the recessed charcoal panel in the approved artwork; no duplicate overlay is added. This supersedes earlier no-publication requests for v05. Earlier unapproved drafts remain local. Next proposed repo: CrowdCue; README confirms a collaborative Spotify queue for guests while host retains playback control. Read source before designing that next card.
