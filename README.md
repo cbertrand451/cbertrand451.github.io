@@ -38,3 +38,9 @@ Run `node scripts/build.mjs` to copy public files into `dist/`. This does not pu
 
 `PORTFOLIO_CONTEXT.md` holds user requirements and source context. `docs/design-ideas/` holds concepts, references, versioned art, exact prompts and review records. These are working documentation, not public website content.
 
+
+## Projects cabinet preview — December 12, 2026
+
+The Projects bell bar opens `projects/`, which reuses the same three-drawer CSS cabinet from `assets/bell.css` at a larger size. `assets/projects.css` and `assets/projects.js` provide eight numbered playing-card placeholders, a staggered fly-out entrance, a wide clockwise elliptical orbit above the cabinet, gentle bobbing, and depth ordering. Hover or keyboard focus holds the orbit and lifts a card; click/tap toggles a held card. Left/right controls and keyboard arrows rotate in either direction. A pause button and reduced-motion support are included. Real project content remains pending. Nothing deployed.
+
+Orbit interaction reference: https://21st.dev/@olovajs/components/orbiting-carousel-with-animated-icons. Adapted upright positioning, hover hold and directional controls into dependency-free JavaScript with the portfolio's existing colors, font and cabinet.

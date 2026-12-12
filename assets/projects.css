@@ -1,0 +1,44 @@
+.projects-body{background:#000;min-height:100svh}
+.projects-page{max-width:1200px;margin:auto;padding:32px 32px 38px}
+.projects-header{position:relative;z-index:40}
+.projects-header .back-link{font-size:16px;color:#a9afa7}
+.projects-header .back-link:hover{color:#eee7d7}
+.projects-header h1{font-size:clamp(38px,5vw,60px);font-weight:500;line-height:1;margin:26px 0 0;text-align:center}
+.project-scene{--card-width:146px;--card-height:196px;position:relative;height:650px;isolation:isolate;margin:0 auto;max-width:1100px}
+.project-cabinet{position:absolute;left:50%;top:302px;width:218px;height:316px;transform:translateX(-50%);z-index:10}
+.project-cabinet .bar-skin{opacity:1;inset:0}
+.project-cabinet .cabinet-skin{border-width:4px;box-shadow:inset 4px 0 #c1c0c8,7px 8px #12131c}
+.project-cabinet .drawer-label{height:17px;top:13px}
+.project-cabinet .drawer-handle{top:42px;height:11px;border-width:3px}
+.project-cabinet .drawer-keyhole{right:12px;bottom:12px;width:5px;height:8px}
+.project-cabinet .drawer-1{--open-y:15px}.project-cabinet .drawer-2{--open-y:7px}.project-cabinet .drawer-3{--open-y:5px}
+.project-cabinet .drawer-front{transition-delay:.7s}
+.projects-body:not(.cards-launched) .drawer-front{transform:translate(0,0)}
+.cabinet-shadow{position:absolute;left:50%;top:607px;width:320px;height:35px;transform:translateX(-50%);background:radial-gradient(ellipse,#aaa0cf19,transparent 70%)}
+.orbit-guide{position:absolute;left:50%;top:280px;width:var(--orbit-width,820px);height:270px;border:1px dashed #b49af51b;border-radius:50%;transform:translate(-50%,-50%);z-index:0;pointer-events:none}
+.project-orbit{position:absolute;inset:0;pointer-events:none}
+.orbit-slot{position:absolute;left:50%;top:280px;width:var(--card-width);height:var(--card-height);margin-left:calc(var(--card-width) / -2);margin-top:calc(var(--card-height) / -2);pointer-events:auto;will-change:transform}
+.playing-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:18px 14px;background:#ece6d7;border:3px solid var(--card-accent);border-radius:5px;color:#242a39;box-shadow:4px 6px #080b14,inset 0 0 0 4px #ece6d7,inset 0 0 0 5px #34374435;transition:transform .25s,box-shadow .25s,background .25s;transform:translateY(0) scale(1);cursor:pointer}
+.playing-card:before,.playing-card:after{content:'';position:absolute;width:4px;height:4px;background:var(--card-accent)}
+.playing-card:before{top:9px;right:9px}.playing-card:after{bottom:9px;left:9px}
+.card-corner{position:absolute;left:12px;top:9px;font-size:19px;line-height:1}
+.card-corner-bottom{left:auto;top:auto;right:12px;bottom:9px;transform:rotate(180deg)}
+.placeholder-art{display:grid;place-items:center;width:76px;height:76px;border:2px solid #242d42;background:#142137;box-shadow:3px 3px #242a3933;margin:8px 0 16px;color:var(--card-accent)}
+.placeholder-art svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:3;shape-rendering:crispEdges}
+.playing-card .project-name{font-size:19px;font-weight:500;white-space:nowrap}
+.card-placeholder{font-size:11px;color:#62626b;margin-top:4px}
+.orbit-slot:is(:hover,:focus-within),.orbit-slot.is-selected{z-index:60!important}
+.orbit-slot:is(:hover,:focus-within) .playing-card,.orbit-slot.is-selected .playing-card{transform:translateY(-18px) scale(1.12);background:#fff6e5;box-shadow:6px 12px #080b14,0 0 28px color-mix(in srgb,var(--card-accent) 24%,transparent)}
+.playing-card:focus-visible{outline-color:var(--card-accent)}
+.project-controls{display:flex;align-items:center;justify-content:center;gap:28px;position:relative;z-index:70;margin:8px auto 0;scroll-margin:24px}
+.orbit-arrow{width:52px;height:48px;border:2px solid #555462;background:#17171e;font-size:29px;box-shadow:3px 3px #363440;transition:background .2s,translate .2s}
+.orbit-arrow:hover{background:#393144;border-color:#b49af5;translate:0 -2px}.orbit-arrow:active{translate:2px 2px;box-shadow:1px 1px #363440}
+.orbit-readout{min-width:130px;text-align:center;display:grid;gap:5px;font-size:21px}
+.placeholder-label{font-size:13px;color:#99939e}
+.orbit-options{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:22px;color:#8d8993;font-size:14px;text-align:center}
+.orbit-options p{margin:0}.orbit-options button{background:none;color:#b9a7d7;padding:8px;text-decoration:underline;text-underline-offset:5px}
+.no-script{text-align:center;color:#c4c9c1}
+@media(min-width:701px) and (min-height:900px){.project-scene{margin-top:30px}}
+@media(max-width:700px){.projects-page{padding:24px 14px 28px}.projects-header h1{margin-top:30px}.project-scene{--card-width:102px;--card-height:144px;height:560px;margin-top:8px}.orbit-slot{top:220px}.orbit-guide{top:220px;height:240px}.project-cabinet{top:272px;width:166px;height:245px}.project-cabinet .drawer-label{top:9px;height:12px}.project-cabinet .drawer-handle{top:30px;height:8px;border-width:2px}.cabinet-shadow{top:510px;width:240px}.playing-card{padding:12px 8px;border-width:2px}.card-corner{font-size:14px;left:8px;top:7px}.card-corner-bottom{left:auto;top:auto;right:8px;bottom:7px}.placeholder-art{width:51px;height:51px;margin:5px 0 10px}.placeholder-art svg{width:33px;height:33px}.playing-card .project-name{font-size:15px}.card-placeholder{font-size:10px}.orbit-slot:is(:hover,:focus-within) .playing-card,.orbit-slot.is-selected .playing-card{transform:translateY(-12px) scale(1.08)}.project-controls{margin-top:0;gap:22px}.orbit-options{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.orbit-slot{will-change:auto}}
+@media(min-width:701px) and (max-height:850px){.projects-page{padding-top:22px;padding-bottom:20px}.projects-header h1{font-size:44px;margin-top:16px}.project-scene{--card-width:128px;--card-height:170px;height:470px}.orbit-slot{top:190px}.orbit-guide{top:190px;height:200px}.project-cabinet{top:230px;width:176px;height:225px}.project-cabinet .drawer-label{top:9px;height:12px}.project-cabinet .drawer-handle{top:30px;height:8px}.cabinet-shadow{top:448px}.placeholder-art{width:62px;height:62px;margin:6px 0 12px}.playing-card .project-name{font-size:17px}.project-controls{margin-top:0}.orbit-options{margin-top:16px;gap:4px}}
