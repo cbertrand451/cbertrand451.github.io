@@ -61,8 +61,8 @@
     card.addEventListener('focusout',() => { focused=null; wake(); });
     card.firstElementChild.addEventListener('click',() => select(index));
   });
-  document.querySelector('#orbit-prev').addEventListener('click',() => rotate(-1));
-  document.querySelector('#orbit-next').addEventListener('click',() => rotate(1));
+  document.querySelector('#orbit-prev').addEventListener('click',() => rotate(1));
+  document.querySelector('#orbit-next').addEventListener('click',() => rotate(-1));
   pauseButton.addEventListener('click',() => {
     paused=!paused;
     pauseButton.setAttribute('aria-pressed',String(paused));
@@ -72,7 +72,7 @@
   scene.closest('main').addEventListener('keydown',event => {
     if(event.altKey || event.ctrlKey || event.metaKey) return;
     if(event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault(); rotate(event.key === 'ArrowRight' ? 1 : -1);
+      event.preventDefault(); rotate(event.key === 'ArrowRight' ? -1 : 1);
     }
     if(event.key === 'Escape' && selected !== null) select(selected);
   });

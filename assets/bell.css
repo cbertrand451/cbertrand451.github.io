@@ -56,7 +56,7 @@
 .cabinet-skin{background:linear-gradient(90deg,#484a52 0 5%,#9a9ba4 5% 9%,#727580 9% 88%,#424550 88% 96%,#292c36 96%);border:3px solid #2d303b;box-shadow:inset 3px 0 #c1c0c8,5px 6px #12131c}
 .cabinet-cap{position:absolute;left:-4px;right:-4px;top:-7px;height:12px;background:#a5a6ad;border:3px solid #41434e;box-shadow:0 4px #20232c}
 .drawer-bay{position:absolute;left:9px;right:13px;height:26%;border:3px solid #333540;background:#151720;box-shadow:inset 0 4px #05060d}
-.drawer-1{top:7%;--open-x:0px;--open-y:8px;--drawer-glow:#76d8e4}.drawer-2{top:37%;--open-x:0px;--open-y:17px;--drawer-glow:#bea5f4}.drawer-3{top:67%;--open-x:0px;--open-y:12px;--drawer-glow:#efbc76}
+.drawer-1{top:7%;--open-x:0px;--open-y:8px;--drawer-glow:#dededb}.drawer-2{top:37%;--open-x:0px;--open-y:17px;--drawer-glow:#dededb}.drawer-3{top:67%;--open-x:0px;--open-y:12px;--drawer-glow:#dededb}
 .drawer-bay:before{content:'';position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--drawer-glow) 75%,#151720),#151720 60%);box-shadow:0 -2px 13px color-mix(in srgb,var(--drawer-glow) 60%,transparent);opacity:0;transition:opacity .5s .08s}
 .is-active .drawer-bay:before{opacity:1;animation:drawer-breathe var(--glow-duration,3.7s) var(--glow-phase,0s) ease-in-out infinite}
 .drawer-1{--glow-duration:3.7s;--glow-phase:-.8s}.drawer-2{--glow-duration:4.9s;--glow-phase:-2.2s}.drawer-3{--glow-duration:4.3s;--glow-phase:-1.4s}
