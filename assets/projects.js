@@ -24,8 +24,13 @@
     slot.className = 'orbit-slot';
     slot.dataset.category = index < 3 ? 'dashboard' : index < 6 ? 'ml' : 'ai';
     slot.dataset.number = number;
+    slot.dataset.title = index === 0 ? 'Illini Basketball Dashboard' : `Project ${number}`;
     slot.style.setProperty('--card-accent',accent);
     slot.innerHTML = `<button class="playing-card" aria-label="Project ${number}, placeholder" aria-pressed="false"><span class="card-corner" aria-hidden="true">${number}</span><span class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="${icons[index]}"/></svg></span><span class="project-name">Project ${number}</span><span class="card-placeholder">Placeholder</span><span class="card-corner card-corner-bottom" aria-hidden="true">${number}</span></button>`;
+    if (index === 0) {
+      slot.style.setProperty('--card-accent','#587ca0');
+      slot.innerHTML = '<button class="playing-card illini-card" aria-label="Illini Basketball Dashboard, hold card" aria-pressed="false"><img class="illini-card-art" src="../assets/art/illini-basketball-card-v03.png" alt="" decoding="async"><span class="project-name"><span>Illini Basketball</span><span>Dashboard</span></span></button>';
+    }
     orbit.append(slot);
     return slot;
   });
@@ -86,8 +91,8 @@
       button.setAttribute('aria-pressed',String(active));
       button.closest('.drawer-bay')?.classList.toggle('is-open',category === 'all' || active);
     });
-    document.querySelector('#category-status').textContent = `${categories[category]} · ${activeCards.length} placeholder cards`;
-    orbit.setAttribute('aria-label',`${categories[category]} placeholder project cards`);
+    document.querySelector('#category-status').textContent = `${categories[category]} · ${activeCards.length} cards`;
+    orbit.setAttribute('aria-label',`${categories[category]} project cards`);
     hovered = focused = null;
     current = -1;
     step = Math.PI*2/activeCards.length;
@@ -164,7 +169,11 @@
       drawer.classList.toggle('is-open',category==='all' || category===type || receiving);
     });
     const active=selected ?? focused ?? hovered ?? nearest;
-    if(active !== current) { readout.textContent=`Project ${String(active+1).padStart(2,'0')}`; current=active; }
+    if(active !== current) {
+      readout.textContent=cards[active].dataset.title;
+      document.querySelector('.placeholder-label').textContent=active === 0 ? 'Dashboard' : 'Placeholder';
+      current=active;
+    }
     if(elapsed>.7) document.body.classList.add('cards-launched');
     if(!reduced.matches || offset !== targetOffset) frame=requestAnimationFrame(tick);
   }
