@@ -2,6 +2,12 @@
 (() => {
   'use strict';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const homePath = new URL('../', document.currentScript.src).pathname;
+  const onHome = location.pathname === homePath || location.pathname === `${homePath}index.html`;
+  if (onHome && (location.hash === '#portfolio' || history.state?.portfolioReturn)) {
+    document.documentElement.classList.add('home-return');
+    history.scrollRestoration = 'manual';
+  }
   let canvas, context, frame, timer;
   let columns, rows, tile;
   let lastProgress = 0, revealing = false;
@@ -73,6 +79,8 @@
   }
   function navigate(destination) {
     navigating = true;
+    // Browser Back must land at the introduction too, even after leaving a clean URL.
+    if (onHome) history.replaceState({ ...history.state, portfolioReturn: true }, '');
     if (motion.matches || !create(false)) { location.assign(destination); return; }
     let committed = false;
     const commit = () => {
@@ -107,11 +115,14 @@
     document.addEventListener('DOMContentLoaded', async () => {
       const hero = document.querySelector('img[fetchpriority="high"], .room-art');
       await Promise.race([
-        Promise.allSettled([hero?.decode(), document.fonts.ready]),
+        Promise.allSettled([hero?.decode(), document.fonts.ready, window.homeReady]),
         new Promise(resolve => setTimeout(resolve, 3000))
       ]);
       if (canvas && !navigating) requestAnimationFrame(() => {
-        if (canvas && !navigating) animate(clear);
+        if (canvas && !navigating) {
+          window.positionHomeReturn?.();
+          animate(clear);
+        }
       });
     }, { once: true });
   }
@@ -120,6 +131,7 @@
     navigating = false;
     if (event.persisted) {
       clear();
+      window.positionHomeReturn?.(true);
       if (!motion.matches && create(true)) animate(clear);
     }
   });

@@ -24,7 +24,9 @@ The homepage hero and illustrated bell navigation are established; preserve thei
 - `assets/art/desk-shadow-mobile-v02.png`: extended mobile portrait art with complete monitor frame/stand and separated lamp/jar. Earlier images and cutoff mask are retained but unused.
 - `assets/fonts/`: bundled Pixelify Sans and Open Font License.
 - Section directories use `index.html` for direct visits and refreshes on GitHub Pages.
+- External website links use `target="_blank" rel="noopener noreferrer"` to open in a new tab. Keep internal portfolio navigation in the same tab and preserve the github.io project link.
 - `assets/pixel-transition.js`: shared top-down pixel cover/reveal for every internal page change. Include it synchronously in the head of every new page. It also reveals fresh loads and history navigation, respects reduced motion, and preserves in-page anchors, external links, downloads, and new-tab actions.
+- Returning home (including browser Back) settles the greeting and introduction before the pixel reveal. Hero artwork stays above the landing viewport and bell navigation begins below it; first visits keep the hero opening.
 
 Current artwork is a draft awaiting aesthetic review. Darkness is painted into the environment; additional scroll space lets the underside lead into intro. A subtle scroll dim supplements it. Exact prompts and checks are in design ideas008/009. Only user-supplied/approved copy belongs in visible content; do not add taglines, slogans or filler text.
 

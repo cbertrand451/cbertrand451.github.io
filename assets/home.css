@@ -40,3 +40,12 @@ html{scroll-behavior:smooth}
 
 
 
+
+/* Return visits reveal a settled greeting and introduction; navigation is below the fold. */
+html.home-return{scroll-behavior:auto!important}
+.home-return .portfolio{scroll-margin-top:calc(var(--greeting-half-height,50px)*2 + 32px)}
+.home-return .portfolio .intro{min-height:calc(100svh - var(--greeting-half-height,50px)*2 - 67px)}
+@media(max-width:700px){
+  .home-return .portfolio{scroll-margin-top:calc(var(--greeting-half-height,50px)*2 + 24px)}
+  .home-return .portfolio .intro{min-height:calc(100svh - var(--greeting-half-height,50px)*2 - 52px)}
+}

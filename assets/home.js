@@ -27,6 +27,10 @@
     }
     const halfHeight = greeting.getBoundingClientRect().height/2;
     root.style.setProperty('--greeting-half-height',`${halfHeight}px`);
+    if (root.classList.contains('home-return')) {
+      const clearance = Math.max(innerHeight*.3, halfHeight*2 + 64);
+      root.style.setProperty('--opening-height',`${Math.max(innerHeight*1.4,sceneTop+renderedHeight+clearance)}px`);
+    }
     syncHint();
   }
   function syncHint() {
@@ -41,7 +45,24 @@
   addEventListener('resize',() => {alignGreeting();syncHint();});
   art.addEventListener('load',alignGreeting);
   document.fonts.ready.then(alignGreeting);
+  // Finish layout and jump behind the opaque pixel cover, never smooth-scroll
+  // through the artwork or restore the last selected bell on a return visit.
+  window.positionHomeReturn = (returning = false) => {
+    if (returning) root.classList.add('home-return');
+    if (!root.classList.contains('home-return')) return;
+    alignGreeting();
+    document.querySelector('#portfolio').scrollIntoView({ behavior: 'instant', block: 'start' });
+    syncHint();
+  };
+  window.homeReady = Promise.allSettled([art.decode(), document.fonts.ready]).then(() => {
+    alignGreeting();
+    window.positionHomeReturn();
+  });
+  // Native fragment navigation runs around load; repeat the same instant landing
+  // after it, so a slow image/font cannot move the introduction during the reveal.
+  addEventListener('load', () => window.positionHomeReturn());
   alignGreeting();
+  window.positionHomeReturn();
   syncHint();
   document.querySelectorAll('.bar').forEach(link => {
     link.setAttribute('aria-label',link.querySelector('.bar-caption').textContent);
