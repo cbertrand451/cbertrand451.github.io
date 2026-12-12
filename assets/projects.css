@@ -51,3 +51,19 @@
 .orbit-slot.is-front:is(:hover,:focus-within),.orbit-slot.is-front.is-selected{z-index:60!important}
 @media(max-width:700px){.project-cabinet{top:42px;height:470px}.orbit-slot{top:205px}.orbit-guide{top:205px;height:140px}.cabinet-shadow{top:505px}}
 @media(min-width:701px) and (max-height:850px){.project-cabinet{top:35px;height:415px}.orbit-slot{top:200px}.orbit-guide{top:200px;height:110px}.cabinet-shadow{top:443px}}
+
+/* Drawer category controls remain accessible when a card crosses the cabinet. */
+.project-categories{position:relative;z-index:70;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px auto 0}
+.project-categories button{padding:9px 13px;background:#17171e;border:1px solid #555462;font-size:14px;color:#bbb8c0}
+.project-categories button[aria-pressed=true]{color:#fff5df;border-color:#dededb;background:#34333a;box-shadow:0 2px #dededb}
+.project-categories button:hover{color:#fff;border-color:#dededb}
+.project-cabinet .drawer-front{pointer-events:auto;width:100%;height:100%;padding:0;cursor:pointer;transform:translate(0,0);transition-delay:0s}
+.project-cabinet .drawer-bay.is-open .drawer-front{transform:translate(var(--open-x),var(--open-y))}
+.project-cabinet .drawer-bay:not(.is-open):before{animation:none;opacity:.12}
+.project-cabinet .drawer-label{display:grid;place-items:center;left:8%;right:8%;top:12px;height:32px;padding:2px;font-size:13px;line-height:1.05;color:#30323e;font-style:normal}
+.project-cabinet .drawer-handle{top:57px}
+.project-cabinet .drawer-front:hover .drawer-label{background:#fff6e5}
+.project-cabinet .drawer-front:focus-visible{outline:2px solid #fff5df;outline-offset:4px}
+.project-cabinet .drawer-front[aria-pressed=true] .drawer-label{background:#fff6e5}
+#category-status{color:#dededb}
+@media(max-width:700px){.project-categories{gap:5px;margin-top:16px}.project-categories button{font-size:12px;padding:9px}.project-cabinet .drawer-label{font-size:12px}.project-cabinet .drawer-handle{top:55px}.orbit-options{padding-inline:8px}}

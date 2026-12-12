@@ -2,20 +2,25 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects · Colin Bertrand</title>
-<link rel="stylesheet" href="../assets/site.css?v=20261212-4"><link rel="stylesheet" href="../assets/bell.css?v=20261212-3"><link rel="stylesheet" href="../assets/projects.css?v=20261212-2">
-<script src="../assets/pixel-transition.js?v=20261211-3"></script><script defer src="../assets/projects.js?v=20261212-3"></script>
+<link rel="stylesheet" href="../assets/site.css?v=20261212-4"><link rel="stylesheet" href="../assets/bell.css?v=20261212-3"><link rel="stylesheet" href="../assets/projects.css?v=20261212-5">
+<script src="../assets/pixel-transition.js?v=20261211-3"></script><script defer src="../assets/projects.js?v=20261212-5"></script>
 </head><body class="projects-body"><a class="skip-link" href="#project-controls">Skip to project controls</a>
 <main class="projects-page"><header class="projects-header"><a class="back-link" href="../#portfolio">↙ Back to portfolio</a><h1>Projects</h1></header>
+<div class="project-categories" role="group" aria-label="Choose a project drawer">
+<button data-category="dashboard" aria-pressed="true">Dashboards</button>
+<button data-category="ml" aria-pressed="false">Machine Learning</button>
+<button data-category="ai" aria-pressed="false">Agentic AI</button>
+</div>
 <section class="project-scene" aria-label="Project cards orbiting the file cabinet" aria-describedby="orbit-help">
 <div class="orbit-guide" aria-hidden="true"></div><div class="cabinet-shadow" aria-hidden="true"></div>
-<div class="project-cabinet is-active" aria-hidden="true"><div class="bar-skin cabinet-skin"><span class="cabinet-cap"></span>
-<span class="drawer-bay drawer-1"><span class="drawer-front"><i class="drawer-label"></i><i class="drawer-handle"></i><i class="drawer-keyhole"></i></span></span>
-<span class="drawer-bay drawer-2"><span class="drawer-front"><i class="drawer-label"></i><i class="drawer-handle"></i><i class="drawer-keyhole"></i></span></span>
-<span class="drawer-bay drawer-3"><span class="drawer-front"><i class="drawer-label"></i><i class="drawer-handle"></i><i class="drawer-keyhole"></i></span></span><span class="cabinet-feet"></span></div></div>
+<div class="project-cabinet is-active"><div class="bar-skin cabinet-skin"><span class="cabinet-cap"></span>
+<span class="drawer-bay drawer-1 is-open"><button class="drawer-front" data-category="dashboard" aria-label="Open Dashboards drawer" aria-pressed="true"><span class="drawer-label">Dashboards</span><i class="drawer-handle"></i><i class="drawer-keyhole"></i></button></span>
+<span class="drawer-bay drawer-2"><button class="drawer-front" data-category="ml" aria-label="Open Machine Learning drawer" aria-pressed="false"><span class="drawer-label">Machine Learning</span><i class="drawer-handle"></i><i class="drawer-keyhole"></i></button></span>
+<span class="drawer-bay drawer-3"><button class="drawer-front" data-category="ai" aria-label="Open Agentic AI drawer" aria-pressed="false"><span class="drawer-label">Agentic AI</span><i class="drawer-handle"></i><i class="drawer-keyhole"></i></button></span><span class="cabinet-feet"></span></div></div>
 <div class="project-orbit" role="group" aria-label="Placeholder project cards"></div></section>
 <div class="project-controls" id="project-controls" role="group" aria-label="Rotate project cards">
 <button class="orbit-arrow" id="orbit-prev" aria-label="Rotate cards clockwise" title="Rotate clockwise (left arrow)">←</button>
 <div class="orbit-readout"><span id="project-current">Project 01</span><span class="placeholder-label">Placeholder</span></div>
 <button class="orbit-arrow" id="orbit-next" aria-label="Rotate cards counterclockwise" title="Rotate counterclockwise (right arrow)">→</button></div>
-<div class="orbit-options"><p id="orbit-help">Hover a card to hold it · Use arrows to browse</p><button id="orbit-pause" aria-pressed="false">Pause rotation</button></div>
+<div class="orbit-options"><p id="category-status" role="status">Dashboards · 3 placeholder cards</p><p id="orbit-help">Choose a drawer · Hover a card to hold it · Use arrows to browse</p><button id="orbit-pause" aria-pressed="false">Pause rotation</button></div>
 <noscript><p class="no-script">Enable JavaScript to preview the floating project cards.</p></noscript></main></body></html>

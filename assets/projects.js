@@ -22,22 +22,30 @@
     const number = String(index+1).padStart(2,'0');
     const slot = document.createElement('div');
     slot.className = 'orbit-slot';
+    slot.dataset.category = index < 3 ? 'dashboard' : index < 6 ? 'ml' : 'ai';
+    slot.dataset.number = number;
     slot.style.setProperty('--card-accent',accent);
     slot.innerHTML = `<button class="playing-card" aria-label="Project ${number}, placeholder" aria-pressed="false"><span class="card-corner" aria-hidden="true">${number}</span><span class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="${icons[index]}"/></svg></span><span class="project-name">Project ${number}</span><span class="card-placeholder">Placeholder</span><span class="card-corner card-corner-bottom" aria-hidden="true">${number}</span></button>`;
     orbit.append(slot);
     return slot;
   });
-  const step = Math.PI*2/cards.length;
+  const categories = {dashboard:'Dashboards', ml:'Machine Learning', ai:'Agentic AI'};
+  const categoryButtons = [...document.querySelectorAll('[data-category]')].filter(el => el.tagName === 'BUTTON');
+  let category = 'dashboard';
+  let activeCards = cards.filter(card => card.dataset.category === category);
+  let step = Math.PI*2/activeCards.length;
   let angle = Math.PI/2, offset = 0, targetOffset = 0;
   let radius = 400, verticalRadius = 70, launchY = 0;
   let hovered = null, focused = null, selected = null, paused = false;
   let last = 0, start = null, frame = 0, current = -1;
   function resize() {
-    radius = Math.min(416,(scene.clientWidth-cards[0].offsetWidth)/2-12);
+    const firstCard = activeCards[0];
+    radius = Math.min(416,(scene.clientWidth-firstCard.offsetWidth)/2-12);
     verticalRadius = innerWidth <= 700 ? 70 : innerHeight <= 850 ? 55 : 70;
     const cabinet = document.querySelector('.project-cabinet');
-    // Emerge from the top drawer, then wrap around the cabinet's upper body.
-    launchY = cabinet.offsetTop + cabinet.offsetHeight * .2 - cards[0].offsetTop - cards[0].offsetHeight / 2;
+    const drawer = document.querySelector('.drawer-bay.is-open');
+    // Emerge from the chosen drawer, then wrap around the cabinet's upper body.
+    launchY = cabinet.offsetTop + drawer.offsetTop + drawer.offsetHeight*.5 - parseFloat(getComputedStyle(firstCard).top);
     scene.style.setProperty('--orbit-width',`${radius*2}px`);
     wake();
   }
@@ -49,6 +57,29 @@
     });
     wake();
   }
+  function openCategory(next) {
+    if (selected !== null) select(selected);
+    category = next;
+    activeCards = cards.filter(card => card.dataset.category === category);
+    cards.forEach(card => {
+      card.hidden = card.dataset.category !== category;
+      card.style.opacity = '0';
+    });
+    categoryButtons.forEach(button => {
+      const active = button.dataset.category === category;
+      button.setAttribute('aria-pressed',String(active));
+      button.closest('.drawer-bay')?.classList.toggle('is-open',active);
+    });
+    document.querySelector('#category-status').textContent = `${categories[category]} · ${activeCards.length} placeholder cards`;
+    orbit.setAttribute('aria-label',`${categories[category]} placeholder project cards`);
+    hovered = focused = null;
+    angle = Math.PI/2;
+    offset = targetOffset = 0;
+    start = null; last = 0; current = -1;
+    step = Math.PI*2/activeCards.length;
+    resize();
+  }
+  categoryButtons.forEach(button => button.addEventListener('click',() => openCategory(button.dataset.category)));
   function rotate(direction) {
     if (selected !== null) select(selected);
     targetOffset += direction*step;
@@ -88,10 +119,11 @@
     offset+=(targetOffset-offset)*(reduced.matches ? 1 : 1-Math.exp(-dt*6));
     if(Math.abs(targetOffset-offset)<.0001) offset=targetOffset;
     let nearest=0, nearestDistance=Infinity;
-    cards.forEach((card,index) => {
-      const theta=angle+offset+index*step;
+    activeCards.forEach((card,orbitIndex) => {
+      const index=cards.indexOf(card);
+      const theta=angle+offset+orbitIndex*step;
       const depth=Math.sin(theta);
-      const progress=reduced.matches ? 1 : Math.max(0,Math.min(1,(elapsed-.85-index*.085)/1.1));
+      const progress=reduced.matches ? 1 : Math.max(0,Math.min(1,(elapsed-.85-orbitIndex*.085)/1.1));
       const ease=1-(1-progress)**3;
       const bob=reduced.matches || held ? 0 : Math.sin(elapsed*1.7+index*1.9)*4;
       const x=Math.cos(theta)*radius*ease;
@@ -114,5 +146,5 @@
   document.addEventListener('visibilitychange',() => { last=0; wake(); });
   addEventListener('resize',resize);
   reduced.addEventListener('change',() => { last=0; wake(); });
-  resize();
+  openCategory(category);
 })();
