@@ -81,26 +81,27 @@
     box(x+119,y+57,z+35,2,26,4);box(x+138,y+57,z+35,2,26,4);box(x+119,y+81,z+35,21,2,4);
     const count=still?3:index+(t>=6.2?1:0);
     for(let i=0;i<count;i++)sheet(122+i*.4,60+i*.4,35.1+i*.9,14,18);
-    // The reader mouth defines a hard intake plane: no paper is drawn behind it.
-    const mouth=81.6;
-    box(x+84,y+81.75,z+49.5,25,1.1,3.2,['#6d8b9b','#243e50','#1c3144']);
-    face([[x+86,y+81.5,z+50.5],[x+107,y+81.5,z+50.5],[x+107,y+81.5,z+52.1],[x+86,y+81.5,z+52.1]],'#071d2a');
+    // A low reader integrated into the computer base feeds paper below the monitor.
+    // Its front edge clips both the sheet and its print as the rollers take it in.
+    const mouth=78.6,feedHeight=35.1;
+    box(x+84,y+78.75,z+33.5,25,9,5.2,['#6d8b9b','#243e50','#1c3144']);
+    face([[x+86,y+78.5,z+34.8],[x+107,y+78.5,z+34.8],[x+107,y+78.5,z+36.4],[x+86,y+78.5,z+36.4]],'#071d2a');
     if(!still&&t>.65&&t<1.45){
-      const travel=ease((t-.65)/.8),from=[17,23+index*23,23],to=[87,51,51.1];
-      const p=from.map((v,i)=>v+(to[i]-v)*travel);p[2]+=Math.sin(travel*Math.PI)*18;
+      const travel=ease((t-.65)/.8),from=[17,23+index*23,23],to=[87,51,feedHeight];
+      const p=from.map((v,i)=>v+(to[i]-v)*travel);p[2]+=Math.sin(travel*Math.PI)*8;
       sheet(...p);
     }
     if(!still&&t>=1.45&&t<2.4){
       // Keep print attached to the moving sheet; trim it along with the paper.
-      sheet(87,51+(mouth-51)*input,51.1,15,19,mouth);
+      sheet(87,51+(mouth-51)*input,feedHeight,15,19,mouth);
     }
     if(!still&&t>4.6&&t<5.15){
       const emitted=ease((t-4.6)/.55);
-      sheet(92,mouth-18*emitted,51.1,14,18,mouth);
+      sheet(92,mouth-18*emitted,feedHeight,14,18,mouth);
     }
     if(!still&&t>=5.15&&t<6.2){
-      const delivery=ease((t-5.15)/1.05),from=[92,mouth-18,51.1],to=[122+index*.4,60+index*.4,35.1+index*.9];
-      const p=from.map((v,i)=>v+(to[i]-v)*delivery);p[2]+=Math.sin(delivery*Math.PI)*12;
+      const delivery=ease((t-5.15)/1.05),from=[92,mouth-18,feedHeight],to=[122+index*.4,60+index*.4,35.1+index*.9];
+      const p=from.map((v,i)=>v+(to[i]-v)*delivery);p[2]+=Math.sin(delivery*Math.PI)*6;
       sheet(...p,14,18);
     }
     return state;

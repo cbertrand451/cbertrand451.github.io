@@ -9,17 +9,29 @@
   const tabs = [...document.querySelectorAll('[data-role]')];
   const panel = document.getElementById('experience-details');
   const field = name => document.getElementById(`role-${name}`);
-  let selected = 3;
+  let selected = null;
   function list(target, items) {
     target.replaceChildren(...items.map(text => { const item = document.createElement('li'); item.textContent = text; return item; }));
   }
   function select(index, focus = false) {
-    selected = (index + tabs.length) % tabs.length;
+    const next = (index + tabs.length) % tabs.length;
+    window.experienceTower.select(next);
+    if (focus) tabs[next].focus();
+  }
+  window.addEventListener('experience-selection', event => {
+    selected = event.detail.index;
+    const empty = selected === null;
+    document.getElementById('floor-prompt').hidden = !empty;
+    document.getElementById('role-content').hidden = empty;
+    if (empty) {
+      tabs.forEach((tab, index) => { tab.setAttribute('aria-selected', 'false'); tab.tabIndex = index === event.detail.previous ? 0 : -1; });
+      panel.setAttribute('aria-labelledby', 'floor-prompt');
+      return;
+    }
     const tab = tabs[selected];
     const role = roles[tab.dataset.role];
     tabs.forEach(item => { const active = item === tab; item.setAttribute('aria-selected', String(active)); item.tabIndex = active ? 0 : -1; });
     panel.setAttribute('aria-labelledby', tab.id);
-    window.experienceTower.select(selected);
     for (const name of ['company', 'title', 'date', 'type', 'summary']) field(name).textContent = role[name];
     list(field('achievements'), role.work);
     field('work').hidden = !role.work.length;
@@ -29,15 +41,14 @@
     field('poster').hidden = !role.poster;
     if(role.poster)field('poster').href = role.poster;else field('poster').removeAttribute('href');
     field('position').textContent = `${selected + 1} / ${tabs.length}`;
-    if (focus) tab.focus();
-  }
+  });
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => select(index));
     tab.addEventListener('keydown', event => {
-      const next = { ArrowRight: selected + 1, ArrowLeft: selected - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      const next = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: tabs.length - 1 }[event.key];
       if (next !== undefined) { event.preventDefault(); select(next, true); }
     });
   });
-  document.getElementById('previous-role').addEventListener('click', () => select(selected - 1));
-  document.getElementById('next-role').addEventListener('click', () => select(selected + 1));
+  document.getElementById('previous-role').addEventListener('click', () => select((selected ?? 0) - 1));
+  document.getElementById('next-role').addEventListener('click', () => select((selected ?? -1) + 1));
 })();

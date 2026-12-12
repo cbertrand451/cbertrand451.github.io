@@ -3,13 +3,13 @@
   'use strict';
   const svg = document.getElementById('tower-scene');
   const status = document.getElementById('tower-status');
-  const angleInput = document.getElementById('tower-angle');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const renderer = window.createExperienceDepthRenderer(svg);
-  if (!renderer) { status.textContent = '3D preview unavailable in this browser'; window.experienceTower={select:()=>{}}; return; }
+  if (!renderer) { status.textContent = '3D preview unavailable in this browser'; window.experienceTower={select:index=>window.dispatchEvent(new CustomEvent('experience-selection',{detail:{index}}))}; return; }
   const palette = {top:'#7895aa',front:'#345a78',side:'#19364e',edge:'#a0b8c5',dark:'#101e30',glass:'#294b65',light:'#e3c17c',floor:'#a3acb5'};
   const W=185, D=125, H=75;
-  let opened=0, active=3, requested=3, angle=40, sequence=0, pieces=[], currentFloor=null, opacity=1, destination=0, worldOffset=[0,0,0], hovered=null, pointer=null, roomFrame=0, ncsaStarted=null, roomLastFrame=0, ncsaState=null, dadsStarted=null, dadsState=null, internStarted=null, internState=null, currentStarted=null, currentState=null;
+  const angle=25; // Fixed at the former slider minimum.
+  let opened=0, active=3, requested=3, sequence=0, pieces=[], currentFloor=null, opacity=1, destination=0, worldOffset=[0,0,0], hovered=null, pointer=null, roomFrame=0, ncsaStarted=null, roomLastFrame=0, ncsaState=null, dadsStarted=null, dadsState=null, internStarted=null, internState=null, currentStarted=null, currentState=null;
   const clamp = x => Math.max(0, Math.min(1,x));
   const smooth = x => { x=clamp(x); return x*x*(3-2*x); };
   const phase = (p,a,b) => smooth((p-a)/(b-a));
@@ -153,9 +153,9 @@
     }
     svg.style.cursor=hovered===null?'default':'pointer';
     svg.dataset.hoveredFloor=hovered===null?'':String(hovered);
-    svg.dataset.activeFloor=String(active);
+    svg.dataset.activeFloor=opened>0?String(active):'';
     svg.dataset.progress=String(opened);
-    window.experienceLogos?.draw(active,opened);
+    window.experienceLogos?.draw(active,opened,requested);
     svg.dataset.ncsaStage=active===0&&opened>=.999&&ncsaState?ncsaState.stage:'';
     svg.dataset.ncsaDataset=active===0&&ncsaState?String(ncsaState.index+1):'';
     svg.dataset.dadsStage=active===1&&opened>=.999&&dadsState?dadsState.stage:'';
@@ -195,13 +195,14 @@
     });
   }
   async function select(index){
-    cancel();requested=index;const token=sequence;
-    if(index===active&&opened>.01){await tween(0,1500,token);return;}
+    const closing=index===active&&destination===1;
+    cancel();requested=closing?null:index;const token=sequence;
+    window.dispatchEvent(new CustomEvent('experience-selection',{detail:{index:closing?null:index,previous:active}}));
+    if(closing){await tween(0,1500,token);return;}
     if(index!==active){if(opened>.001&&!await tween(0,1100,token))return;if(token!==sequence)return;active=index;ncsaStarted=null;dadsStarted=null;internStarted=null;currentStarted=null;render();}
     await tween(1,2100,token);
   }
   window.experienceTower={select};
-  angleInput.addEventListener('input',()=>{angle=Number(angleInput.value);angleInput.setAttribute('aria-valuetext',`${angle} degrees`);render();});
   svg.addEventListener('pointermove',event=>{
     if(event.pointerType==='touch')return;
     pointer={x:event.clientX,y:event.clientY};

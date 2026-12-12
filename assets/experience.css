@@ -16,10 +16,10 @@
 .role-controls{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:28px;color:#a8b9c6;font-size:14px}.role-controls button{background:#111c26;border:1px solid #304453;width:40px;height:36px;font-size:22px}.role-controls button:hover{background:#263a4b;color:#fff}
 .experience-footer{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #1d2831;padding-top:20px;font-size:15px;color:#96a4af}.experience-footer>div{display:flex;gap:24px}.experience-footer a:hover,.experience-back:hover{color:#fff}
 /* The model, controls and reading panel share the same page-scoped palette. */
-.tower-studio{min-width:0;align-self:start}
+.tower-studio{min-width:0;align-self:start;margin-top:36px}
 .tower-scene{display:block;width:100%;height:auto;overflow:visible}
 .floor-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #2b4052;gap:4px}.floor-tabs button{background:transparent;color:#a8b9c6;font-size:15px;padding:12px 3px 13px;border-bottom:3px solid transparent}.floor-tabs small{display:block;font-size:13px;color:#9eafbc;margin-top:5px}.floor-tabs button[aria-selected=true]{color:#e9cf92;border-color:#e9cf92;background:#101c26}.floor-tabs button:hover{background:#132333}
-.tower-viewport{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:start;gap:8px}.tower-scene{aspect-ratio:650/850;cursor:default}
+.tower-viewport{position:relative;display:block;padding-top:0}.tower-scene{aspect-ratio:650/520;cursor:default}
 .role-company{margin-top:28px}
 .experience-block{grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);align-items:start;padding-top:36px}.role-panel{margin-top:36px;min-height:560px}
 @media(max-width:1000px){.experience-block{grid-template-columns:minmax(0,1.4fr) minmax(270px,1fr);gap:24px}.experience-shell{padding-inline:24px}.floor-tabs button{font-size:13px}}
@@ -27,12 +27,11 @@
 
 .role-poster{display:block;width:fit-content;margin-top:22px;padding:11px 16px;border:1px solid #557c97;background:#112838;color:#d8e8ed;font-size:16px}.role-poster:hover{background:#24485e}.role-poster[hidden]{display:none}
 
-/* The camera control has its own column, outside the rendered building. */
-.tower-adjustments{display:flex;flex-direction:column;align-items:center;gap:10px;padding-top:8px}
-.tower-adjustments label{font-size:12px;color:#a8b9c6;white-space:nowrap}
-.tower-adjustments input{writing-mode:vertical-lr;direction:ltr;width:28px;height:132px;accent-color:#b8d8ed;cursor:pointer;margin:0;touch-action:none}
-.floor-tabs{margin-top:110px}
+.floor-tabs{margin-top:8px}
 .floor-tabs button{position:relative;overflow:visible}
-.floor-logo{position:absolute;pointer-events:none;left:50%;bottom:calc(100% + 4px);width:clamp(100px,15vw,160px);height:96px;object-fit:contain;object-position:center bottom;transform:translateX(-50%);image-rendering:pixelated;mix-blend-mode:screen;opacity:0}
-@media(max-width:1000px){.tower-viewport{grid-template-columns:60px minmax(0,1fr);gap:8px}.tower-adjustments input{height:112px}}
-@media(max-width:760px){.tower-viewport{grid-template-columns:60px minmax(0,1fr)}.tower-adjustments input{height:100px}.tower-adjustments label{font-size:11px}.floor-logo{width:clamp(90px,24vw,150px)}}
+.tower-logos{position:absolute;left:80px;top:8px;width:315px;height:218.75px;pointer-events:none}
+.floor-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated;mix-blend-mode:screen;opacity:0}
+.floor-logo-tcs{transform:translate(-80px,-28px) scale(.75)}
+.floor-prompt{color:var(--experience-blue)}
+#role-content[hidden],.floor-prompt[hidden]{display:none}
+@media(max-width:760px){.tower-studio{margin-top:0}.tower-viewport{padding-top:0}.floor-logo-tcs{transform:translate(-12%,-13%) scale(.75)}.tower-logos{left:0;width:40%;height:auto;aspect-ratio:315/218.75}}

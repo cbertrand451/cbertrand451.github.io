@@ -14,17 +14,19 @@
 <section class="tower-studio" aria-label="Explorable experience skyscraper">
 <span class="sr-only" id="tower-status" aria-live="polite">Building assembled</span>
 <div class="tower-viewport">
-<div class="tower-adjustments"><label for="tower-angle">View Angle</label><input id="tower-angle" type="range" min="25" max="55" value="40" aria-label="View Angle" aria-orientation="vertical" aria-valuetext="40 degrees"></div>
-<canvas class="tower-scene" id="tower-scene" width="1300" height="1700" role="img" aria-label="Office skyscraper viewed from above. Click a floor to open it, and click the open floor to return it.">Interactive skyscraper. Use the experience tabs below to open or return each floor.</canvas>
+<div class="tower-logos" aria-hidden="true"><img class="floor-logo" src="../assets/art/company-ncsa-v01.png" alt="" aria-hidden="true"><img class="floor-logo" src="../assets/art/company-dads-v01.png" alt="" aria-hidden="true"><img class="floor-logo floor-logo-tcs" src="../assets/art/company-tcs-v01.png" alt="" aria-hidden="true"></div>
+<canvas class="tower-scene" id="tower-scene" width="1300" height="1040" role="img" aria-label="Office skyscraper viewed from above. Click a floor to open it, and click the open floor to return it.">Interactive skyscraper. Use the experience tabs below to open or return each floor.</canvas>
 </div>
 <div class="floor-tabs" role="tablist" aria-label="Experience">
-<button id="tab-ncsa" role="tab" aria-selected="false" aria-controls="experience-details" tabindex="-1" data-role="ncsa"><img class="floor-logo" src="../assets/art/company-ncsa-v01.png" alt="" aria-hidden="true">NCSA<small>2024</small></button>
-<button id="tab-dads" role="tab" aria-selected="false" aria-controls="experience-details" tabindex="-1" data-role="dads"><img class="floor-logo" src="../assets/art/company-dads-v01.png" alt="" aria-hidden="true">Illini Dads<small>2024–2026</small></button>
-<button id="tab-intern" role="tab" aria-selected="false" aria-controls="experience-details" tabindex="-1" data-role="intern"><img class="floor-logo" src="../assets/art/company-tcs-v01.png" alt="" aria-hidden="true">TCS intern<small>2025</small></button>
-<button id="tab-fulltime" role="tab" aria-selected="true" aria-controls="experience-details" data-role="fulltime"><img class="floor-logo" src="../assets/art/company-tcs-v01.png" alt="" aria-hidden="true">TCS full time<small>Current</small></button>
+<button id="tab-ncsa" role="tab" aria-selected="false" aria-controls="experience-details" data-role="ncsa">NCSA<small>2024</small></button>
+<button id="tab-dads" role="tab" aria-selected="false" aria-controls="experience-details" tabindex="-1" data-role="dads">Illini Dads<small>2024–2026</small></button>
+<button id="tab-intern" role="tab" aria-selected="false" aria-controls="experience-details" tabindex="-1" data-role="intern">TCS intern<small>2025</small></button>
+<button id="tab-fulltime" role="tab" aria-selected="false" aria-controls="experience-details" tabindex="-1" data-role="fulltime">TCS full time<small>Current</small></button>
 </div>
 </section>
-<section class="role-panel" id="experience-details" role="tabpanel" aria-labelledby="tab-fulltime" tabindex="0">
+<section class="role-panel" id="experience-details" role="tabpanel" aria-labelledby="floor-prompt" tabindex="0">
+<h2 class="floor-prompt" id="floor-prompt">Select a floor</h2>
+<div id="role-content" hidden>
 <div class="role-meta"><span id="role-date">Current role</span><span id="role-type">Full time</span></div>
 
 <p class="role-company" id="role-company">Tata Consultancy Services</p><h2 id="role-title">AI/ML Engineer</h2>
@@ -34,6 +36,7 @@
 <a class="role-link" id="role-link" href="https://www.tcs.com/" target="_blank" rel="noopener noreferrer">Visit TCS</a>
 <a class="role-poster" id="role-poster" hidden target="_blank" rel="noopener noreferrer">View research poster</a>
 <div class="role-controls"><button type="button" id="previous-role" aria-label="Previous experience">←</button><span id="role-position">4 / 4</span><button type="button" id="next-role" aria-label="Next experience">→</button></div>
+</div>
 </section></div>
 <footer class="experience-footer"><a href="mailto:colinboebelbertrand@gmail.com">Get in touch ↗</a><div><a href="https://github.com/cbertrand451">GitHub ↗</a><a href="https://www.linkedin.com/in/colin-bertrand-512138265/">LinkedIn ↗</a></div></footer>
 <noscript><p>Enable JavaScript to switch between experiences. <a href="https://github.com/cbertrand451/Personal-Portfolio/blob/main/pages/3_Experience.py">Read earlier experience on GitHub.</a></p></noscript>

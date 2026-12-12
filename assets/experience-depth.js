@@ -17,7 +17,7 @@
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
     let hitFaces=[];
     function color(hex,alpha){return [parseInt(hex.slice(1,3),16)/255,parseInt(hex.slice(3,5),16)/255,parseInt(hex.slice(5,7),16)/255,alpha];}
-    function triangle(out,vertices,rgba,bias=0){for(const p of vertices)out.push(p[0]/325-1,1-p[1]/425,p[2]+bias,...rgba);}
+    function triangle(out,vertices,rgba,bias=0){for(const p of vertices)out.push(p[0]/325-1,1-p[1]/260,p[2]+bias,...rgba);}
     // Concave emblems need ear clipping; a triangle fan fills the Block I notches.
     function triangulate(vertices){
       if(vertices.length<=4)return vertices.length===3?[[0,1,2]]:[[0,1,2],[0,2,3]];
@@ -44,9 +44,9 @@
     function submit(data,mode){if(!data.length)return;gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.DYNAMIC_DRAW);gl.drawArrays(mode,0,data.length/7);}
     function draw(records,angle,hovered=null){
       const el=angle*Math.PI/180,si=Math.sin(el),co=Math.cos(el);
-      const originY=375-Math.max(0,si-Math.sin(40*Math.PI/180))*320;
-      // A tighter camera fills the larger square viewport; picking uses these same vertices.
-      const project=([x,y,z])=>[325+1.35*(330+.866*x+.5*y-280),24+1.35*(originY+si*(.5*x-.866*y)-co*z-48),-(.5*co*x-.866*co*y+si*z)/1000];
+      const originY=375;
+      // Fixed low-angle framing fits the ground and every extracted floor above the tabs.
+      const project=([x,y,z])=>[325+1.0*(330+.866*x+.5*y-280),24+1.0*(originY+si*(.5*x-.866*y)-co*z-48),-(.5*co*x-.866*co*y+si*z)/1000];
       const opaque=[],transparent=[],lines=[];hitFaces=[];
       for(const item of records){
         if(item.alpha<.005)continue;
@@ -56,7 +56,7 @@
           const tint=[.72,.87,.97];
           for(let i=0;i<3;i++)rgba[i]=rgba[i]*.78+tint[i]*.22;
         }
-        if(item.kind==='line'){for(const p of vertices)lines.push(p[0]/325-1,1-p[1]/425,p[2]-.00015,...rgba);continue;}
+        if(item.kind==='line'){for(const p of vertices)lines.push(p[0]/325-1,1-p[1]/260,p[2]-.00015,...rgba);continue;}
         // Non-selectable surfaces also block picking through the roof or ground.
         const indices=triangulate(vertices);
         hitFaces.push({vertices,indices,floor:item.floor,alpha:item.alpha});
@@ -69,7 +69,7 @@
       submit(lines,gl.LINES);gl.depthMask(true);
     }
     function pick(clientX,clientY){
-      const rect=canvas.getBoundingClientRect(),x=(clientX-rect.left)*650/rect.width,y=(clientY-rect.top)*850/rect.height;
+      const rect=canvas.getBoundingClientRect(),x=(clientX-rect.left)*650/rect.width,y=(clientY-rect.top)*520/rect.height;
       let best=Infinity,floor=null;
       // Barycentric interpolation uses the same projected depth as the GPU.
       for(const face of hitFaces){if(face.alpha<.2)continue;for(const indices of face.indices){
