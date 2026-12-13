@@ -138,3 +138,8 @@
 .viewer-project-link{display:block;padding:13px 26px;border:2px solid var(--viewer-accent);background:#17171e;color:#fff;text-decoration:none;text-align:center;font-size:20px}
 @media(max-height:480px){.card-viewer{padding-top:60px}#viewer-art{width:min(280px,65vw)}}
 @media(prefers-reduced-motion:reduce){.card-viewer *{transition:none}}
+
+/* IS 340 proposal artwork retains its own burgundy presentation case. */
+.playing-card.top-ten-card{padding:0;overflow:hidden;border:1px solid #743447;background:#252426;box-shadow:4px 6px #080b14}
+.top-ten-card:before,.top-ten-card:after{display:none}
+.top-ten-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}

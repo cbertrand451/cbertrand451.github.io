@@ -11,7 +11,7 @@
   const viewerArt = document.querySelector('#viewer-art');
   const projectLinks = [...document.querySelectorAll('.project-directory a')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const accents = ['#76d8e4','#bea5f4','#efbc76','#83cdb1','#f0a9c6','#8eb5ef','#d6ca83','#b7a5d9'];
+  const accents = ['#76d8e4','#bea5f4','#efbc76','#83cdb1','#f0a9c6','#8eb5ef','#d6ca83','#b7a5d9','#8f3f52'];
   // Every designed card owns its category, readout and one- or two-color lighting.
   const cardThemes = [
     {title:'Illini Basketball Dashboard', category:'dashboard', label:'Dashboard', glow:['#f58236','#7394bf']},
@@ -22,6 +22,7 @@
     {title:'Morse Rhythm Generator', category:'dashboard', label:'Rhythm tool', glow:['#5e6973','#c5a572']},
     {title:'Bulls Draft Analysis', category:'ml', label:'Data pipeline · ML', glow:['#ce1230','#eee6d7']},
     {title:'IS 310: Culture as Data', category:'dashboard', label:'Coursework collection', glow:['#a38aaa','#8d9875']},
+    {title:'Top 10 Tracker · IS 340', category:'dashboard', label:'Class proposal', glow:['#8f3f52','#e5d4b6']},
   ];
   const icons = [
     'M6 18H18V34H6ZM30 6H42V22H30ZM30 30H42V42H30ZM18 26H24V14H30M24 26V36H30',
@@ -74,6 +75,9 @@
       slot.style.setProperty('--card-accent','#a38aaa');
       slot.innerHTML = '<button class="playing-card culture-card" aria-label="IS 310: Culture as Data, open card" aria-pressed="false"><img class="culture-card-art" src="../assets/art/culture-as-data-card-v01.png" alt="" decoding="async"><span class="sr-only">IS 310: Culture as Data</span></button>';
     }
+    if (index === 8) {
+      slot.innerHTML = '<button class="playing-card top-ten-card" aria-pressed="false"><img class="top-ten-card-art" src="../assets/art/top-ten-tracker-card-v02.png" alt="" decoding="async"><span class="sr-only">Top 10 Tracker · IS 340 Class Proposal</span></button>';
+    }
     slot.firstElementChild.setAttribute('aria-label',`${slot.dataset.title}, open card`);
     slot.firstElementChild.setAttribute('aria-haspopup','dialog');
     slot.firstElementChild.setAttribute('aria-controls','card-viewer');
@@ -95,6 +99,8 @@
   let angle = Math.PI/2, offset = 0, targetOffset = 0;
   let radius = 400, verticalRadius = 70;
   let hovered = null, focused = null, selected = null, paused = false;
+  // Restoring focus after the viewer closes must not hold the orbit again.
+  let resumedFromViewer = false;
   let last = 0, start = null, frame = 0, current = -1;
   let glowCard;
   function updateCabinetGlow() {
@@ -125,6 +131,7 @@
     wake();
   }
   function openCard(index) {
+    resumedFromViewer=false;
     select(index);
     const source=cards[index].firstElementChild;
     const art=document.createElement('div');
@@ -153,7 +160,9 @@
     const previous=selected;
     if(selected!==null) select(selected);
     document.body.classList.remove('card-viewer-open');
+    resumedFromViewer=true;
     if(previous!==null) cards[previous].firstElementChild.focus({preventScroll:true});
+    hovered=focused=null;
     wake();
   });
   function openCategory(next) {
@@ -193,9 +202,12 @@
     wake();
   }
   cards.forEach((card,index) => {
-    card.addEventListener('pointerenter',event => { if(event.pointerType !== 'touch') { hovered=index; wake(); } });
+    card.addEventListener('pointerenter',event => { if(!resumedFromViewer && event.pointerType !== 'touch') { hovered=index; wake(); } });
+    card.addEventListener('pointermove',event => {
+      if(event.pointerType !== 'touch') { resumedFromViewer=false; hovered=index; wake(); }
+    });
     card.addEventListener('pointerleave',() => { hovered=null; wake(); });
-    card.addEventListener('focusin',() => { focused=index; wake(); });
+    card.addEventListener('focusin',() => { if(!resumedFromViewer) focused=index; wake(); });
     card.addEventListener('focusout',() => { focused=null; wake(); });
     card.firstElementChild.addEventListener('click',() => openCard(index));
   });
@@ -272,6 +284,7 @@
   }
   function wake() { if(!frame && !document.hidden) frame=requestAnimationFrame(tick); }
   document.addEventListener('visibilitychange',() => { last=0; wake(); });
+  document.addEventListener('keydown',event => { if(event.key==='Tab') resumedFromViewer=false; });
   addEventListener('resize',resize);
   reduced.addEventListener('change',() => { last=0; wake(); });
   openCategory(category);
