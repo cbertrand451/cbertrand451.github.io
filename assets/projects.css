@@ -128,6 +128,10 @@
 .card-viewer-open{overflow:hidden}
 .card-viewer{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:64px 20px 20px;border:0;color:#fff;background:#09090e;overflow:auto}
 .card-viewer::backdrop{background:#09090e}
+.card-viewer,.card-viewer::backdrop{transition:background-color 380ms cubic-bezier(.8,0,.8,.2)}
+.card-viewer.is-closing,.card-viewer.is-closing::backdrop{background-color:transparent}
+.card-viewer.is-closing .viewer-close,.card-viewer.is-closing .viewer-project-link{opacity:0;pointer-events:none}
+.orbit-slot.is-viewed{visibility:hidden}
 .card-viewer[open]{display:grid;place-items:center}
 .viewer-close{position:fixed;right:24px;top:18px;padding:10px 16px;border:1px solid #77717f;background:#17171e;color:#eee;font:inherit;z-index:2}
 .viewer-close:hover,.viewer-project-link:hover{border-color:#fff;background:#34303b}

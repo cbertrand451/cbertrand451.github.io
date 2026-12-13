@@ -105,6 +105,7 @@
   let hovered = null, focused = null, selected = null, paused = false;
   // Restoring focus after the viewer closes must not hold the orbit again.
   let resumedFromViewer = false;
+  let viewerAnimation = null, viewerClosing = false;
   let last = 0, start = null, frame = 0, current = -1;
   let glowCard;
   function updateCabinetGlow() {
@@ -152,16 +153,46 @@
     viewer.showModal();
     if(!reduced.matches) {
       const from=source.getBoundingClientRect(), to=art.getBoundingClientRect();
-      art.animate([
-        {transform:`translate(${from.x+from.width/2-to.x-to.width/2}px,${from.y+from.height/2-to.y-to.height/2}px) scale(${from.width/to.width})`,opacity:.5},
+      viewerAnimation=art.animate([
+        {transform:orbitTransform(from,to),opacity:.5},
         {transform:'none',opacity:1}
       ],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
     }
+    cards[index].classList.add('is-viewed');
   }
-  document.querySelector('#viewer-close').addEventListener('click',() => viewer.close());
-  viewer.addEventListener('click',event => { if(event.target===viewer) viewer.close(); });
+  function orbitTransform(from,to) {
+    return `translate(${from.x+from.width/2-to.x-to.width/2}px,${from.y+from.height/2-to.y-to.height/2}px) scale(${from.width/to.width},${from.height/to.height})`;
+  }
+  async function closeCard() {
+    if(!viewer.open || viewerClosing) return;
+    viewerClosing=true;
+    if(!reduced.matches && selected!==null) {
+      const art=viewerArt.firstElementChild;
+      // Measure again so returning also lands correctly after a viewport resize.
+      const target=cards[selected].firstElementChild.getBoundingClientRect();
+      const bounds=viewerArt.getBoundingClientRect();
+      const current=getComputedStyle(art).transform;
+      viewerAnimation?.cancel();
+      viewer.classList.add('is-closing');
+      viewerAnimation=art.animate([
+        {transform:current,opacity:1},
+        {transform:orbitTransform(target,bounds),opacity:1}
+      ],{duration:380,easing:'cubic-bezier(.8,0,.8,.2)',fill:'forwards'});
+      // Keep the modal and orbit hold until the card reaches its original slot.
+      await viewerAnimation.finished.catch(() => {});
+    }
+    viewer.close();
+  }
+  document.querySelector('#viewer-close').addEventListener('click',closeCard);
+  viewer.addEventListener('cancel',event => { event.preventDefault(); closeCard(); });
+  viewer.addEventListener('click',event => { if(event.target===viewer) closeCard(); });
   viewer.addEventListener('close',() => {
     const previous=selected;
+    viewerAnimation?.cancel();
+    viewerAnimation=null;
+    viewerClosing=false;
+    viewer.classList.remove('is-closing');
+    if(previous!==null) cards[previous].classList.remove('is-viewed');
     if(selected!==null) select(selected);
     document.body.classList.remove('card-viewer-open');
     resumedFromViewer=true;
@@ -191,7 +222,7 @@
       button.setAttribute('aria-pressed',String(active));
       button.closest('.drawer-bay')?.classList.toggle('is-open',category === 'all' || active);
     });
-    document.querySelector('#category-status').textContent = `${categories[category]} · ${activeCards.length} cards`;
+    document.querySelector('#category-status').textContent = categories[category];
     orbit.setAttribute('aria-label',`${categories[category]} project cards`);
     hovered = focused = null;
     current = -1;
