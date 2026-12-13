@@ -6,8 +6,17 @@
   const orbit = document.querySelector('.project-orbit');
   const readout = document.querySelector('#project-current');
   const pauseButton = document.querySelector('#orbit-pause');
+  const cabinet = document.querySelector('.project-cabinet');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const accents = ['#76d8e4','#bea5f4','#efbc76','#83cdb1','#f0a9c6','#8eb5ef','#d6ca83','#b7a5d9'];
+  // Every designed card owns its category, readout and one- or two-color lighting.
+  const cardThemes = [
+    {title:'Illini Basketball Dashboard', category:'dashboard', label:'Dashboard', glow:['#f58236','#7394bf']},
+    {title:'Sea Turtle Tracker', category:'dashboard', label:'Dashboard', glow:['#b7a17d','#507f7c']},
+    {title:'CrowdCue', category:'dashboard', label:'Music app', glow:['#1db954']},
+    {title:'Independent Study', category:'ml', label:'Lesson series', glow:['#dc7338','#e8d5ac']},
+    {title:'Big Ten Fight Songs', category:'dashboard', label:'Dashboard', glow:['#0085ce','#e0e4e7']},
+  ];
   const icons = [
     'M6 18H18V34H6ZM30 6H42V22H30ZM30 30H42V42H30ZM18 26H24V14H30M24 26V36H30',
     'M6 6V42H42M12 34L20 26 28 30 40 12',
@@ -22,9 +31,9 @@
     const number = String(index+1).padStart(2,'0');
     const slot = document.createElement('div');
     slot.className = 'orbit-slot';
-    slot.dataset.category = index < 3 ? 'dashboard' : index < 6 ? 'ml' : 'ai';
+    slot.dataset.category = cardThemes[index]?.category ?? (index < 3 ? 'dashboard' : index < 6 ? 'ml' : 'ai');
     slot.dataset.number = number;
-    slot.dataset.title = index === 0 ? 'Illini Basketball Dashboard' : index === 1 ? 'Sea Turtle Tracker' : index === 2 ? 'CrowdCue' : index === 3 ? 'Independent Study' : `Project ${number}`;
+    slot.dataset.title = cardThemes[index]?.title ?? `Project ${number}`;
     slot.style.setProperty('--card-accent',accent);
     slot.innerHTML = `<button class="playing-card" aria-label="Project ${number}, placeholder" aria-pressed="false"><span class="card-corner" aria-hidden="true">${number}</span><span class="placeholder-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="${icons[index]}"/></svg></span><span class="project-name">Project ${number}</span><span class="card-placeholder">Placeholder</span><span class="card-corner card-corner-bottom" aria-hidden="true">${number}</span></button>`;
     if (index === 0) {
@@ -42,6 +51,10 @@
     if (index === 3) {
       slot.style.setProperty('--card-accent','#c46b31');
       slot.innerHTML = '<button class="playing-card study-card" aria-label="Independent Study, hold card" aria-pressed="false"><img class="study-card-art" src="../assets/art/independent-study-card-v03.png" alt="" decoding="async"><span class="sr-only">Independent Study</span></button>';
+    }
+    if (index === 4) {
+      slot.style.setProperty('--card-accent','#0085ce');
+      slot.innerHTML = '<button class="playing-card fight-songs-card" aria-label="Big Ten Fight Songs, hold card" aria-pressed="false"><img class="fight-songs-card-art" src="../assets/art/big-ten-fight-songs-card-v05.png" alt="" decoding="async"><span class="sr-only">Big Ten Fight Songs</span></button>';
     }
     orbit.append(slot);
     return slot;
@@ -62,10 +75,19 @@
   let radius = 400, verticalRadius = 70;
   let hovered = null, focused = null, selected = null, paused = false;
   let last = 0, start = null, frame = 0, current = -1;
+  let glowCard;
+  function updateCabinetGlow() {
+    const keyboardFocus=focused !== null && cards[focused].firstElementChild.matches(':focus-visible') ? focused : null;
+    const next=hovered ?? selected ?? keyboardFocus;
+    if (next === glowCard) return;
+    glowCard=next;
+    const colors=next === null ? ['#dededb'] : cardThemes[next]?.glow ?? [accents[next]];
+    cabinet.style.setProperty('--cabinet-glow-a',colors[0]);
+    cabinet.style.setProperty('--cabinet-glow-b',colors[1] ?? colors[0]);
+  }
   function resize() {
     radius = Math.min(416,(scene.clientWidth-parseFloat(getComputedStyle(cards[0]).width))/2-12);
     verticalRadius = innerWidth <= 700 ? 70 : innerHeight <= 850 ? 55 : 70;
-    const cabinet = document.querySelector('.project-cabinet');
     cards.forEach((card,index) => {
       const drawer=document.querySelector(`.drawer-front[data-category="${card.dataset.category}"]`).parentElement;
       states[index].launchY=cabinet.offsetTop+drawer.offsetTop+drawer.offsetHeight*.5-parseFloat(getComputedStyle(card).top);
@@ -181,9 +203,10 @@
       drawer.classList.toggle('is-open',category==='all' || category===type || receiving);
     });
     const active=selected ?? focused ?? hovered ?? nearest;
+    updateCabinetGlow();
     if(active !== current) {
       readout.textContent=cards[active].dataset.title;
-      document.querySelector('.placeholder-label').textContent=active < 2 ? 'Dashboard' : active === 2 ? 'Music app' : active === 3 ? 'Lesson series' : 'Placeholder';
+      document.querySelector('.placeholder-label').textContent=cardThemes[active]?.label ?? 'Placeholder';
       current=active;
     }
     if(elapsed>.7) document.body.classList.add('cards-launched');

@@ -92,3 +92,13 @@
 .playing-card.study-card{padding:0;overflow:hidden;border:1px solid #765134;background:#f1e2c3;box-shadow:4px 6px #080b14}
 .study-card:before,.study-card:after{display:none}
 .study-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+
+/* Big Ten keeps its circular drum over the approved muted lake landscape. */
+.playing-card.fight-songs-card{padding:0;overflow:hidden;border:1px solid #53646b;background:#273c41;box-shadow:4px 6px #080b14}
+.fight-songs-card:before,.fight-songs-card:after{display:none}
+.fight-songs-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+
+/* Card interaction colors the drawer light; idle remains soft white. */
+.project-cabinet{--cabinet-glow-a:#dededb;--cabinet-glow-b:#dededb}
+.project-cabinet .drawer-bay:before{background:linear-gradient(180deg,transparent,#151720 78%),linear-gradient(90deg,var(--cabinet-glow-a),var(--cabinet-glow-b));box-shadow:-5px -2px 16px color-mix(in srgb,var(--cabinet-glow-a) 38%,transparent),5px -2px 16px color-mix(in srgb,var(--cabinet-glow-b) 38%,transparent)}
+.project-cabinet .drawer-front:before{background:linear-gradient(90deg,color-mix(in srgb,var(--cabinet-glow-a) 68%,#a4a9ae),color-mix(in srgb,var(--cabinet-glow-b) 68%,#a4a9ae));box-shadow:-4px -2px 9px color-mix(in srgb,var(--cabinet-glow-a) 42%,transparent),4px -2px 9px color-mix(in srgb,var(--cabinet-glow-b) 42%,transparent)}
