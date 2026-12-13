@@ -11,7 +11,7 @@
   const viewerArt = document.querySelector('#viewer-art');
   const projectLinks = [...document.querySelectorAll('.project-directory a')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const accents = ['#76d8e4','#bea5f4','#efbc76','#83cdb1','#f0a9c6','#8eb5ef','#d6ca83','#b7a5d9','#8f3f52'];
+  const accents = ['#76d8e4','#bea5f4','#efbc76','#83cdb1','#f0a9c6','#8eb5ef','#d6ca83','#b7a5d9','#8f3f52','#70a5a6'];
   // Every designed card owns its category, readout and one- or two-color lighting.
   const cardThemes = [
     {title:'Illini Basketball Dashboard', category:'dashboard', label:'Dashboard', glow:['#f58236','#7394bf']},
@@ -23,6 +23,7 @@
     {title:'Bulls Draft Analysis', category:'ml', label:'Data pipeline · ML', glow:['#ce1230','#eee6d7']},
     {title:'IS 310: Culture as Data', category:'dashboard', label:'Coursework collection', glow:['#a38aaa','#8d9875']},
     {title:'Top 10 Tracker · IS 340', category:'dashboard', label:'Class proposal', glow:['#8f3f52','#e5d4b6']},
+    {title:'Education & Income · IS 477', category:'dashboard', label:'Data pipeline', glow:['#70a5a6','#b0b7bf']},
   ];
   const icons = [
     'M6 18H18V34H6ZM30 6H42V22H30ZM30 30H42V42H30ZM18 26H24V14H30M24 26V36H30',
@@ -77,6 +78,9 @@
     }
     if (index === 8) {
       slot.innerHTML = '<button class="playing-card top-ten-card" aria-pressed="false"><img class="top-ten-card-art" src="../assets/art/top-ten-tracker-card-v02.png" alt="" decoding="async"><span class="sr-only">Top 10 Tracker · IS 340 Class Proposal</span></button>';
+    }
+    if (index === 9) {
+      slot.innerHTML = '<button class="playing-card income-card" aria-pressed="false"><img class="income-card-art" src="../assets/art/education-income-card-v01.png" alt="" decoding="async"><span class="sr-only">Education &amp; Income · IS 477 Data Pipeline</span></button>';
     }
     slot.firstElementChild.setAttribute('aria-label',`${slot.dataset.title}, open card`);
     slot.firstElementChild.setAttribute('aria-haspopup','dialog');

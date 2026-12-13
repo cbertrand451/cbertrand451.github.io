@@ -66,6 +66,11 @@
     canvas?.remove();
     canvas = null;
   }
+  function finishReveal() {
+    clear();
+    document.documentElement.dataset.pixelReady = 'true';
+    dispatchEvent(new Event('pixel-reveal-complete'));
+  }
   function animate(done) {
     const start = performance.now();
     function tick(now) {
@@ -111,7 +116,7 @@
   if (!motion.matches && create(true)) {
     // The opaque canvas is installed in the head, before any content can paint.
     // A failed image/font request must never leave the visitor behind a curtain.
-    timer = setTimeout(clear, 6000);
+    timer = setTimeout(finishReveal, 6000);
     document.addEventListener('DOMContentLoaded', async () => {
       const hero = document.querySelector('img[fetchpriority="high"], .room-art');
       await Promise.race([
@@ -121,10 +126,12 @@
       if (canvas && !navigating) requestAnimationFrame(() => {
         if (canvas && !navigating) {
           window.positionHomeReturn?.();
-          animate(clear);
+          animate(finishReveal);
         }
       });
     }, { once: true });
+  } else {
+    document.addEventListener('DOMContentLoaded', finishReveal, { once: true });
   }
   addEventListener('resize', resize);
   addEventListener('pageshow', event => {
@@ -132,7 +139,7 @@
     if (event.persisted) {
       clear();
       window.positionHomeReturn?.(true);
-      if (!motion.matches && create(true)) animate(clear);
+      if (!motion.matches && create(true)) animate(finishReveal);
     }
   });
 })();

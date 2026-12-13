@@ -1,0 +1,6 @@
+.construction-notice{width:min(460px,calc(100% - 40px));padding:30px 26px;margin:auto;background:#191b20;color:#efeee8;border:3px solid #969c98;border-radius:0;box-shadow:6px 6px #070809,inset 0 0 0 3px #343a36;text-align:center}
+.construction-notice::backdrop{background:#000b}
+.construction-notice p{font-size:clamp(23px,4vw,30px);line-height:1.25;margin:8px 0 26px}
+.construction-notice button{padding:12px 20px;background:#343a36;border:2px solid #b5c6ac;font-size:18px;color:#efeee8}
+.construction-notice button:hover{background:#4c5847}
+.construction-notice button:focus-visible{outline:2px solid #e5dab0;outline-offset:5px}
