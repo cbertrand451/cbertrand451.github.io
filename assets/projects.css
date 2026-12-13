@@ -103,6 +103,11 @@
 .morse-card:before,.morse-card:after{display:none}
 .morse-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
 
+/* Bulls scouting reports sit ahead of muted background pipeline hints. */
+.playing-card.bulls-card{padding:0;overflow:hidden;border:1px solid #7b1728;background:#202123;box-shadow:4px 6px #080b14}
+.bulls-card:before,.bulls-card:after{display:none}
+.bulls-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+
 /* Card interaction colors the drawer light; idle remains soft white. */
 .project-cabinet{--cabinet-glow-a:#dededb;--cabinet-glow-b:#dededb}
 .project-cabinet .drawer-bay:before{background:linear-gradient(180deg,transparent,#151720 78%),linear-gradient(90deg,var(--cabinet-glow-a),var(--cabinet-glow-b));box-shadow:-5px -2px 16px color-mix(in srgb,var(--cabinet-glow-a) 38%,transparent),5px -2px 16px color-mix(in srgb,var(--cabinet-glow-b) 38%,transparent)}

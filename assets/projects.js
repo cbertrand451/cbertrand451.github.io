@@ -17,6 +17,7 @@
     {title:'Independent Study', category:'ml', label:'Lesson series', glow:['#dc7338','#e8d5ac']},
     {title:'Big Ten Fight Songs', category:'dashboard', label:'Dashboard', glow:['#0085ce','#e0e4e7']},
     {title:'Morse Rhythm Generator', category:'dashboard', label:'Rhythm tool', glow:['#5e6973','#c5a572']},
+    {title:'Bulls Draft Analysis', category:'ml', label:'Data pipeline · ML', glow:['#ce1230','#eee6d7']},
   ];
   const icons = [
     'M6 18H18V34H6ZM30 6H42V22H30ZM30 30H42V42H30ZM18 26H24V14H30M24 26V36H30',
@@ -60,6 +61,10 @@
     if (index === 5) {
       slot.style.setProperty('--card-accent','#c5a572');
       slot.innerHTML = '<button class="playing-card morse-card" aria-label="Morse Rhythm Generator, hold card" aria-pressed="false"><img class="morse-card-art" src="../assets/art/morse-rhythm-card-v02.png" alt="" decoding="async"><span class="sr-only">Morse Rhythm Generator</span></button>';
+    }
+    if (index === 6) {
+      slot.style.setProperty('--card-accent','#ce1230');
+      slot.innerHTML = '<button class="playing-card bulls-card" aria-label="Bulls Draft Analysis, hold card" aria-pressed="false"><img class="bulls-card-art" src="../assets/art/bulls-draft-card-v02.png" alt="" decoding="async"><span class="sr-only">Bulls Draft Analysis</span></button>';
     }
     orbit.append(slot);
     return slot;
