@@ -112,3 +112,29 @@
 .project-cabinet{--cabinet-glow-a:#dededb;--cabinet-glow-b:#dededb}
 .project-cabinet .drawer-bay:before{background:linear-gradient(180deg,transparent,#151720 78%),linear-gradient(90deg,var(--cabinet-glow-a),var(--cabinet-glow-b));box-shadow:-5px -2px 16px color-mix(in srgb,var(--cabinet-glow-a) 38%,transparent),5px -2px 16px color-mix(in srgb,var(--cabinet-glow-b) 38%,transparent)}
 .project-cabinet .drawer-front:before{background:linear-gradient(90deg,color-mix(in srgb,var(--cabinet-glow-a) 68%,#a4a9ae),color-mix(in srgb,var(--cabinet-glow-b) 68%,#a4a9ae));box-shadow:-4px -2px 9px color-mix(in srgb,var(--cabinet-glow-a) 42%,transparent),4px -2px 9px color-mix(in srgb,var(--cabinet-glow-b) 42%,transparent)}
+.project-directory[hidden]{display:none}
+/* Fixed grid tracks keep both arrows anchored as project names change. */
+.project-controls{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:20px;width:min(100%,440px)}
+.orbit-readout{min-width:0;max-width:none;min-height:76px;align-content:center;overflow-wrap:anywhere}
+.project-controls .orbit-arrow{translate:none}
+@media(max-width:700px){.project-controls{grid-template-columns:48px minmax(0,1fr) 48px;gap:12px;width:min(100%,350px)}.orbit-arrow{width:48px}.orbit-readout{min-width:0;max-width:none;min-height:82px}}
+
+/* Approved IS 310 specimen case and dedicated title plaque. */
+.playing-card.culture-card{padding:0;overflow:hidden;border:1px solid #645268;background:#392b3d;box-shadow:4px 6px #080b14}
+.culture-card:before,.culture-card:after{display:none}
+.culture-card-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+
+/* Native modal covers the page, traps focus, and supports Escape. */
+.card-viewer-open{overflow:hidden}
+.card-viewer{position:fixed;inset:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;margin:0;padding:64px 20px 20px;border:0;color:#fff;background:#09090e;overflow:auto}
+.card-viewer::backdrop{background:#09090e}
+.card-viewer[open]{display:grid;place-items:center}
+.viewer-close{position:fixed;right:24px;top:18px;padding:10px 16px;border:1px solid #77717f;background:#17171e;color:#eee;font:inherit;z-index:2}
+.viewer-close:hover,.viewer-project-link:hover{border-color:#fff;background:#34303b}
+.viewer-content{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%}
+#viewer-art{width:min(520px,calc((100dvh - 180px)*.75),100%);aspect-ratio:3/4}
+#viewer-art .playing-card{--card-accent:var(--viewer-accent);cursor:default;border-radius:4px;transform:none;box-shadow:0 0 60px color-mix(in srgb,var(--viewer-accent) 12%,transparent)}
+#viewer-art .illini-card .project-name{font-size:clamp(14px,2.8vh,30px)}
+.viewer-project-link{display:block;padding:13px 26px;border:2px solid var(--viewer-accent);background:#17171e;color:#fff;text-decoration:none;text-align:center;font-size:20px}
+@media(max-height:480px){.card-viewer{padding-top:60px}#viewer-art{width:min(280px,65vw)}}
+@media(prefers-reduced-motion:reduce){.card-viewer *{transition:none}}

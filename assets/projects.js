@@ -7,6 +7,9 @@
   const readout = document.querySelector('#project-current');
   const pauseButton = document.querySelector('#orbit-pause');
   const cabinet = document.querySelector('.project-cabinet');
+  const viewer = document.querySelector('#card-viewer');
+  const viewerArt = document.querySelector('#viewer-art');
+  const projectLinks = [...document.querySelectorAll('.project-directory a')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const accents = ['#76d8e4','#bea5f4','#efbc76','#83cdb1','#f0a9c6','#8eb5ef','#d6ca83','#b7a5d9'];
   // Every designed card owns its category, readout and one- or two-color lighting.
@@ -18,6 +21,7 @@
     {title:'Big Ten Fight Songs', category:'dashboard', label:'Dashboard', glow:['#0085ce','#e0e4e7']},
     {title:'Morse Rhythm Generator', category:'dashboard', label:'Rhythm tool', glow:['#5e6973','#c5a572']},
     {title:'Bulls Draft Analysis', category:'ml', label:'Data pipeline · ML', glow:['#ce1230','#eee6d7']},
+    {title:'IS 310: Culture as Data', category:'dashboard', label:'Coursework collection', glow:['#a38aaa','#8d9875']},
   ];
   const icons = [
     'M6 18H18V34H6ZM30 6H42V22H30ZM30 30H42V42H30ZM18 26H24V14H30M24 26V36H30',
@@ -66,6 +70,13 @@
       slot.style.setProperty('--card-accent','#ce1230');
       slot.innerHTML = '<button class="playing-card bulls-card" aria-label="Bulls Draft Analysis, hold card" aria-pressed="false"><img class="bulls-card-art" src="../assets/art/bulls-draft-card-v02.png" alt="" decoding="async"><span class="sr-only">Bulls Draft Analysis</span></button>';
     }
+    if (index === 7) {
+      slot.style.setProperty('--card-accent','#a38aaa');
+      slot.innerHTML = '<button class="playing-card culture-card" aria-label="IS 310: Culture as Data, open card" aria-pressed="false"><img class="culture-card-art" src="../assets/art/culture-as-data-card-v01.png" alt="" decoding="async"><span class="sr-only">IS 310: Culture as Data</span></button>';
+    }
+    slot.firstElementChild.setAttribute('aria-label',`${slot.dataset.title}, open card`);
+    slot.firstElementChild.setAttribute('aria-haspopup','dialog');
+    slot.firstElementChild.setAttribute('aria-controls','card-viewer');
     orbit.append(slot);
     return slot;
   });
@@ -113,6 +124,38 @@
     });
     wake();
   }
+  function openCard(index) {
+    select(index);
+    const source=cards[index].firstElementChild;
+    const art=document.createElement('div');
+    art.className=source.className;
+    art.innerHTML=source.innerHTML;
+    art.setAttribute('aria-hidden','true');
+    viewerArt.replaceChildren(art);
+    document.querySelector('#viewer-title').textContent=cardThemes[index].title;
+    document.querySelector('#viewer-project-link').href=projectLinks[index].href;
+    document.querySelector('#viewer-project-link').setAttribute('aria-label',`View ${cardThemes[index].title} project page`);
+    viewer.style.setProperty('--viewer-accent',cardThemes[index].glow[0]);
+    hovered=null;
+    document.body.classList.add('card-viewer-open');
+    viewer.showModal();
+    if(!reduced.matches) {
+      const from=source.getBoundingClientRect(), to=art.getBoundingClientRect();
+      art.animate([
+        {transform:`translate(${from.x+from.width/2-to.x-to.width/2}px,${from.y+from.height/2-to.y-to.height/2}px) scale(${from.width/to.width})`,opacity:.5},
+        {transform:'none',opacity:1}
+      ],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
+    }
+  }
+  document.querySelector('#viewer-close').addEventListener('click',() => viewer.close());
+  viewer.addEventListener('click',event => { if(event.target===viewer) viewer.close(); });
+  viewer.addEventListener('close',() => {
+    const previous=selected;
+    if(selected!==null) select(selected);
+    document.body.classList.remove('card-viewer-open');
+    if(previous!==null) cards[previous].firstElementChild.focus({preventScroll:true});
+    wake();
+  });
   function openCategory(next) {
     if (selected !== null) select(selected);
     category = next;
@@ -139,11 +182,12 @@
     orbit.setAttribute('aria-label',`${categories[category]} project cards`);
     hovered = focused = null;
     current = -1;
-    step = Math.PI*2/activeCards.length;
+    step = activeCards.length ? Math.PI*2/activeCards.length : 0;
     resize();
   }
   categoryButtons.forEach(button => button.addEventListener('click',() => openCategory(button.dataset.category === category ? 'all' : button.dataset.category)));
   function rotate(direction) {
+    if(!activeCards.length) return;
     if (selected !== null) select(selected);
     targetOffset += direction*step;
     wake();
@@ -153,7 +197,7 @@
     card.addEventListener('pointerleave',() => { hovered=null; wake(); });
     card.addEventListener('focusin',() => { focused=index; wake(); });
     card.addEventListener('focusout',() => { focused=null; wake(); });
-    card.firstElementChild.addEventListener('click',() => select(index));
+    card.firstElementChild.addEventListener('click',() => openCard(index));
   });
   document.querySelector('#orbit-prev').addEventListener('click',() => rotate(1));
   document.querySelector('#orbit-next').addEventListener('click',() => rotate(-1));
@@ -214,7 +258,11 @@
     });
     const active=selected ?? focused ?? hovered ?? nearest;
     updateCabinetGlow();
-    if(active !== current) {
+    if(!activeCards.length) {
+      readout.textContent='More projects soon';
+      document.querySelector('.placeholder-label').textContent=categories[category];
+      current=-1;
+    } else if(active !== current) {
       readout.textContent=cards[active].dataset.title;
       document.querySelector('.placeholder-label').textContent=cardThemes[active]?.label ?? 'Placeholder';
       current=active;
