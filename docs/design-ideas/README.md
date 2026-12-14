@@ -2,6 +2,8 @@
 
 Keep one numbered Markdown brief per concept, with its source references in a neighboring assets directory. Update the relevant brief as decisions arrive; distinguish user requirements, proposals, pending questions, and approved work. Preserve earlier directions when a concept changes materially rather than silently erasing the rationale.
 
+Latest Skills page: [042 — Skills pipe network](042-skills-pipe-network.md). Compact interactive pipe wall with skill evidence and a lower certification branch, incorporating the user's LinkedIn screenshots. First local implementation; nothing deployed.
+
 Latest project: [043 — Tennis and YouTube sentiment analysis](043-tennis-youtube-project.md). Separate IS 310 project card, six skill connections, and a standalone repository under the user's account. The class source remains untouched.
 
 | Idea | Status |

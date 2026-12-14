@@ -1,11 +1,52 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Skills · Colin Bertrand</title>
-<link rel="stylesheet" href="../assets/site.css?v=20261212-4"><link rel="stylesheet" href="../assets/construction-notice.css?v=20261212-1">
-<script src="../assets/pixel-transition.js?v=20261212-1"></script><script defer src="../assets/construction-notice.js?v=20261212-1"></script></head>
-<body class="content-body"><main class="content-page" tabindex="-1"><header><a class="back-link" href="../#portfolio">↙ Back to portfolio</a><h1>Skills</h1></header><p>My work spans Python, machine learning, large language models, agentic AI, predictive modeling, analytics dashboards, and end-to-end data pipelines.</p><footer><a href="mailto:colinboebelbertrand@gmail.com">Get in touch ↗</a><a href="https://github.com/cbertrand451" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer></main>
-<dialog id="construction-notice" class="construction-notice" aria-labelledby="construction-message">
-<p id="construction-message">this page is still under construction!</p>
-<button id="construction-dismiss" autofocus>Continue to page</button>
-</dialog></body></html>
-
-
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Explore Colin Bertrand's skills and their connections to projects, experience, coursework, and certifications.">
+  <title>Skills · Colin Bertrand</title>
+  <link rel="preload" href="../assets/fonts/portfolio-pixel.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css?v=20261212-4">
+  <link rel="stylesheet" href="../assets/skills.css?v=20261214-3">
+  <script src="../assets/pixel-transition.js?v=20261212-1"></script>
+  <script defer src="../assets/skills-data.js?v=20261214-2"></script>
+  <script defer src="../assets/skills.js?v=20261214-3"></script>
+</head>
+<body class="skills-page">
+  <a class="skip-link" href="#skill-evidence">Skip to skill connections</a>
+  <main class="skills-main">
+    <svg class="certification-pipes" aria-hidden="true" focusable="false"><g id="pipe-certifications"></g></svg>
+    <header class="skills-header">
+      <a class="skills-back" href="../#portfolio">↙ Back to portfolio</a>
+      <div class="skills-heading"><h1>Skills</h1><a href="#certifications">Certifications <span aria-hidden="true">↓</span></a></div>
+      <p>Select a skill to see its connections.</p>
+    </header>
+    <div class="skills-workbench" id="skills-workbench">
+      <svg class="connection-pipe" aria-hidden="true" focusable="false"><g id="pipe-bridge"></g></svg>
+      <section class="pipe-network" aria-label="Skill pipe network">
+        <svg class="pipe-lines" aria-hidden="true" focusable="false"><g id="pipe-base"></g><g id="pipe-active"></g></svg>
+        <div class="pipe-inlet" aria-hidden="true"><div class="inlet-neck"></div><div class="inlet-rim"><i></i></div></div>
+        <img class="pipe-toolbag" src="../assets/art/skills-bag-v03.png" alt="" width="160" height="160" aria-hidden="true">
+        <div class="skill-branches" id="skill-branches"></div>
+        <a class="network-down" href="#certifications">Certifications <span aria-hidden="true">↓</span></a>
+      </section>
+      <section class="skill-evidence" id="skill-evidence" aria-labelledby="selected-skill" tabindex="-1">
+        <button type="button" class="evidence-back" id="evidence-back">↑ Back to skills</button>
+        <div class="evidence-top"><span id="selected-category"></span><span class="connection-light" aria-hidden="true"></span></div>
+        <div class="selected-heading"><span id="selected-icon" class="selected-icon" aria-hidden="true"></span><h2 id="selected-skill">Python</h2></div>
+        <ul class="skill-tools" id="skill-tools" aria-label="Related tools and techniques"></ul>
+        <div class="evidence-groups" id="evidence-groups"></div>
+      </section>
+    </div>
+    <p class="sr-only" id="skill-announcement" role="status"></p>
+    <section class="certifications" id="certifications" aria-labelledby="certifications-heading">
+      <div class="certification-heading"><span class="certificate-outlet" aria-hidden="true"></span><div><h2 id="certifications-heading">Certifications</h2><p>Connected to the skills above.</p></div></div>
+      <div class="credential-grid" id="credential-grid"></div>
+      <a class="linkedin-credentials" href="https://www.linkedin.com/in/colin-bertrand-512138265/" target="_blank" rel="noopener noreferrer">View LinkedIn profile ↗</a>
+    </section>
+    <noscript><p class="skills-noscript">Python, SQL, data analysis, machine learning, AI agents, web development, and data pipelines. Explore the <a href="../projects/">projects</a>, <a href="../experience/">experience</a>, and <a href="../education/">coursework</a> behind these skills. Enable JavaScript to explore the pipe network and certifications.</p></noscript>
+    <footer class="skills-footer"><a href="../#portfolio">↙ Back to portfolio</a><a href="mailto:colinboebelbertrand@gmail.com">Get in touch ↗</a></footer>
+  </main>
+</body>
+</html>
