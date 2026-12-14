@@ -2,6 +2,8 @@
 
 Keep one numbered Markdown brief per concept, with its source references in a neighboring assets directory. Update the relevant brief as decisions arrive; distinguish user requirements, proposals, pending questions, and approved work. Preserve earlier directions when a concept changes materially rather than silently erasing the rationale.
 
+Latest project: [043 — Tennis and YouTube sentiment analysis](043-tennis-youtube-project.md). Separate IS 310 project card, six skill connections, and a standalone repository under the user's account. The class source remains untouched.
+
 | Idea | Status |
 | --- | --- |
 | [017 — Complete illustrated navigation pass](017-complete-illustrated-navigation-pass.md) | Full autonomous pass: repaired hero, book/tassel, skyscraper/papers, ajar cabinet/cards, separate Skills components/ML plots, drum stack and mascots. Awaiting review. |

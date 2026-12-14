@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440" shape-rendering="crispEdges">
+  <rect width="320" height="440" fill="#141e27"/>
+  <path d="M12 4H308V12H316V428H308V436H12V428H4V12H12Z" fill="#263c43" stroke="#8fae87" stroke-width="4"/>
+  <path d="M20 20H300V420H20Z" fill="#14262d" stroke="#52776d" stroke-width="4"/>
+  <g fill="#b6c599"><rect x="12" y="12" width="6" height="6"/><rect x="302" y="12" width="6" height="6"/><rect x="12" y="422" width="6" height="6"/><rect x="302" y="422" width="6" height="6"/></g>
+  <rect x="34" y="38" width="252" height="148" fill="#09161d" stroke="#768f92" stroke-width="4"/>
+  <path d="M36 58H284" stroke="#768f92" stroke-width="4"/>
+  <g fill="#8fae87"><rect x="43" y="45" width="5" height="5"/><rect x="54" y="45" width="5" height="5"/><rect x="65" y="45" width="5" height="5"/></g>
+  <rect x="48" y="72" width="102" height="70" fill="#326b68"/>
+  <path d="M53 79H145V136H53ZM53 107H145M76 79V136M122 79V136M76 93H122M76 121H122M99 93V121" fill="none" stroke="#c8d6ad" stroke-width="2"/>
+  <rect x="80" y="94" width="38" height="26" fill="#c54d49"/>
+  <path d="M95 99L108 107 95 115Z" fill="#f1e6ce"/>
+  <g fill="#b5c7b9"><path d="M165 73H269V96H179L172 103V96H165Z"/><path d="M165 111H269V134H179L172 141V134H165Z"/></g>
+  <g stroke="#487366" stroke-width="3"><path d="M174 81H247M174 88H230M174 119H253M174 126H218"/></g>
+  <rect x="48" y="155" width="135" height="12" fill="#77a779"/><rect x="183" y="155" width="37" height="12" fill="#c5b66a"/><rect x="220" y="155" width="48" height="12" fill="#ba6f67"/>
+  <path d="M160 189V207M155 201L160 207 165 201" stroke="#c2d0ac" stroke-width="4" fill="none"/>
+  <rect x="38" y="219" width="244" height="126" fill="#295b60" stroke="#81a18d" stroke-width="4"/>
+  <path d="M55 230H265V334H55ZM55 282H265M78 230V334M242 230V334M78 256H242M78 308H242M160 256V308" fill="none" stroke="#d0d7b6" stroke-width="3"/>
+  <path d="M52 282H268" stroke="#122c32" stroke-width="5"/>
+  <path d="M52 278H268" stroke="#d0d7b6" stroke-width="2"/>
+  <path d="M226 237H236V241H241V252H237V257H225V252H221V242H226Z" fill="#cfda75"/>
+  <path d="M226 239V246H232V253" stroke="#f0efad" stroke-width="2" fill="none"/>
+  <g font-family="monospace" text-anchor="middle" fill="#dfdfbf" font-weight="bold">
+    <text x="160" y="372" font-size="21">TENNIS &amp; YOUTUBE</text>
+    <text x="160" y="395" font-size="13" fill="#a6c4a7">SENTIMENT ANALYSIS</text>
+    <text x="160" y="414" font-size="10" fill="#92aaa2">39 MATCHES · 882 COMMENTS</text>
+  </g>
+</svg>
