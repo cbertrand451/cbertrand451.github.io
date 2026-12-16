@@ -44,11 +44,14 @@ const skills = skin('pipe-skin','<span class="pipe-rim"><i class="pipe-opening">
   + pop('ml-plot ml-linear',linear)
   + pop('ml-plot ml-logistic',logistic)
   + pop('ml-plot ml-clusters',clusters);
-const drum = (name) => `<span class="drum ${name}"><i class="drum-head"></i><i class="drum-lugs"></i><i class="drum-bottom"></i></span>`;
-const extracurriculars = skin('drums-skin',drum('drum-snare')+drum('drum-tom')+drum('drum-floor')+'<span class="floor-legs"></span>')
-  + art('flamingo-pop','extras-flamingo-v02.png')
-  + art('claw-pop','extras-claw-v02.png')
+const camera = (name, height) => `<img class="camera-stack-art camera-${name}-art" src="assets/art/extras-camera-${name}-v01.png" width="380" height="${height}" alt="" decoding="async" loading="lazy">`;
+const cameraStack = `<span class="camera-flashback">${camera('flashback', 212)}</span>`
+  + [['camp-snap', 220], ['ultra-f9', 215], ['akaso', 314], ['polaroid', 258]]
+    .map(([name, height]) => camera(name, height))
+    .join('');
+const extracurriculars = pop('football-pop','<img src="assets/art/extras-go-bears-football.png" alt=""><i class="football-streak"></i>')
   + art('splash-pop splash-rear','extras-splash-rear-v03.png')
+  + pop('camera-stack-pop', cameraStack + '<img class="bar-pop flamingo-pop" src="assets/art/extras-flamingo-v02.png" alt="" decoding="async" loading="lazy" >')
   + art('splash-pop splash-front','extras-splash-front-v03.png');
 const bar = (key,title,color,contents) => `<a class="bar ${key}" href="${key}/" aria-label="${title}" style="--accent:${color}"><span class="bar-face">${contents}</span><span class="bar-caption">${title}</span><span class="bar-arrow" aria-hidden="true">↗</span></a>`;
 const markup = `<nav class="bell-nav" aria-label="Explore my portfolio">

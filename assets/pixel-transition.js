@@ -32,11 +32,12 @@
   function resize() {
     if (!canvas) return;
     // CSS-pixel squares remain crisp; no filtering or per-tile DOM elements.
-    canvas.width = innerWidth;
-    canvas.height = innerHeight;
-    tile = Math.max(18, Math.ceil(innerWidth / 48));
-    columns = Math.ceil(innerWidth / tile);
-    rows = Math.ceil(innerHeight / tile);
+    const bounds = canvas.getBoundingClientRect();
+    canvas.width = Math.ceil(bounds.width);
+    canvas.height = Math.ceil(bounds.height);
+    tile = Math.max(18, Math.ceil(canvas.width / 48));
+    columns = Math.ceil(canvas.width / tile);
+    rows = Math.ceil(canvas.height / tile);
     draw(lastProgress);
   }
   function create(reveal) {
@@ -47,17 +48,22 @@
     canvas.setAttribute('aria-hidden', 'true');
     canvas.className = 'pixel-transition';
     Object.assign(canvas.style, {
-      position: 'fixed', inset: '0', width: '100%', height: '100%',
+      position: 'fixed', top: '0', left: '0', width: '100%', height: '100vh',
+      minHeight: '100%', display: 'block',
       zIndex: '10000', pointerEvents: 'none', imageRendering: 'pixelated'
     });
+    // Cover the viewport with browser controls collapsed, even while they are
+    // visible. Unsupported large-viewport units retain the 100vh fallback.
+    canvas.style.height = '100lvh';
     context = canvas.getContext('2d');
     if (!context) { canvas = null; return false; }
+    // Measure the fixed overlay itself, not the smaller mobile innerHeight.
+    document.documentElement.append(canvas);
     resize();
     if (reveal) {
       context.fillStyle = '#000';
       context.fillRect(0, 0, canvas.width, canvas.height);
     }
-    document.documentElement.append(canvas);
     return true;
   }
   function clear() {
@@ -134,6 +140,7 @@
     document.addEventListener('DOMContentLoaded', finishReveal, { once: true });
   }
   addEventListener('resize', resize);
+  window.visualViewport?.addEventListener('resize', resize);
   addEventListener('pageshow', event => {
     navigating = false;
     if (event.persisted) {

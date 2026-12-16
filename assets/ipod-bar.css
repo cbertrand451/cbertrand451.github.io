@@ -1,0 +1,124 @@
+/* Shared Extracurriculars artwork for the homepage and concept preview. */
+.portfolio .extracurriculars { --face-border: 2px; }
+.portfolio .ipod-skin {
+  inset: calc(-1 * var(--face-border));
+  background-image: url("art/extras-ipod-no-earbuds.png");
+  /* Map the visible device bounds (292, 190)–(680, 1112) to the bar. */
+  background-size: 273.196% 160.954%;
+  background-position: 43.452% 33.808%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  z-index: 3;
+}
+.portfolio .ipod-screen {
+  position: absolute;
+  left: 12.1%;
+  top: 7.7%;
+  width: 75.3%;
+  height: 27.2%;
+  background: #d5d8d2;
+}
+.portfolio .longboard-skin {
+  inset: calc(-1 * var(--face-border));
+  background-image: url("art/extras-longboard.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+.portfolio .camera-stack-pop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inset-inline: calc(-1 * var(--face-border));
+  bottom: calc(-1 * var(--face-border));
+  transform: translateY(20px);
+  z-index: 3;
+}
+.portfolio .is-active .camera-stack-pop { transform: translateY(0); }
+.portfolio .camera-stack-art,
+.portfolio .camera-flashback {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.portfolio .camera-stack-pop .flamingo-pop {
+  top: auto;
+  bottom: calc(100% - 4px);
+  left: 18%;
+  width: 64%;
+  --from-y: 34px;
+  --from-r: 0deg;
+  z-index: 1;
+}
+.portfolio .football-pop {
+  --football-gap: clamp(17px, 2vw, 26px);
+  top: 17%;
+  right: calc(100% + var(--football-gap));
+  width: 90%;
+  transform: translateX(calc(100% + var(--football-gap) + 3px));
+  transition: opacity .16s ease-out, transform .52s cubic-bezier(.16,.75,.27,1);
+  z-index: 2;
+}
+.portfolio .is-active .football-pop { transform: translateX(0); }
+.portfolio .football-pop img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: rotate(54deg);
+  image-rendering: pixelated;
+}
+.portfolio .football-streak {
+  position: absolute;
+  top: 77%;
+  right: -8px;
+  width: 14px;
+  height: 2px;
+  background: #fff2d6;
+  box-shadow: 3px 5px #fff2d6, -2px 10px #bcaa91;
+  transform: rotate(18deg);
+}
+.portfolio .extracurriculars .splash-pop {
+  bottom: calc(-1 * var(--face-border));
+  --from-y: calc(30px + var(--splash-padding));
+  --fly-y: var(--splash-padding);
+}
+/* The transparent space below the water is different in each sprite. */
+.portfolio .splash-rear { --splash-padding: 4.6875%; z-index: 2; }
+.portfolio .splash-front { --splash-padding: 7.5195%; z-index: 4; }
+
+@media (min-width: 701px) {
+  .portfolio .bell-nav:has(.camera-stack-pop) { container-type: size; }
+  .portfolio .camera-stack-pop {
+    left: 50%;
+    right: auto;
+    translate: -50% 0;
+    /* Size the rotated artwork to the bell's 94% peak without changing its aspect ratio. */
+    width: min(calc(100% + 8vw), calc(94cqh * 212 / 380));
+  }
+  .portfolio .camera-flashback {
+    position: relative;
+    aspect-ratio: 212 / 380;
+  }
+  .portfolio .camera-flashback .camera-stack-art {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: calc(100% * 380 / 212);
+    max-width: none;
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+  .portfolio .camera-stack-pop > .camera-stack-art {
+    display: none;
+  }
+  .portfolio .camera-stack-pop .flamingo-pop {
+    left: clamp(56%, calc(50% + (100vw - 725px) / 2), 80%);
+    width: 64%;
+    translate: -50% 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .portfolio .extracurriculars { --face-border: 1px; }
+  .portfolio .camera-camp-snap-art { aspect-ratio: 380 / 268; }
+  .portfolio .camera-ultra-f9-art { aspect-ratio: 380 / 263; }
+}
