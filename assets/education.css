@@ -36,52 +36,142 @@
 .education-spine {
   --spine-ink: #fff1ce;
   --spine-metal: #d7ae6a;
-  --spine-dark: color-mix(in srgb, var(--spine-cloth), #0a0e16 61%);
-  --spine-light: color-mix(in srgb, var(--spine-cloth), #fee1b4 27%);
-  --spine-angle: 90deg;
-  --band-offset: 13%;
-  position: relative;
+  --spine-dark: color-mix(in srgb, var(--spine-cloth), #0a0e16 68%);
+  --spine-shadow: color-mix(in srgb, var(--spine-cloth), #0a0e16 33%);
+  --spine-light: color-mix(in srgb, var(--spine-cloth), #fee1b4 29%);
+  --grain: 4px 6px;
+  --spine-wear: #fff1cf13;
+  --rib-fill: var(--spine-dark);
+  --rib-head: 13%;
+  --rib-tail: 7%;
+  --rib-height: 3.8%;
+  --rib-inset: 0;
+  --rib-line: 2px;
+  --rib-shadow: 0 3px var(--spine-shadow);
   flex: var(--spine-weight) 1 0;
+  container-type: size;
+  position: relative;
   min-width: 0;
   height: var(--spine-size);
   overflow: hidden;
   border: 2px solid var(--spine-dark);
   clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
-  background:
-    repeating-linear-gradient(0deg, #fff1cf08 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(90deg, #0a0e160d 0 1px, transparent 1px 5px),
-    linear-gradient(var(--spine-angle), var(--spine-dark), var(--spine-light) 7%,
-      var(--spine-cloth) 16% 85%, var(--spine-light) 92%, var(--spine-dark));
-  box-shadow: inset 0 0 0 2px var(--spine-light);
 }
-.education-spine::before, .education-spine::after {
+
+/* Hard lighting bands and a tiled grain keep the bevels in the site's pixel style. */
+.spine-face {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-conic-gradient(from 90deg, var(--spine-wear) 0 25%, transparent 0 75%, #080c1517 0) 0 0 / var(--grain),
+    var(--spine-panel, linear-gradient(transparent, transparent)),
+    linear-gradient(90deg, var(--spine-dark) 0 3%, var(--spine-shadow) 3% 7%,
+      var(--spine-light) 7% 11%, var(--spine-cloth) 11% 82%,
+      var(--spine-shadow) 82% 93%, var(--spine-dark) 93%);
+  box-shadow: inset 0 3px var(--spine-light), inset 0 -4px var(--spine-dark);
+}
+
+.spine-face::before, .spine-face::after {
   content: "";
   position: absolute;
-  inset-inline: 0;
-  height: clamp(10px, 3.3vh, 30px);
-  border-block: 2px solid var(--spine-metal);
-  background: var(--spine-dark);
-  box-shadow: 0 5px 0 -3px var(--spine-metal), 0 -5px 0 -3px var(--spine-metal);
+  inset-inline: var(--rib-inset);
+  height: max(4px, var(--rib-height));
+  border-block: var(--rib-line) solid var(--spine-metal);
+  background: var(--rib-fill);
+  box-shadow: var(--rib-shadow);
 }
-.education-spine::before { top: var(--band-offset); }
-.education-spine::after { bottom: calc(var(--band-offset) / 2); }
-.education-spine span {
+
+.spine-face::before { top: var(--rib-head); }
+.spine-face::after { bottom: var(--rib-tail); }
+.spine-face span {
   position: absolute;
-  top: 69%;
+  top: var(--label-top, 69%);
   left: 50%;
   width: max-content;
   transform: translate(-50%, -50%) rotate(-90deg);
+  padding: var(--label-padding, 0);
+  background: var(--label-ground, transparent);
+  box-shadow: var(--label-edge, none);
   color: var(--spine-ink);
-  font-size: clamp(15px, 2vw, 30px);
+  font-size: clamp(13px, min(2vw, 4.4svh), 30px);
   font-weight: 600;
   line-height: 1.1;
   text-align: center;
-  text-shadow: 1px 2px var(--spine-dark);
+  text-shadow: 1px 2px var(--label-shadow, var(--spine-dark));
 }
-.spine-python { --spine-cloth: #30476e; --spine-size: 91%; --spine-weight: 1.05; }
-.spine-models { --spine-cloth: #3e604f; --spine-size: 98%; --spine-weight: 1.2; --band-offset: 16%; }
-.spine-statistics { --spine-cloth: #79513f; --spine-size: 87%; --spine-weight: .9; }
-.spine-networks { --spine-cloth: #233c68; --spine-size: 95%; --spine-weight: .95; --spine-metal: #d4b78c; }
+
+.spine-mark {
+  position: absolute;
+  top: var(--mark-top, 25%);
+  left: 50%;
+  display: block;
+  width: clamp(16px, 2.8vw, 35px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: var(--spine-metal);
+  clip-path: var(--mark-cut);
+}
+
+.spine-python {
+  --spine-cloth: #355580;
+  --spine-size: 91%;
+  --spine-weight: 1.06;
+  --spine-metal: #c4cfce;
+  --rib-height: .75%;
+  --rib-inset: 14%;
+  --rib-line: 1px;
+  --rib-fill: var(--spine-metal);
+  --rib-shadow: 0 5px var(--spine-metal);
+  --mark-cut: polygon(0 75%, 22% 75%, 22% 94%, 39% 94%, 39% 42%, 61% 42%,
+    61% 94%, 78% 94%, 78% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.spine-models {
+  --spine-cloth: #415e50;
+  --spine-size: 98%;
+  --spine-weight: 1.21;
+  --rib-head: 9%;
+  --rib-tail: 6%;
+  --rib-height: 6%;
+  --rib-fill: #2e4738;
+  --rib-shadow: 0 4px #172c23, 0 -3px #78907a;
+  --spine-panel: linear-gradient(#0c221735 0 38%, transparent 38% 87%, #09170f24 87%);
+  --mark-cut: polygon(36% 0, 64% 0, 64% 18%, 82% 18%, 82% 36%, 100% 36%, 100% 64%,
+    82% 64%, 82% 82%, 64% 82%, 64% 100%, 36% 100%, 36% 82%, 18% 82%, 18% 64%, 0 64%,
+    0 36%, 18% 36%, 18% 18%, 36% 18%);
+}
+
+.spine-statistics {
+  --spine-cloth: #79513f;
+  --spine-size: 84%;
+  --spine-weight: .88;
+  --spine-ink: #3d251d;
+  --spine-wear: #e4ba8e20;
+  --grain: 7px 9px;
+  --rib-height: 2%;
+  --rib-line: 0;
+  --rib-fill: #936347;
+  --rib-shadow: 0 4px #422b22, 0 10px #936347, 0 13px #422b22;
+  --label-padding: .38em .6em;
+  --label-ground: #dcc194;
+  --label-edge: 0 0 0 2px #b18c63, 3px 4px #3e2c25;
+  --label-shadow: #efe0bb;
+}
+
+.spine-networks {
+  --spine-cloth: #253963;
+  --spine-size: 95%;
+  --spine-weight: .91;
+  --spine-metal: #96c1d7;
+  --rib-head: 8%;
+  --rib-height: 1%;
+  --rib-inset: 16%;
+  --rib-fill: #4f739b;
+  --spine-panel: linear-gradient(90deg, transparent 23%, #142747ab 23% 26%, transparent 26% 74%, #7492ac77 74% 77%, transparent 77%);
+  --mark-cut: polygon(0 0, 35% 0, 35% 18%, 65% 18%, 65% 0, 100% 0, 100% 36%, 78% 36%, 78% 65%,
+    100% 65%, 100% 100%, 65% 100%, 65% 79%, 35% 79%, 35% 100%, 0 100%, 0 65%, 22% 65%, 22% 36%, 0 36%);
+}
+
 .spine-dummies {
   --spine-cloth: #ed7e35;
   --spine-dark: #172a44;
@@ -90,14 +180,75 @@
   --spine-size: 99%;
   --spine-weight: 1.26;
   --spine-metal: #e9b75e;
-  background: linear-gradient(var(--spine-angle), #9c431d 0 5%, #d15e24 5% 13%,
-    #ec7a31 13% 22%, #ed7e35 22% 78%, #ec7a31 78% 87%, #d15e24 87% 95%, #9c431d 95%);
+  --label-shadow: #ffc477;
+  --spine-panel: linear-gradient(90deg, #9c431d 0 5%, #d15e24 5% 13%, #ec7a31 13% 22%,
+    #ed7e35 22% 78%, #ec7a31 78% 87%, #d15e24 87% 95%, #9c431d 95%);
+  --rib-shadow: 0 7px 0 -4px #e9b75e, 0 -7px 0 -4px #e9b75e;
 }
-.spine-dummies span { text-shadow: 1px 1px #ffc477; }
-.spine-agents { --spine-cloth: #354f69; --spine-size: 96%; --spine-weight: 1.13; --band-offset: 17%; }
-.spine-generative { --spine-cloth: #885b66; --spine-size: 89%; --spine-weight: .93; --spine-metal: #e0b094; }
-.spine-systems { --spine-cloth: #485c43; --spine-size: 97%; --spine-weight: 1.04; }
-.spine-responsible { --spine-cloth: #654638; --spine-size: 86%; --spine-weight: .94; }
+
+.spine-agents {
+  --spine-cloth: #3c5d74;
+  --spine-size: 96%;
+  --spine-weight: 1.15;
+  --spine-metal: #bbd6d8;
+  --rib-head: 13%;
+  --rib-tail: 5%;
+  --rib-height: 3%;
+  --rib-fill: #203e56;
+  --spine-panel: linear-gradient(transparent 53%, #182f4677 53% 78%, transparent 78%);
+  --mark-cut: polygon(15% 0, 85% 0, 85% 15%, 100% 15%, 100% 70%, 85% 70%, 85% 90%,
+    65% 90%, 65% 100%, 35% 100%, 35% 90%, 15% 90%, 15% 70%, 0 70%, 0 15%, 15% 15%,
+    15% 48%, 32% 48%, 32% 28%, 15% 28%, 15% 48%, 68% 48%, 85% 48%, 85% 28%, 68% 28%, 68% 48%, 15% 48%);
+}
+
+.spine-generative {
+  --spine-cloth: #8f606a;
+  --spine-size: 89%;
+  --spine-weight: .97;
+  --spine-metal: #f0c6a3;
+  --rib-inset: 12%;
+  --rib-head: 12%;
+  --rib-tail: 4%;
+  --rib-height: 1.2%;
+  --rib-fill: #bc8a88;
+  --spine-panel: linear-gradient(transparent 0 18%, #55323f65 18% 31%, transparent 31% 81%, #be8c893f 81%);
+  --mark-top: 24%;
+  --mark-cut: polygon(42% 0, 58% 0, 58% 34%, 68% 34%, 68% 42%, 100% 42%, 100% 58%, 68% 58%,
+    68% 68%, 58% 68%, 58% 100%, 42% 100%, 42% 68%, 32% 68%, 32% 58%, 0 58%, 0 42%, 32% 42%, 32% 34%, 42% 34%);
+}
+
+.spine-systems {
+  --spine-cloth: #4e6344;
+  --spine-size: 94%;
+  --spine-weight: 1.04;
+  --spine-ink: #28382a;
+  --spine-metal: #b1bb8f;
+  --rib-tail: 10%;
+  --rib-height: 5.5%;
+  --rib-line: 1px;
+  --rib-inset: 5%;
+  --rib-fill: #314432;
+  --grain: 4px 8px;
+  --label-padding: .28em .58em;
+  --label-ground: #c5cba5;
+  --label-edge: 0 0 0 2px #7d916d, 3px 3px #2b3e2a;
+  --label-shadow: #e0e1c3;
+}
+
+.spine-responsible {
+  --spine-cloth: #674735;
+  --spine-size: 87%;
+  --spine-weight: .87;
+  --spine-metal: #c58d58;
+  --spine-wear: #e3af8a20;
+  --grain: 6px 9px;
+  --rib-height: 1.6%;
+  --rib-line: 0;
+  --rib-fill: #8a5937;
+  --rib-shadow: 0 3px #2b1e19, 0 8px #8a5937, 0 11px #2b1e19;
+  --mark-cut: polygon(0 0, 100% 0, 100% 58%, 84% 58%, 84% 74%, 68% 74%, 68% 87%,
+    55% 87%, 55% 100%, 45% 100%, 45% 87%, 32% 87%, 32% 74%, 16% 74%, 16% 58%, 0 58%);
+}
 .education-title {
   position: absolute;
   top: var(--title-start);
@@ -137,30 +288,29 @@
     background: radial-gradient(ellipse 72% 11% at 50% var(--title-start), #080b12c9, #090c153b 75%, transparent);
   }
   .education-spine {
-    --spine-angle: 180deg;
     width: var(--spine-size);
     height: auto;
     flex-basis: 0;
   }
   .education-spine:nth-child(3n + 1) { translate: -2% 0; }
   .education-spine:nth-child(3n) { translate: 2% 0; }
-  .education-spine::before, .education-spine::after {
-    inset-block: 0;
-    width: clamp(8px, 4vw, 24px);
-    height: auto;
-    border-block: 0;
-    border-inline: 2px solid var(--spine-metal);
-    box-shadow: 5px 0 0 -3px var(--spine-metal), -5px 0 0 -3px var(--spine-metal);
+  .spine-face {
+    inset: 50% auto auto 50%;
+    width: 100cqh;
+    height: 100cqw;
+    transform: translate(-50%, -50%) rotate(90deg);
   }
-  .education-spine::before { left: 9%; right: auto; }
-  .education-spine::after { left: auto; right: 9%; }
-  .education-spine span {
-    top: 50%;
-    transform: translate(-50%, -50%);
-    max-width: 64%;
-    font-size: clamp(11px, 3.7vw, 19px);
+  .spine-face span {
+    top: 51%;
+    max-width: 61cqw;
+    font-size: clamp(11px, min(3.7vw, 43cqh), 19px);
   }
-  .education-spine span br { display: none; }
+  .spine-face span br { display: none; }
+  .spine-mark {
+    top: 22%;
+    width: clamp(10px, min(4.4vw, 42cqh), 23px);
+  }
+  .spine-mark + span { top: 56%; }
   .education-title { font-size: clamp(36px, 11.5vw, 74px); }
 }
 .education-details { padding-top: 22px; padding-bottom: 48px; }
