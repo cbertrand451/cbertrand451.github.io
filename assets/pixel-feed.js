@@ -62,6 +62,7 @@
     details.prepend(pagination);
 
     let selected = 0;
+    let destination = null;
     const dots = slides.map((slide, index) => {
       const dot = document.createElement('button');
       dot.type = 'button';
@@ -83,15 +84,33 @@
 
     function show(index) {
       if (index < 0 || index >= slides.length) return;
-      strip.scrollTo({ left: strip.clientWidth * index });
+      destination = index;
+      strip.scrollTo({ left: strip.getBoundingClientRect().width * index });
       update(index);
     }
 
     previous.addEventListener('click', () => show(selected - 1));
     next.addEventListener('click', () => show(selected + 1));
-    strip.addEventListener('scroll', () => {
-      if (strip.clientWidth) update(Math.min(slides.length - 1, Math.round(strip.scrollLeft / strip.clientWidth)));
-    }, { passive: true });
+
+    function syncPosition() {
+      const width = strip.getBoundingClientRect().width;
+      if (!width) return;
+      const position = strip.scrollLeft / width;
+      if (destination !== null && Math.abs(strip.scrollLeft - destination * width) > 2) return;
+      destination = null;
+      update(Math.max(0, Math.min(slides.length - 1, Math.round(position))));
+    }
+
+    function releaseDestination() {
+      destination = null;
+      syncPosition();
+    }
+
+    strip.addEventListener('scroll', syncPosition, { passive: true });
+    strip.addEventListener('scrollend', releaseDestination);
+    strip.addEventListener('pointerdown', releaseDestination, { passive: true });
+    strip.addEventListener('wheel', releaseDestination, { passive: true });
+    strip.addEventListener('keydown', releaseDestination);
     update(selected);
   }
 

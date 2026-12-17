@@ -210,6 +210,9 @@ button:disabled { cursor: default; }
 }
 .photo-strip::-webkit-scrollbar { display: none; }
 .photo-strip:focus-visible { outline-offset: -3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .photo-strip { scroll-behavior: smooth; }
+}
 .poster-strip { aspect-ratio: 4 / 5; }
 .post-photo { display: block; width: 100%; height: auto; }
 .photo-strip img {
@@ -240,7 +243,7 @@ button:disabled { cursor: default; }
 .photo-arrow:disabled { visibility: hidden; }
 
 .post-details { padding: 0 2px; }
-.pagination { display: flex; justify-content: center; gap: 1px; }
+.pagination { display: flex; justify-content: center; }
 .pagination button,
 .post-actions button {
   display: grid;
@@ -251,8 +254,13 @@ button:disabled { cursor: default; }
   border: 0;
   background: transparent;
 }
-.pagination button { width: 32px; }
+.pagination button { width: 24px; }
 .pagination button::before { content: ""; width: 6px; height: 6px; background: #55555e; }
+/* Move the visible dots inward while leaving the full buttons available to tap. */
+.pagination button:first-child::before { translate: 8px; }
+.pagination button:last-child::before { translate: -8px; }
+.pagination button:first-child:nth-last-child(2)::before { translate: 4px; }
+.pagination button:last-child:nth-child(2)::before { translate: -4px; }
 .pagination button:hover:not([aria-current])::before { background: var(--muted); }
 .pagination button[aria-current]::before { background: var(--photo-active); }
 .post-actions { display: flex; align-items: center; margin: 4px -7px 0; }
