@@ -1,0 +1,197 @@
+.performance-trail {
+  --trail-half-width: 6px;
+  --trail-dirt: #785c43;
+  --trail-pebble: #937255;
+  --trail-sign: #33251f;
+  margin-top: clamp(48px, 9vw, 112px);
+  padding-top: clamp(24px, 4vw, 40px);
+  border-top: 1px solid var(--profile-rule);
+}
+
+.performance-trail h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1;
+}
+
+.trail-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.4rem;
+  margin: .65rem 0 clamp(28px, 5vw, 56px);
+}
+
+.trail-navigation a, .trail-return {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--profile-accent);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.trail-season h3 {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: 0 auto;
+  padding: .4em .7em .5em;
+  color: var(--profile-accent);
+  background: var(--trail-sign);
+  border-block: 3px solid var(--trail-dirt);
+  font-size: clamp(1.4rem, 3vw, 2.15rem);
+  line-height: 1.2;
+}
+
+.trail-stops, .trail-entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trail-stop {
+  --bend: clamp(28px, 5vw, 54px);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  padding-block: 36px 42px;
+}
+
+.trail-stop:nth-child(4n + 2), .trail-stop:nth-child(4n + 3) {
+  --bend: clamp(18px, 3vw, 34px);
+}
+
+/* Each bend begins and ends on the center line, so any height of stop can join the trail. */
+.trail-stop::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - var(--trail-half-width));
+  width: calc(var(--bend) + 2 * var(--trail-half-width));
+  background: repeating-linear-gradient(
+    to bottom, var(--trail-dirt) 0 9px, var(--trail-pebble) 9px 11px, var(--trail-dirt) 11px 14px
+  );
+  clip-path: polygon(
+    0 0, 12px 0, 12px 12px, calc(50% + 6px) 12px,
+    calc(50% + 6px) 24px, 100% 24px, 100% calc(100% - 24px),
+    calc(50% + 6px) calc(100% - 24px), calc(50% + 6px) calc(100% - 12px),
+    12px calc(100% - 12px), 12px 100%, 0 100%,
+    0 calc(100% - 24px), calc(50% - 6px) calc(100% - 24px),
+    calc(50% - 6px) calc(100% - 36px), var(--bend) calc(100% - 36px),
+    var(--bend) 36px, calc(50% - 6px) 36px, calc(50% - 6px) 24px, 0 24px
+  );
+}
+
+.trail-stop::after {
+  content: "";
+  position: absolute;
+  top: 43px;
+  left: calc(50% + var(--bend) - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--profile-accent);
+  box-shadow: 0 0 0 3px var(--trail-sign);
+}
+
+.trail-stop > * {
+  grid-column: 2;
+  margin-inline-start: calc(var(--bend) + 1.25rem);
+}
+
+.trail-stop h4 {
+  justify-self: start;
+  margin-block: 0 .35rem;
+  padding: .16em .55em;
+  color: var(--profile-accent);
+  background: var(--trail-sign);
+  border-bottom: 2px solid var(--trail-dirt);
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+@media (min-width: 761px) {
+  .trail-stop:nth-child(even)::before {
+    right: calc(50% - var(--trail-half-width));
+    left: auto;
+    transform: scaleX(-1);
+  }
+
+  .trail-stop:nth-child(even)::after {
+    right: calc(50% + var(--bend) - 4px);
+    left: auto;
+  }
+
+  .trail-stop:nth-child(even) > * {
+    grid-column: 1;
+    margin-inline: 0 calc(var(--bend) + 1.25rem);
+    text-align: right;
+  }
+
+  .trail-stop:nth-child(even) h4 {
+    justify-self: end;
+  }
+}
+
+.trail-entries {
+  font: clamp(1.06rem, 2vw, 1.2rem)/1.4 var(--pixel);
+  overflow-wrap: anywhere;
+}
+
+.trail-entries a, .trail-entry-pending {
+  display: inline-block;
+  padding: .4rem 0;
+}
+
+.trail-entries a {
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: .2em;
+}
+
+.trail-entries a:hover {
+  color: var(--profile-accent);
+  text-decoration-color: currentColor;
+}
+
+.trail-entry-pending small {
+  color: var(--muted);
+}
+
+.trail-return {
+  display: flex;
+  width: fit-content;
+  margin: .5rem auto 0;
+}
+
+@media (max-width: 760px) {
+  .trail-season h3 {
+    margin-inline: 0 auto;
+  }
+
+  .trail-stop {
+    --bend: 16px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trail-stop:nth-child(4n + 2), .trail-stop:nth-child(4n + 3) {
+    --bend: 9px;
+  }
+
+  .trail-stop::before {
+    left: 6px;
+  }
+
+  .trail-stop::after {
+    left: calc(8px + var(--bend));
+  }
+
+  .trail-stop > * {
+    grid-column: 1;
+    margin-inline-start: calc(2rem + var(--bend));
+  }
+
+  .trail-return {
+    margin-inline-start: 6px;
+  }
+}
