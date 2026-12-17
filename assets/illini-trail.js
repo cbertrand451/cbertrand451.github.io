@@ -55,6 +55,8 @@
     const readingLine = innerHeight * .49 - route.getBoundingClientRect().top;
     const y = reducedMotion.matches ? start : Math.max(start, Math.min(finish, readingLine));
     const stop = stopAt(y);
+    walker.hidden = y > stop.bottom;
+    if (walker.hidden) return;
 
     // The stepped corners are 18px and 30px in from either end of a stop.
     const fromEdge = Math.min(y - stop.top, stop.bottom - y);
@@ -63,7 +65,6 @@
     walker.style.setProperty('--walker-x', Math.round(x) + 'px');
     walker.style.setProperty('--walker-y', Math.round(y) + 'px');
     walker.classList.toggle('is-stepping', !reducedMotion.matches && Math.floor((y - start) / 22) % 2 === 1);
-    walker.hidden = false;
   }
 
   function schedule() {

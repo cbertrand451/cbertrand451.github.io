@@ -58,17 +58,21 @@
   text-underline-offset: .24em;
 }
 
+.trail-season + .trail-season { padding-top: clamp(32px, 5vw, 54px); }
+
 .trail-season h3 {
   position: relative;
   z-index: 1;
   width: fit-content;
-  margin: 0 auto;
+  max-width: 100%;
+  margin: 0 auto 68px;
   padding: .4em .7em .5em;
   color: var(--profile-accent);
   background: var(--trail-sign);
   border-block: 3px solid var(--trail-dirt);
   font-size: clamp(1.4rem, 3vw, 2.15rem);
   line-height: 1.2;
+  text-align: center;
 }
 
 .trail-stops, .trail-entries {
@@ -194,12 +198,12 @@
 
 .trail-walker {
   --walker-height: 68px;
-  --walker-leg-edge: 79%;
+  --walker-leg-edge: 80%;
   position: absolute;
   top: 0;
   left: 0;
   z-index: 2;
-  width: calc(var(--walker-height) * .89);
+  width: calc(var(--walker-height) * 1100 / 1429);
   height: var(--walker-height);
   transform: translate3d(var(--walker-x), var(--walker-y), 0) translate(-50%, -88%);
   pointer-events: none;
@@ -210,7 +214,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("art/extracurriculars/illini-quads-walker-v01.webp") center / 100% 100% no-repeat;
+  background: url("art/extracurriculars/illini-quads-walker-v02.webp") center / 100% 100% no-repeat;
   image-rendering: pixelated;
 }
 
@@ -220,7 +224,7 @@
 
 @media (max-width: 760px) {
   .trail-season h3 {
-    margin-inline: 0 auto;
+    margin-bottom: 48px;
   }
 
   .trail-stop {

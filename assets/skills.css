@@ -10,7 +10,7 @@
 .skills-workbench{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(310px,1fr);gap:56px;align-items:start;margin-top:24px;position:relative;isolation:isolate}
 .connection-pipe{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:-1;shape-rendering:crispEdges}
 .evidence-back{display:none}
-.pipe-network{position:relative;isolation:isolate;padding-top:118px;padding-bottom:58px}
+.pipe-network{position:relative;isolation:isolate;padding-top:78px;padding-bottom:58px}
 .pipe-lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none;shape-rendering:crispEdges}
 .pipe-edge{fill:none;stroke:#071d17;stroke-width:22;stroke-linejoin:miter;stroke-linecap:square}
 .pipe-body{fill:none;stroke:#247b5e;stroke-width:16;stroke-linejoin:miter;stroke-linecap:square}
@@ -26,7 +26,6 @@
 .inlet-rim{position:absolute;inset:0 0 auto;height:13px;background:#398e6b;border:2px solid #0a3f30;box-shadow:0 2px #071d17;clip-path:polygon(3px 0,calc(100% - 3px) 0,100% 3px,100% 100%,0 100%,0 3px)}
 .inlet-rim i{display:block;height:5px;background:#03140e;border-top:1px solid #8dd6aa}
 
-.pipe-toolbag{position:absolute;left:104px;top:-4px;width:112px;height:auto;image-rendering:pixelated;transform:rotate(-7deg);pointer-events:none}
 .branch-group{position:relative;margin:0 0 24px;padding:0 0 28px 94px}
 .branch-heading{display:flex;align-items:center;gap:12px;margin:0 0 13px;font-size:16px;font-weight:400;color:#d4d8c7}
 .branch-heading span{font-size:12px;color:#8faf9d}
@@ -86,7 +85,7 @@
 .skills-noscript{font-size:18px;line-height:1.5}.skills-noscript a{text-decoration:underline}
 @media(min-width:1100px){.skills-workbench{gap:70px}}
 @media(max-width:1000px){.skills-main{padding-inline:28px}.skills-workbench{gap:30px;grid-template-columns:minmax(0,1.1fr) minmax(290px,1fr)}.branch-group{padding-left:73px;margin-bottom:30px}.skill-outlets{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}.skill-button{min-height:80px}.skill-evidence{padding:22px}.credential-grid{gap:14px}.credential{padding:20px}}
-@media(max-width:700px){.skills-main{--trunk:27px;padding:25px 20px 28px}.skills-heading{margin-top:28px}.skills-heading>a{font-size:15px}.skills-header>p{font-size:17px}.skills-workbench{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:18px}.pipe-network{padding-top:112px;padding-bottom:48px}.pipe-toolbag{left:80px;top:0;width:100px}.branch-group{padding-left:61px;margin-bottom:26px}.branch-heading{font-size:17px;gap:9px;margin-bottom:18px}.skill-outlets{gap:34px 18px}.skill-button{font-size:17px;min-height:85px}.skill-symbol{width:41px;height:41px}.network-down{left:60px}.skill-evidence{position:relative;top:auto;box-shadow:5px 5px #08160e;padding:24px}.selected-heading h2{font-size:35px}.evidence-list a{font-size:20px}.evidence-list p{font-size:17px}.evidence-group h3{font-size:14px}.skill-tools{font-size:15px}.certifications{margin-top:66px;padding-left:40px}.certification-heading{gap:12px}.certification-heading h2{font-size:29px}.certification-heading p{font-size:15px}.credential-grid{grid-template-columns:minmax(0,1fr);gap:16px}.credential{padding:21px 18px}.credential-top{gap:12px}.credential h3{font-size:21px}.credential-mark{flex-basis:30px;height:30px}.credential-issuer{font-size:14px}.credential-skills button{font-size:16px;min-height:35px}.skills-footer{margin-top:44px}.skills-footer a{font-size:15px}}
+@media(max-width:700px){.skills-main{--trunk:27px;padding:25px 20px 28px}.skills-heading{margin-top:28px}.skills-heading>a{font-size:15px}.skills-header>p{font-size:17px}.skills-workbench{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:18px}.pipe-network{padding-top:72px;padding-bottom:48px}.branch-group{padding-left:61px;margin-bottom:26px}.branch-heading{font-size:17px;gap:9px;margin-bottom:18px}.skill-outlets{gap:34px 18px}.skill-button{font-size:17px;min-height:85px}.skill-symbol{width:41px;height:41px}.network-down{left:60px}.skill-evidence{position:relative;top:auto;box-shadow:5px 5px #08160e;padding:24px}.selected-heading h2{font-size:35px}.evidence-list a{font-size:20px}.evidence-list p{font-size:17px}.evidence-group h3{font-size:14px}.skill-tools{font-size:15px}.certifications{margin-top:66px;padding-left:40px}.certification-heading{gap:12px}.certification-heading h2{font-size:29px}.certification-heading p{font-size:15px}.credential-grid{grid-template-columns:minmax(0,1fr);gap:16px}.credential{padding:21px 18px}.credential-top{gap:12px}.credential h3{font-size:21px}.credential-mark{flex-basis:30px;height:30px}.credential-issuer{font-size:14px}.credential-skills button{font-size:16px;min-height:35px}.skills-footer{margin-top:44px}.skills-footer a{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.pipe-flow-arrive{animation:none}}
 @media(max-width:700px){.connection-pipe{display:none}.evidence-back{display:block;background:none;color:#b8d8b8;font-size:16px;padding:0 0 22px;text-align:left;min-height:44px}}
 
