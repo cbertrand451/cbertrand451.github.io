@@ -1,83 +1,66 @@
-/* The book erodes from the lower edges as the degree section scrolls into view. */
+/* Keep the heading in view while the shelf fades, then park it at the degree paper. */
 (() => {
   'use strict';
   const hero = document.querySelector('.education-hero');
-  const scene = hero.querySelector('.education-scene');
-  const book = hero.querySelector('.education-book');
-  const image = book.querySelector('img');
-  const canvas = book.querySelector('canvas');
-  const title = book.querySelector('h1');
-  const context = canvas.getContext('2d');
+  const shelf = hero.querySelector('.education-shelf');
+  const title = hero.querySelector('.education-title');
+  const degree = document.querySelector('.degree-backing');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const tiles = [];
-  const size = 12;
-  let height = 1;
   let frame = 0;
-  let previous = -1;
+  let geometry;
 
   function ease(value) {
     const t = Math.max(0, Math.min(1, value));
     return t * t * (3 - 2 * t);
   }
 
-  // A stable tile order makes the dissolve reversible on upward scroll.
-  let seed = 2026;
-  for (let y = 0; y < canvas.height; y += size) {
-    for (let x = 0; x < canvas.width; x += size) {
-      seed ^= seed << 13;
-      seed ^= seed >>> 17;
-      seed ^= seed << 5;
-      const noise = (seed >>> 0) / 0x100000000;
-      const center = 1 - Math.abs(2 * x / canvas.width - 1);
-      const threshold = .05 + .42 * (1 - y / canvas.height) + .17 * center + .35 * noise;
-      tiles.push({ x, y, threshold });
-    }
-  }
-
   function render() {
     frame = 0;
-    if (motion.matches) return;
-    const travel = -hero.getBoundingClientRect().top / height;
-    const progress = Math.max(0, Math.min(1, (travel - .07) / .82));
-    if (progress === previous) return;
-    previous = progress;
+    if (!geometry || motion.matches) return;
 
-    book.style.opacity = String(1 - ease((progress - .33) / .67));
-    title.style.opacity = String(1 - ease((progress - .18) / .46));
-    const dissolve = Boolean(context && image.naturalWidth && progress > 0 && progress < 1);
-    if (dissolve) {
-      context.clearRect(0, 0, canvas.width, canvas.height);
-      context.imageSmoothingEnabled = false;
-      context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      for (const { x, y, threshold } of tiles) {
-        if (progress > threshold) context.clearRect(x, y, size, size);
-      }
-    }
-    book.classList.toggle('is-dissolving', dissolve);
+    const { height, openingX, openingY, landedX, landedY, landedScale } = geometry;
+    const scroll = Math.max(0, -hero.getBoundingClientRect().top);
+    const travel = scroll / height;
+    const slide = ease((travel - .12) / .46);
+    const x = openingX + (landedX - openingX) * slide;
+    const currentY = openingY + scroll;
+    const y = currentY + (landedY - currentY) * slide;
+    const scale = 1 + (landedScale - 1) * slide;
+
+    title.style.setProperty('--title-position', `translate3d(${x}px, ${y}px, 0) scale(${scale})`);
+    shelf.style.opacity = String(1 - ease((travel - .04) / .58));
   }
 
   function measure() {
-    hero.classList.toggle('has-book-motion', !motion.matches);
-    previous = -1;
+    hero.classList.toggle('has-shelf-motion', !motion.matches);
     if (motion.matches) {
-      book.classList.remove('is-dissolving');
-      book.style.removeProperty('opacity');
-      title.style.removeProperty('opacity');
+      title.style.removeProperty('--title-position');
+      shelf.style.removeProperty('opacity');
       return;
     }
-    height = scene.offsetHeight;
-    schedule();
+
+    const { width, height, left } = hero.getBoundingClientRect();
+    const titleHeight = title.offsetHeight;
+    const opening = parseFloat(getComputedStyle(hero).getPropertyValue('--title-start')) / 100;
+    const landedHeight = Math.max(24, Math.min(36, titleHeight * .4));
+    geometry = {
+      height,
+      openingX: (width - title.offsetWidth) / 2,
+      openingY: height * opening - titleHeight / 2,
+      landedX: degree.getBoundingClientRect().left - left,
+      landedY: height - landedHeight - 10,
+      landedScale: landedHeight / titleHeight
+    };
+    render();
   }
 
-  function schedule() {
+  addEventListener('scroll', () => {
     if (!frame) frame = requestAnimationFrame(render);
-  }
-
-  addEventListener('scroll', schedule, { passive: true });
+  }, { passive: true });
   addEventListener('resize', measure);
   addEventListener('pageshow', measure);
   motion.addEventListener('change', measure);
-  image.addEventListener('load', measure);
+  document.fonts.ready.then(measure);
   measure();
 })();
 
