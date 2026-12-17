@@ -18,17 +18,17 @@
     frame = 0;
     if (!geometry || motion.matches) return;
 
-    const { height, openingX, openingY, landedX, landedY, landedScale } = geometry;
+    const { shelfHeight, openingX, openingY, landedX, landedY, landedScale } = geometry;
     const scroll = Math.max(0, -hero.getBoundingClientRect().top);
-    const travel = scroll / height;
-    const slide = ease((travel - .12) / .46);
+    const travel = scroll / shelfHeight;
+    const slide = ease((travel - .12) / .55);
     const x = openingX + (landedX - openingX) * slide;
     const currentY = openingY + scroll;
     const y = currentY + (landedY - currentY) * slide;
     const scale = 1 + (landedScale - 1) * slide;
 
     title.style.setProperty('--title-position', `translate3d(${x}px, ${y}px, 0) scale(${scale})`);
-    shelf.style.opacity = String(1 - ease((travel - .04) / .58));
+    shelf.style.opacity = String(1 - ease((travel - .04) / .64));
   }
 
   function measure() {
@@ -41,12 +41,13 @@
 
     const { width, height, left } = hero.getBoundingClientRect();
     const titleHeight = title.offsetHeight;
-    const opening = parseFloat(getComputedStyle(hero).getPropertyValue('--title-start')) / 100;
+    const shelfHeight = shelf.offsetHeight;
+    const opening = parseFloat(getComputedStyle(hero).getPropertyValue('--title-start'));
     const landedHeight = Math.max(24, Math.min(36, titleHeight * .4));
     geometry = {
-      height,
+      shelfHeight,
       openingX: (width - title.offsetWidth) / 2,
-      openingY: height * opening - titleHeight / 2,
+      openingY: shelfHeight * opening - titleHeight / 2,
       landedX: degree.getBoundingClientRect().left - left,
       landedY: height - landedHeight - 10,
       landedScale: landedHeight / titleHeight

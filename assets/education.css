@@ -10,19 +10,32 @@
 .education-hero {
   position: relative;
   isolation: isolate;
-  min-height: max(360px, 100svh);
-  --title-start: 38%;
+  --shelf-height: max(360px, 100svh);
+  --shelf-board-height: clamp(40px, 8svh, 84px);
+  --shelf-clearance: clamp(72px, 14svh, 156px);
+  --title-start: .38;
+  min-height: calc(var(--shelf-height) + var(--shelf-clearance));
 }
 .education-shelf {
   position: absolute;
-  inset: 0;
+  inset: 0 0 auto;
+  height: var(--shelf-height);
   display: flex;
   align-items: end;
   gap: 2px;
   background: linear-gradient(#080d18, #1c2028 62%, #11100f);
-  border-bottom: 12px solid #2b1c17;
-  box-shadow: inset 0 -4px #51372a;
-  padding-bottom: 4px;
+  padding-bottom: var(--shelf-board-height);
+}
+.education-shelf::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--shelf-board-height);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 96px, #130a0955 96px 99px, transparent 99px 168px),
+    repeating-linear-gradient(0deg, #1b100d2b 0 2px, transparent 2px 7px, #e6ac761b 7px 9px, transparent 9px 14px),
+    linear-gradient(#a16a44 0 9%, #76472f 9% 23%, #4b2d20 23% 30%, #5c3626 30% 77%, #372019 77% 90%, #170e0d 90%);
+  box-shadow: inset 0 2px #b17d50, inset 0 -3px #10090a;
 }
 .education-shelf::after {
   content: "";
@@ -30,7 +43,7 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 54% 16% at 50% var(--title-start), #080b12bf, #090c154a 74%, transparent),
+    radial-gradient(ellipse 54% 16% at 50% calc(var(--title-start) * 100%), #080b12bf, #090c154a 74%, transparent),
     linear-gradient(180deg, #05070e70, transparent 19% 83%, #0605084d);
 }
 .education-spine {
@@ -251,7 +264,7 @@
 }
 .education-title {
   position: absolute;
-  top: var(--title-start);
+  top: calc(var(--shelf-height) * var(--title-start));
   left: 50%;
   margin: 0;
   width: max-content;
@@ -277,15 +290,18 @@
 }
 .education-back:hover, .education-footer a:hover { color: #fff; }
 @media (max-width: 700px) {
-  .education-hero { --title-start: 27%; }
+  .education-hero {
+    --title-start: .27;
+    --shelf-board-height: clamp(28px, 5svh, 48px);
+    --shelf-clearance: clamp(58px, 11svh, 112px);
+  }
   .education-shelf {
     flex-direction: column;
     align-items: center;
     padding-top: 48px;
-    border-bottom-width: 7px;
   }
   .education-shelf::after {
-    background: radial-gradient(ellipse 72% 11% at 50% var(--title-start), #080b12c9, #090c153b 75%, transparent);
+    background: radial-gradient(ellipse 72% 11% at 50% calc(var(--title-start) * 100%), #080b12c9, #090c153b 75%, transparent);
   }
   .education-spine {
     width: var(--spine-size);
