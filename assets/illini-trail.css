@@ -7,6 +7,7 @@
   --sideline: clamp(8px, 4vw, 54px);
   --end-zone: clamp(144px, 15vw, 182px);
   position: relative;
+  scroll-margin-top: clamp(62px, 8vw, 100px);
   margin-top: clamp(48px, 9vw, 112px);
   padding-block: clamp(24px, 4vw, 40px) clamp(14px, 3vw, 30px);
   background:
@@ -26,33 +27,44 @@
 .trail-field-content, .trail-route { position: relative; }
 
 .trail-archive-header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(8px, 3vw, 28px);
-  margin-bottom: clamp(28px, 5vw, 56px);
+  margin-bottom: clamp(42px, 7vw, 82px);
 }
 
 .trail-mascot {
-  width: clamp(52px, 11vw, 118px);
-  height: clamp(74px, 12vw, 138px);
-  object-fit: contain;
+  position: absolute;
+  z-index: -1;
+  bottom: -.78em;
+  left: 100%;
+  width: auto;
+  height: clamp(138px, 18vw, 216px);
+  max-width: none;
+  transform: translateX(-57%) rotate(5deg);
   image-rendering: pixelated;
-  filter: drop-shadow(2px 3px #2b1820);
+  mask-image: linear-gradient(#000 70%, #0009 90%, transparent);
+  pointer-events: none;
 }
 
 .performance-trail h2 {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   font-size: clamp(2rem, 5vw, 3.4rem);
   line-height: 1;
 }
 
+.trail-archive-word { position: relative; white-space: nowrap; }
+
 .trail-navigation {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.4rem;
+  gap: clamp(.35rem, 2.3vw, 1.4rem);
   margin: .65rem 0 0;
+  white-space: nowrap;
+  font-size: clamp(.7rem, 3.4vw, 1rem);
+  overflow-x: auto;
+  scrollbar-width: thin;
 }
+
+.trail-navigation a:focus-visible { outline-offset: -2px; }
 
 .trail-navigation a, .trail-return {
   display: inline-flex;
@@ -198,37 +210,21 @@
 .trail-stop > .trail-landmark {
   position: absolute;
   grid-column: auto;
-  top: 52%;
-  left: 25%;
-  width: clamp(56px, 9vw, 96px);
-  height: clamp(54px, 8vw, 92px);
+  top: var(--landmark-y, 52%);
+  left: var(--landmark-lane, 25%);
+  width: clamp(58px, 9vw, var(--landmark-size, 96px));
+  height: clamp(54px, 8vw, var(--landmark-size, 96px));
   margin: 0;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%) rotate(var(--landmark-angle, 0deg));
   object-fit: contain;
   image-rendering: pixelated;
   filter: drop-shadow(2px 3px #14241b);
   pointer-events: none;
 }
 
-.trail-stop:nth-child(even) > .trail-landmark { left: 75%; margin: 0; }
-
-.trail-stop > .trail-landmark--badge {
-  height: auto;
-  max-height: 78px;
-  padding: 4px;
-  border: 2px solid #1a3049;
-  background: #fff;
-}
-
-.trail-stop > .trail-landmark--flag {
-  padding: 5px 6px 12px;
-  clip-path: polygon(0 0, 100% 0, 100% 76%, 50% 100%, 0 76%);
-}
-
-.trail-stop > .trail-landmark--cape {
-  padding: 0;
-  background: #e54b34;
-  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+.trail-stop:nth-child(even) > .trail-landmark {
+  left: calc(100% - var(--landmark-lane, 25%));
+  margin: 0;
 }
 
 .trail-return {
@@ -264,7 +260,12 @@
 .trail-walker.is-stepping::after { transform: scaleX(-1); }
 
 @media (max-width: 760px) {
-  .performance-trail { --end-zone: clamp(184px, 40vw, 200px); }
+  .performance-trail { --end-zone: clamp(164px, 35vw, 184px); }
+
+  .trail-mascot {
+    bottom: -.48em;
+    height: clamp(114px, 34vw, 160px);
+  }
 
   .trail-season h3 {
     margin-bottom: 48px;
@@ -295,16 +296,11 @@
   .trail-stop > .trail-landmark, .trail-stop:nth-child(even) > .trail-landmark {
     position: static;
     grid-column: 1;
-    justify-self: end;
+    justify-self: var(--landmark-mobile, end);
     width: clamp(48px, 16vw, 75px);
     height: clamp(48px, 16vw, 70px);
-    margin: .4rem 0 0;
-    transform: none;
-  }
-
-  .trail-stop > .trail-landmark--badge, .trail-stop:nth-child(even) > .trail-landmark--badge {
-    height: auto;
-    max-height: 65px;
+    margin: .75rem .65rem 0 calc(2rem + var(--bend));
+    transform: rotate(var(--landmark-angle, 0deg));
   }
 
   .trail-return {
@@ -312,4 +308,8 @@
   }
 
   .trail-walker { --walker-height: 46px; }
+}
+
+@media (max-width: 520px) {
+  .trail-archive-word { display: block; width: max-content; }
 }
