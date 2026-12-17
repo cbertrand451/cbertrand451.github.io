@@ -1,0 +1,101 @@
+.activity-profile {
+  --profile-accent: #a5a9f9;
+  --profile-ground: #111219;
+  --profile-rule: #333541;
+  background: var(--profile-ground);
+}
+.profile-illini { --profile-accent: #ffad7c; --profile-ground: #11141d; --profile-rule: #404052; }
+.profile-basketball { --profile-accent: #edbf83; --profile-ground: #171411; --profile-rule: #4c3e30; }
+.profile-design { --profile-accent: #e6b6ef; --profile-ground: #17121c; --profile-rule: #4b3651; }
+.profile-bears { --profile-accent: #ffa47d; --profile-ground: #111825; --profile-rule: #344465; }
+.profile-lake { --profile-accent: #9fddd9; --profile-ground: #0d171c; --profile-rule: #32494f; }
+
+.profile-wrap { width: min(1040px, calc(100% - 44px)); margin-inline: auto; }
+.profile-masthead { border-bottom: 1px solid var(--profile-rule); }
+.profile-masthead nav { display: flex; justify-content: space-between; gap: 12px; }
+.profile-masthead a { display: flex; align-items: center; min-height: 60px; }
+.profile-masthead a:hover { color: var(--profile-accent); }
+.profile-main { padding-block: clamp(26px, 6vw, 68px) 72px; }
+.profile-intro {
+  display: grid;
+  justify-items: start;
+  margin-bottom: clamp(24px, 4vw, 50px);
+}
+.profile-intro .activity-icon { --activity-size: 60px; margin-bottom: 10px; }
+.profile-context { color: var(--profile-accent); font-weight: 600; margin: 0; }
+.profile-intro h1 {
+  max-width: 24ch;
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  line-height: .95;
+  letter-spacing: -.035em;
+  margin: .22em 0;
+}
+.profile-lead { max-width: 57ch; font-size: 1.12rem; color: #d7d6df; margin: .55em 0 0; }
+.profile-photo { display: block; width: 100%; height: auto; }
+.profile-story h2, .design-gallery h2 {
+  margin: 0 0 .6rem;
+  color: var(--profile-accent);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  line-height: 1.05;
+}
+.profile-story p { color: #d7d6df; max-width: 63ch; margin: 0 0 .8em; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: .65rem; }
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--profile-accent);
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.profile-links a:hover { color: var(--text); }
+
+.drumline-layout, .courtside {
+  display: grid;
+  align-items: start;
+  gap: clamp(18px, 4vw, 48px);
+}
+.drumline-layout { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+.drumline-layout .profile-story { border-left: 3px solid var(--profile-accent); padding-left: 17px; }
+.drumline-photos { display: grid; grid-template-columns: 3fr 2fr; gap: 7px; }
+.drumline-photos img { width: 100%; height: 100%; object-fit: contain; background: #0b0e15; }
+
+.profile-basketball .profile-intro {
+  position: relative;
+  padding-left: clamp(12px, 3vw, 32px);
+  border-left: 4px double var(--profile-accent);
+}
+.courtside { grid-template-columns: minmax(0, 1.55fr) minmax(0, .85fr); }
+.courtside .profile-photo { border: 2px solid var(--profile-rule); }
+.courtside .profile-story { padding-block: 14px; border-block: 1px solid var(--profile-rule); }
+
+.profile-design .profile-intro { border-bottom: 1px solid var(--profile-rule); padding-bottom: 24px; }
+.design-gallery ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 23px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.design-gallery a { display: block; outline-offset: 3px; }
+.design-gallery a:hover { outline: 2px solid var(--profile-accent); }
+
+.stadium-photo { margin: 0 0 clamp(20px, 4vw, 38px); }
+.stadium-photo img { border-top: 4px solid var(--profile-accent); }
+.stadium-photo figcaption { color: var(--muted); font-size: .85rem; margin-top: .4rem; }
+.stadium-photo a:hover { text-decoration: underline; }
+.game-days { padding: 15px 0 0; border-top: 1px solid var(--profile-rule); }
+
+.profile-lake .profile-intro { text-align: center; justify-items: center; }
+.lake-layout { width: min(920px, 100%); margin-inline: auto; }
+.lake-layout .profile-photo { border-bottom: 3px solid var(--profile-accent); }
+.lake-layout .profile-story { padding-top: 24px; }
+
+@media (max-width: 680px) {
+  .profile-wrap { width: calc(100% - 32px); }
+  .profile-masthead a { min-height: 52px; }
+  .profile-intro .activity-icon { --activity-size: 48px; }
+  .drumline-layout, .courtside { grid-template-columns: minmax(0, 1fr); }
+  .design-gallery ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
