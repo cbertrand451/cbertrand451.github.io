@@ -1,10 +1,8 @@
-/* The approved lawn darkens in the image itself; there is no edge mask. */
 .education-page {
   background: #000;
   overflow-x: clip;
   overflow-anchor: none;
-  --education-title-size: clamp(64px, 9.4vw, 160px);
-  --education-scene-height: max(100svh, calc(100vw * 688 / 900));
+  --education-stage-height: max(260px, 100svh);
 }
 .education-column {
   width: calc(100% - 2 * clamp(18px, 2.5vw, 44px));
@@ -12,18 +10,42 @@
 }
 .education-hero { position: relative; isolation: isolate; }
 .education-scene {
-  position: absolute;
-  inset: 0 0 auto;
-  height: var(--education-scene-height);
-  z-index: -1;
+  display: grid;
+  place-items: center;
+  height: var(--education-stage-height);
+  padding-top: 20px;
 }
-.education-scene img {
+.education-book {
+  position: relative;
+  container-type: inline-size;
+  width: min(calc(100% - 28px), calc((var(--education-stage-height) - 90px) * 1.5), 1020px);
+  aspect-ratio: 3 / 2;
+}
+.education-book img, .education-book-pixels {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center top;
   image-rendering: pixelated;
+}
+.education-book-pixels, .education-book.is-dissolving img { visibility: hidden; }
+.education-book.is-dissolving .education-book-pixels { visibility: visible; }
+.education-book h1 {
+  position: absolute;
+  inset: 40% 7% auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 6%;
+  align-items: center;
+  margin: 0;
+  color: #172a44;
+  font-size: min(6.8cqw, 76px);
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -.045em;
+  text-align: center;
+  text-shadow: 0 .035em #e0b780;
 }
 .education-back {
   position: absolute;
@@ -36,34 +58,11 @@
   z-index: 2;
 }
 .education-back:hover, .education-footer a:hover { color: #fff; }
-.education-title-track {
-  display: flow-root;
-  padding-top: calc(var(--education-scene-height) + 48px);
+@media (prefers-reduced-motion: no-preference) {
+  .education-hero.has-book-motion { min-height: calc(var(--education-stage-height) + 14svh); }
+  .has-book-motion .education-scene { position: sticky; top: 0; }
 }
-.education-title-track h1 {
-  width: max-content;
-  max-width: 100%;
-  margin: 0;
-  font-size: min(var(--education-title-size), var(--education-title-fit, 1000px), calc((100vw - 56px) / 6));
-  line-height: 1.1;
-  font-weight: 600;
-  letter-spacing: -.055em;
-  white-space: nowrap;
-  color: #eeefe7;
-  text-shadow: 0 3px #aeb5a5, 0 6px #535e4d, 0 10px #1f2b1d;
-  transform-origin: left center;
-}
-.has-education-motion .education-title-track {
-  height: var(--education-track-height);
-  padding-top: var(--education-title-top);
-}
-.has-education-motion h1 {
-  position: sticky;
-  top: var(--education-title-top);
-  transform: translateX(var(--education-title-x, 0px)) scale(var(--education-title-scale, 1));
-}
-.education-motion-reduced h1 { transform: translateX(var(--education-title-landed-x, 0px)) scale(calc(8 / 27)); }
-.education-details { margin-top: calc(-1 * var(--education-title-trim, 0px)); padding-top: 22px; padding-bottom: 48px; }
+.education-details { padding-top: 22px; padding-bottom: 48px; }
 .education-overview {
   display: grid;
   grid-template-columns: minmax(0, 640px) minmax(0, 300px);
@@ -303,7 +302,7 @@
   font-size: 16px;
 }
 @media (max-width: 700px) {
-  .education-page { --education-title-size: clamp(50px, 13vw, 78px); }
+  .education-page { --education-stage-height: max(260px, 84svh); }
   .education-back { top: 16px; font-size: 14px; }
   .education-details { padding-top: 18px; }
   .education-overview { grid-template-columns: 1fr; gap: 22px; }

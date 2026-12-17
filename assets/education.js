@@ -1,69 +1,83 @@
-/* Native sticky positioning holds and releases one heading. Only its horizontal
-   position and the restrained scene dim are driven by scroll. */
+/* The book erodes from the lower edges as the degree section scrolls into view. */
 (() => {
   'use strict';
-  const page = document.querySelector('.education-page');
-  const track = document.querySelector('.education-title-track');
-  const title = document.querySelector('#education-title');
-  const scene = document.querySelector('.education-scene');
-  const degree = document.querySelector('.degree-backing');
-  const finalScale = 8 / 27;
+  const hero = document.querySelector('.education-hero');
+  const scene = hero.querySelector('.education-scene');
+  const book = hero.querySelector('.education-book');
+  const image = book.querySelector('img');
+  const canvas = book.querySelector('canvas');
+  const title = book.querySelector('h1');
+  const context = canvas.getContext('2d');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const tiles = [];
+  const size = 12;
+  let height = 1;
   let frame = 0;
-  let geometry;
-  const clamp = value => Math.max(0, Math.min(1, value));
-  const smooth = value => { const t = clamp(value); return t * t * (3 - 2 * t); };
+  let previous = -1;
+
+  function ease(value) {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+  }
+
+  // A stable tile order makes the dissolve reversible on upward scroll.
+  let seed = 2026;
+  for (let y = 0; y < canvas.height; y += size) {
+    for (let x = 0; x < canvas.width; x += size) {
+      seed ^= seed << 13;
+      seed ^= seed >>> 17;
+      seed ^= seed << 5;
+      const noise = (seed >>> 0) / 0x100000000;
+      const center = 1 - Math.abs(2 * x / canvas.width - 1);
+      const threshold = .05 + .42 * (1 - y / canvas.height) + .17 * center + .35 * noise;
+      tiles.push({ x, y, threshold });
+    }
+  }
 
   function render() {
     frame = 0;
-    if (!geometry || motion.matches) return;
-    const { height, slideStart, slideEnd, centerX, landedX } = geometry;
-    const slide = smooth((scrollY - slideStart) / (slideEnd - slideStart));
-    page.style.setProperty('--education-title-x', `${centerX + (landedX - centerX) * slide}px`);
-    page.style.setProperty('--education-title-scale', String(1 - slide * (1 - finalScale)));
-    scene.style.opacity = String(1 - .15 * smooth(scrollY / (height * .95)));
+    if (motion.matches) return;
+    const travel = -hero.getBoundingClientRect().top / height;
+    const progress = Math.max(0, Math.min(1, (travel - .07) / .82));
+    if (progress === previous) return;
+    previous = progress;
+
+    book.style.opacity = String(1 - ease((progress - .33) / .67));
+    title.style.opacity = String(1 - ease((progress - .18) / .46));
+    const dissolve = Boolean(context && image.naturalWidth && progress > 0 && progress < 1);
+    if (dissolve) {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.imageSmoothingEnabled = false;
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      for (const { x, y, threshold } of tiles) {
+        if (progress > threshold) context.clearRect(x, y, size, size);
+      }
+    }
+    book.classList.toggle('is-dissolving', dissolve);
   }
 
   function measure() {
-    page.classList.remove('has-education-motion');
-    page.classList.remove('education-motion-reduced');
-    page.style.removeProperty('--education-title-fit');
-    // Fit the actual text, including after font load or a viewport rotation.
-    const available = track.clientWidth;
-    if (title.scrollWidth > available) {
-      const size = parseFloat(getComputedStyle(title).fontSize) * available / title.scrollWidth;
-      page.style.setProperty('--education-title-fit', `${size}px`);
-    }
-    const rect = title.getBoundingClientRect();
-    const landedX = degree.getBoundingClientRect().left - track.getBoundingClientRect().left;
-    page.style.setProperty('--education-title-landed-x', `${landedX}px`);
-    page.style.setProperty('--education-title-trim', `${rect.height * (1 - finalScale) / 2}px`);
+    hero.classList.toggle('has-book-motion', !motion.matches);
+    previous = -1;
     if (motion.matches) {
-      page.classList.add('education-motion-reduced');
-      scene.style.removeProperty('opacity');
+      book.classList.remove('is-dissolving');
+      book.style.removeProperty('opacity');
+      title.style.removeProperty('opacity');
       return;
     }
-    const height = innerHeight;
-    const sceneHeight = scene.getBoundingClientRect().height;
-    // Begin the handoff as the dark lawn passes the centered heading. The degree
-    // paper follows immediately, avoiding a full extra screen of empty black.
-    const slideStart = Math.max(height * .18, sceneHeight - height * .7);
-    const slideEnd = slideStart + height * .18;
-    const top = (height - rect.height) / 2;
-    geometry = { height, slideStart, slideEnd, centerX: (available - rect.width) / 2, landedX };
-    page.style.setProperty('--education-title-top', `${top}px`);
-    page.style.setProperty('--education-track-height', `${slideEnd + top + rect.height}px`);
-    page.classList.add('has-education-motion');
-    render();
+    height = scene.offsetHeight;
+    schedule();
   }
 
-  addEventListener('scroll', () => {
+  function schedule() {
     if (!frame) frame = requestAnimationFrame(render);
-  }, { passive: true });
+  }
+
+  addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', measure);
   addEventListener('pageshow', measure);
   motion.addEventListener('change', measure);
-  document.fonts.ready.then(measure);
+  image.addEventListener('load', measure);
   measure();
 })();
 
