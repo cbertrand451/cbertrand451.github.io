@@ -35,6 +35,8 @@ Current artwork is a draft awaiting aesthetic review. Darkness is painted into t
 
 Run `node scripts/build.mjs` to copy public files into `dist/`. The command builds a local preview. Export and preview use allowlists, and `_config.yml` excludes working documentation in GitHub Pages' source-root Jekyll build. Check the build and preview the affected pages before pushing site updates directly to `main`.
 
+The Graphic Design gallery publishes its image exports from `assets/art/extracurriculars/graphic-design/` on GitHub Pages. The directory's Git ignore rules allow image files and keep videos and the removed video posts' covers local.
+
 Keep the reviewed master and both band CSVs in the ignored local `.illini-archive-source/` directory. To refresh the pages, replace `marching-band-and-drumline.csv` or `hoops-band.csv` there, keep the column headers, and run `python scripts/build-illini-archives.py`. Commit the generated pages. The generator publishes the archive entries displayed on the pages. The source spreadsheets stay local. Reusable Illinois stickers and flamingo poses are in `assets/illini-stickers.css`.
 
 ## Design history

@@ -1,2 +1,10 @@
 dist/
 /.illini-archive-source/
+/assets/art/extracurriculars/graphic-design/*
+!/assets/art/extracurriculars/graphic-design/*.webp
+!/assets/art/extracurriculars/graphic-design/*.png
+!/assets/art/extracurriculars/graphic-design/*.jpg
+!/assets/art/extracurriculars/graphic-design/*.jpeg
+!/assets/art/extracurriculars/graphic-design/*.avif
+/assets/art/extracurriculars/graphic-design/DDVJVqtPuU6-*
+/assets/art/extracurriculars/graphic-design/DEvPDxePii-*
