@@ -37,11 +37,18 @@ DRUMLINE_SCENES = {
     "2026-03-17": ("dublin-parade", ["dublin.webp", "flamingo:dublin-suitcase"]),
 }
 HOOPS_SCENES = {
-    "2025-11-07": ("", ["sticker:foam-finger"]),
-    "2025-11-09": ("", ["sticker:script"]),
-    "2025-12-13": ("", ["sticker:cheer", "flamingo:megaphone"]),
-    "2026-02-15": ("", ["flamingo:basketball"]),
+    "2025-11-07": ("", ["hoops/jersey.webp"]),
+    "2025-11-09": ("", ["hoops/basketball.webp"]),
+    "2025-12-13": ("", ["hoops/drumset.webp"]),
+    "2026-02-15": ("", ["hoops/patches.webp"]),
 }
+
+# Performances supplied directly by Colin and kept alongside the media archive.
+HOOPS_PERFORMANCES = (
+    (156, "2025-03-13", "Big Ten Tournament, second round · Illinois vs. Iowa", "Gainbridge Fieldhouse · Indianapolis, IN"),
+    (156, "2025-03-14", "Big Ten Tournament, quarterfinal · Illinois vs. Maryland", "Gainbridge Fieldhouse · Indianapolis, IN"),
+    (157, "2025-11-19", "Illinois vs. Alabama", "United Center · Chicago, IL"),
+)
 
 
 def read_archive(path):
@@ -71,6 +78,10 @@ def read_archive(path):
 
 def media_entry(row):
     title = escape(row["video_or_event"].strip())
+    if "venue" in row:
+        venue = escape(row["venue"])
+        return f'                  <li><span class="trail-entry-event">{title}</span><small class="trail-entry-details">{venue}</small></li>'
+
     url = row["video_url"].strip()
     try:
         parsed = urlsplit(url)
@@ -142,8 +153,9 @@ def render(seasons, court):
     scenes = HOOPS_SCENES if court else DRUMLINE_SCENES
     for anchor, label, title, stops in archive_sections(seasons):
         navigation.append(f'            <a href="#{anchor}">{label}</a>')
+        heading = label if court else title
         route.extend([f'          <section class="trail-season" id="{anchor}">',
-                      f"            <h3>{title}</h3>", '            <ol class="trail-stops" role="list">'])
+                      f"            <h3>{heading}</h3>", '            <ol class="trail-stops" role="list">'])
         for band, day, posted, rows, heading in stops:
             scene_key = f"posted:{day}" if posted else day
             stop_anchor, pieces = scenes.get(scene_key, ("", []))
@@ -176,10 +188,27 @@ def replace_block(html, label, lines):
 
 
 if __name__ == "__main__":
+    drumline = read_archive(SOURCE / "marching-band-and-drumline.csv")
+    hoops = read_archive(SOURCE / "hoops-band.csv")
+
+    # Colin joined Hoops Band in 2024–25. The Double Beat clip from the
+    # previous season belongs to the drumline archive.
+    early_hoops = hoops.pop(155, {})
+    double_beat_date = ("2024-02-28", True)
+    double_beat_url = "https://www.instagram.com/illinidrumline/reel/C36wyF5s6ML"
+    for row in early_hoops.get(double_beat_date, []):
+        if row["video_url"].strip().rstrip("/") == double_beat_url:
+            entries = drumline[155][double_beat_date]
+            if not any(entry["video_url"].strip().rstrip("/") == double_beat_url for entry in entries):
+                entries.append(row)
+
+    for band, day, title, venue in HOOPS_PERFORMANCES:
+        hoops[band][(day, False)].append({"video_or_event": title, "venue": venue})
+
     outputs = {}
-    for page, csv_name in [("illini-drumline", "marching-band-and-drumline.csv"), ("basketball-band", "hoops-band.csv")]:
+    for page, seasons in [("illini-drumline", drumline), ("basketball-band", hoops)]:
         target = ROOT / "extracurriculars" / page / "index.html"
-        navigation, route = render(read_archive(SOURCE / csv_name), court=page == "basketball-band")
+        navigation, route = render(seasons, court=page == "basketball-band")
         html = replace_block(target.read_text(encoding="utf-8"), "navigation", navigation)
         outputs[target] = replace_block(html, "route", route)
     for target, html in outputs.items():

@@ -28,12 +28,114 @@
 .trail-field-content, .trail-route { position: relative; }
 
 .performance-trail--court {
-  --trail-sign: #4a2619;
-  --trail-dirt: #846040;
-  --trail-pebble: #99724e;
+  --trail-sign: #242535;
+  --trail-dirt: #4b3950;
+  --trail-pebble: #72556a;
+  --court-ink: #26334d;
+  --court-stripe: #fff2db;
+  --court-apron: #e95824;
+  --court-paint: #f17842;
+  --court-arc: min(88%, 660px);
+  --court-key: clamp(106px, 21vw, 236px);
+  --court-key-depth: clamp(120px, 19vw, 250px);
+  --court-circle: clamp(124px, 16vw, 222px);
+  --court-baseline: clamp(42px, 6vw, 80px);
+  --court-gutter: calc(var(--sideline) + 14px);
+  padding-block: clamp(88px, 10vw, 136px) calc(var(--court-baseline) + 18px);
+  border-color: var(--court-ink);
   background:
-    radial-gradient(ellipse at 50% 0, #6c36264d, transparent 70%),
-    repeating-linear-gradient(90deg, #30231d 0 46px, #39291f 46px 94px, #57402e 94px 96px);
+    url("art/block-i-v01.svg") center / calc(var(--court-circle) * .42) auto no-repeat,
+    linear-gradient(90deg, var(--court-apron) var(--sideline), var(--court-ink) var(--sideline) calc(var(--sideline) + 4px),
+      transparent calc(var(--sideline) + 4px) calc(100% - var(--sideline) - 4px),
+      var(--court-ink) calc(100% - var(--sideline) - 4px) calc(100% - var(--sideline)), var(--court-apron) calc(100% - var(--sideline))),
+    linear-gradient(180deg, var(--court-apron) 0 var(--court-baseline), var(--court-ink) var(--court-baseline) calc(var(--court-baseline) + 4px),
+      transparent calc(var(--court-baseline) + 4px) calc(100% - var(--court-baseline) - 4px),
+      var(--court-ink) calc(100% - var(--court-baseline) - 4px) calc(100% - var(--court-baseline)), var(--court-apron) calc(100% - var(--court-baseline))),
+    linear-gradient(var(--court-ink), var(--court-ink)) center / 100% 3px no-repeat,
+    radial-gradient(circle closest-side, #fff2db77 calc(100% - 4px), var(--court-ink) calc(100% - 4px) 100%, transparent) center / var(--court-circle) var(--court-circle) no-repeat,
+    repeating-conic-gradient(#fff0c912 0 25%, transparent 0 75%, #784b3610 0) 0 0 / 8px 8px,
+    repeating-linear-gradient(180deg, transparent 0 184px, #875e4a36 184px 186px),
+    repeating-linear-gradient(90deg, #e6c79f 0 17px, #ddba8e 17px 35px, #bb916c 35px 36px, #eacda6 36px 53px, #dbb286 53px 70px, #b9916e 70px 71px);
+}
+
+.performance-trail--court::before,
+.performance-trail--court::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: var(--court-arc);
+  height: calc(var(--court-key-depth) + 55px);
+  border: 4px solid var(--court-stripe);
+  border-top: 0;
+  border-radius: 0 0 50% 50% / 0 0 84% 84%;
+  background:
+    linear-gradient(var(--court-ink), var(--court-ink)) center 13px / 42px 3px no-repeat,
+    radial-gradient(circle at 50% 21px, transparent 0 19px, var(--court-ink) 20px 22px, transparent 23px) center top / 48px 46px no-repeat,
+    linear-gradient(var(--court-paint), var(--court-paint)) center top / var(--court-key) var(--court-key-depth) no-repeat,
+    linear-gradient(var(--court-ink), var(--court-ink)) center top / calc(var(--court-key) + 6px) calc(var(--court-key-depth) + 3px) no-repeat,
+    radial-gradient(circle, transparent 0 36px, var(--court-stripe) 37px 40px, transparent 41px) center calc(var(--court-key-depth) - 40px) / 82px 82px no-repeat,
+    #fff2db30;
+  pointer-events: none;
+}
+
+.performance-trail--court::before { top: var(--court-baseline); }
+
+.performance-trail--court::after {
+  bottom: var(--court-baseline);
+  transform: rotate(180deg);
+}
+
+.performance-trail--court .trail-field-content {
+  z-index: 1;
+  width: min(1040px, calc(100% - 2 * var(--court-gutter)));
+  overflow-wrap: anywhere;
+}
+
+.performance-trail--court .trail-stop .trail-entries {
+  justify-self: start;
+  align-self: start;
+  min-width: 0;
+  padding: .3rem clamp(.75rem, 2vw, 1.15rem) .45rem;
+  color: var(--court-stripe);
+  background: var(--trail-sign);
+  border: 1px solid #51465a;
+  border-top: 2px solid #df6834;
+  box-shadow: 0 4px #4b395052;
+  text-align: start;
+  line-height: 1.5;
+}
+
+.performance-trail--court .trail-entries li + li {
+  border-top: 1px solid #dab58f37;
+  padding-block-start: .2rem;
+}
+
+.performance-trail--court .trail-entry-details { color: #dfc3a9; }
+
+.performance-trail--court .trail-entries a { text-decoration-color: #dfc3a9; }
+
+.performance-trail--court .trail-entries a:hover,
+.performance-trail--court .trail-entries a:focus-visible {
+  color: var(--profile-accent);
+  text-decoration-color: currentColor;
+}
+
+.performance-trail--court .trail-return {
+  right: max(var(--court-gutter), env(safe-area-inset-right));
+}
+
+@media (min-width: 761px) {
+  .performance-trail--court .trail-stop:nth-child(even) .trail-entries { justify-self: end; }
+}
+
+.trail-archive-header--hoops {
+  width: fit-content;
+  max-width: 100%;
+  padding: .85rem clamp(.85rem, 3vw, 1.75rem) .35rem;
+  background: var(--trail-sign);
+  border-block: 3px solid var(--trail-dirt);
+  box-shadow: 0 5px #201817aa;
 }
 
 .trail-archive-header {
@@ -203,7 +305,7 @@
   overflow-wrap: anywhere;
 }
 
-.trail-entries a, .trail-entry-pending {
+.trail-entries a, .trail-entry-pending, .trail-entry-event {
   display: inline-block;
   padding: .4rem 0;
 }
@@ -350,6 +452,25 @@
 .trail-walker::after { clip-path: inset(var(--walker-leg-edge) 0 0); }
 .trail-walker.is-stepping::after { transform: scaleX(-1); }
 
+.trail-walker--basketball {
+  width: clamp(25px, 4vw, 44px);
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate3d(var(--walker-x), var(--walker-y), 0) translate(-50%, -50%);
+  filter: drop-shadow(1px 2px #261a19);
+}
+
+.trail-walker--basketball img {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
+}
+
+.trail-walker--basketball.is-stepping img { transform: rotate(24deg); }
+
+.trail-walker--basketball::before,
+.trail-walker--basketball::after { content: none; }
+
 @media (max-width: 760px) {
   .performance-trail { --end-zone: clamp(164px, 35vw, 184px); }
 
@@ -391,5 +512,6 @@
 }
 
 @media (max-width: 520px) {
-  .trail-archive-header--mascot h2 { font-size: clamp(1.48rem, 6.3vw, 2rem); }
+  .trail-archive-header--mascot h2,
+  .trail-archive-header--hoops h2 { font-size: clamp(1.48rem, 6.3vw, 2rem); }
 }
