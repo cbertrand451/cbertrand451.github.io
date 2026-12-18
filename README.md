@@ -33,9 +33,9 @@ Current artwork is a draft awaiting aesthetic review. Darkness is painted into t
 
 ## Export and publishing
 
-Run `node scripts/build.mjs` to copy public files into `dist/`. This does not publish. Keep design notes/reference photos out of any deployment: export and preview use allowlists; `_config.yml` excludes working documentation in GitHub Pages' source-root Jekyll build. Preserve exclusions if changing deployment methods. Publishing requires an explicit user request.
+Run `node scripts/build.mjs` to copy public files into `dist/`. The command builds a local preview. Export and preview use allowlists, and `_config.yml` excludes working documentation in GitHub Pages' source-root Jekyll build. Check the build and preview the affected pages before pushing site updates directly to `main`.
 
-The Illini Drumline and Hoops Band pages read their CSVs from `extracurriculars/archives/`. To refresh either archive, replace its CSV at the same path and keep the column headers. The reviewed master is tracked at `docs/illini-media-archive-reviewed.csv` and is excluded from the website export. The reusable sticker classes are in `assets/illini-stickers.css`.
+Keep the reviewed master and both band CSVs in the ignored local `.illini-archive-source/` directory. To refresh the pages, replace `marching-band-and-drumline.csv` or `hoops-band.csv` there, keep the column headers, and run `python scripts/build-illini-archives.py`. Commit the generated pages. The generator publishes the archive entries displayed on the pages. The source spreadsheets stay local. Reusable Illinois stickers and flamingo poses are in `assets/illini-stickers.css`.
 
 ## Design history
 

@@ -70,7 +70,6 @@
     if (!frame) frame = requestAnimationFrame(render);
   }
 
-  route.addEventListener('archive:rendered', measure);
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', measure);
   addEventListener('pageshow', measure);

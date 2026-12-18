@@ -37,20 +37,20 @@
 }
 
 .trail-archive-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
   margin-bottom: clamp(42px, 7vw, 82px);
+}
+
+.trail-archive-word {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(10px, 1.8vw, 24px);
+  vertical-align: middle;
 }
 
 .trail-mascot {
   display: block;
-  width: clamp(96px, 16vw, 148px);
+  width: clamp(62px, 10vw, 120px);
   height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
   image-rendering: pixelated;
 }
 
@@ -68,7 +68,7 @@
   font-size: clamp(.85rem, 3vw, 1rem);
 }
 
-.trail-navigation a, .trail-return, .trail-download {
+.trail-navigation a, .trail-return {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -221,15 +221,18 @@
 }
 
 .trail-stop > .trail-vignette {
-  display: flex;
+  --art-angle: -11deg;
+  --art-offset: -14px;
+  --art-start: 2;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 2vw, 26px);
   grid-column: 1;
   grid-row: 1 / span 2;
   align-self: center;
   min-width: 0;
   margin: 0 var(--trail-clearance) 0 0;
+  padding-block: 25px;
   pointer-events: none;
 }
 
@@ -238,11 +241,44 @@
   margin: 0 0 0 var(--trail-clearance);
 }
 
-.trail-vignette img {
-  flex: 1 1 0;
-  min-width: 0;
+.trail-stop > .trail-vignette--dip { --art-angle: 9deg; --art-offset: 17px; --art-start: 3; }
+.trail-stop > .trail-vignette--rise { --art-angle: -7deg; --art-offset: -21px; --art-start: 1; }
+.trail-stop > .trail-vignette--tilt { --art-angle: 13deg; --art-offset: 12px; --art-start: 4; }
+.trail-stop > .trail-vignette--drift { --art-angle: -15deg; --art-offset: 16px; --art-start: 3; }
+
+.trail-art {
+  display: grid;
+  justify-items: center;
+  grid-column: span 3;
+  grid-row: 1;
+  padding-inline: clamp(20px, 2.25vw, 30px);
+}
+
+.trail-vignette--pieces-1 .trail-art { grid-column: var(--art-start) / span 3; }
+.trail-vignette--pieces-3 { row-gap: 26px; }
+
+.trail-vignette--pieces-3 .trail-art:nth-child(3) {
+  grid-column: 3 / span 3;
+  grid-row: 2;
+}
+
+.trail-art > * {
+  transform: translateY(var(--art-offset)) rotate(var(--art-angle));
+}
+
+.trail-art:nth-child(2) > * {
+  transform: translateY(calc(-1 * var(--art-offset))) rotate(calc(-.8 * var(--art-angle)));
+}
+
+.trail-art:nth-child(3) > * {
+  transform: translateY(8px) rotate(calc(.7 * var(--art-angle)));
+}
+
+.trail-art img {
+  width: 100%;
   max-width: 170px;
-  height: clamp(83px, 14vw, 155px);
+  height: auto;
+  max-height: 155px;
   object-fit: contain;
   image-rendering: pixelated;
 }

@@ -1,15 +1,24 @@
-.illini-sticker {
+.illini-sticker, .trail-flamingo {
   /* The four measurements crop a single piece from the 1254px square sheet. */
   display: block;
   width: min(100%, var(--sticker-display-width, 172px));
   aspect-ratio: var(--sticker-width) / var(--sticker-height);
-  background: url("art/extracurriculars/trail/illini-sticker-sheet.png") no-repeat;
+  background-repeat: no-repeat;
   background-size:
     calc(125400% / var(--sticker-width))
     calc(125400% / var(--sticker-height));
   background-position:
     calc(100% * var(--sticker-x) / (1254 - var(--sticker-width)))
     calc(100% * var(--sticker-y) / (1254 - var(--sticker-height)));
+}
+
+.illini-sticker {
+  background-image: url("art/extracurriculars/trail/illini-sticker-sheet.png");
+}
+
+.trail-flamingo {
+  background-image: url("art/extracurriculars/trail/yard-flamingo-poses.png");
+  image-rendering: pixelated;
 }
 
 .illini-sticker--wordmark {
@@ -80,4 +89,102 @@
   --sticker-width: 279;
   --sticker-height: 349;
   --sticker-display-width: 120px;
+}
+
+.trail-flamingo--peek {
+  --sticker-x: 29;
+  --sticker-y: 119;
+  --sticker-width: 261;
+  --sticker-height: 254;
+  --sticker-display-width: 144px;
+}
+
+.trail-flamingo--look-back {
+  --sticker-x: 359;
+  --sticker-y: 39;
+  --sticker-width: 182;
+  --sticker-height: 340;
+  --sticker-display-width: 87px;
+}
+
+.trail-flamingo--reach {
+  --sticker-x: 590;
+  --sticker-y: 138;
+  --sticker-width: 367;
+  --sticker-height: 232;
+  --sticker-display-width: 173px;
+}
+
+.trail-flamingo--march {
+  --sticker-x: 963;
+  --sticker-y: 29;
+  --sticker-width: 242;
+  --sticker-height: 349;
+  --sticker-display-width: 110px;
+}
+
+.trail-flamingo--preen {
+  --sticker-x: 42;
+  --sticker-y: 454;
+  --sticker-width: 221;
+  --sticker-height: 326;
+  --sticker-display-width: 103px;
+}
+
+.trail-flamingo--cone {
+  --sticker-x: 307;
+  --sticker-y: 430;
+  --sticker-width: 231;
+  --sticker-height: 362;
+  --sticker-display-width: 103px;
+}
+
+.trail-flamingo--orange {
+  --sticker-x: 573;
+  --sticker-y: 508;
+  --sticker-width: 303;
+  --sticker-height: 284;
+  --sticker-display-width: 143px;
+}
+
+.trail-flamingo--sticks {
+  --sticker-x: 912;
+  --sticker-y: 438;
+  --sticker-width: 318;
+  --sticker-height: 341;
+  --sticker-display-width: 135px;
+}
+
+.trail-flamingo--snare {
+  --sticker-x: 34;
+  --sticker-y: 840;
+  --sticker-width: 240;
+  --sticker-height: 392;
+  --sticker-display-width: 96px;
+}
+
+.trail-flamingo--megaphone {
+  --sticker-x: 292;
+  --sticker-y: 855;
+  --sticker-width: 356;
+  --sticker-height: 362;
+  --sticker-display-width: 148px;
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 86% 34%, 80% 45%, 80% 100%, 0 100%);
+}
+
+.trail-flamingo--basketball {
+  --sticker-x: 607;
+  --sticker-y: 840;
+  --sticker-width: 281;
+  --sticker-height: 386;
+  --sticker-display-width: 116px;
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%, 0 42%, 14% 33%);
+}
+
+.trail-flamingo--rain {
+  --sticker-x: 951;
+  --sticker-y: 832;
+  --sticker-width: 240;
+  --sticker-height: 386;
+  --sticker-display-width: 96px;
 }
