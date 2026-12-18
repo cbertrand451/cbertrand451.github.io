@@ -205,6 +205,17 @@
   background-image: url("art/extracurriculars/trail/yard-flamingo-backwards-cap.png");
 }
 
+.trail-flamingo--dublin-suitcase {
+  --sheet-width: 1367;
+  --sheet-height: 1151;
+  --sticker-x: 100;
+  --sticker-y: 71;
+  --sticker-width: 1153;
+  --sticker-height: 1004;
+  --sticker-display-width: 154px;
+  background-image: url("art/extracurriculars/trail/yard-flamingo-dublin-suitcase.png");
+}
+
 .trail-flamingo--football-kick,
 .trail-flamingo--football-carry,
 .trail-flamingo--football-tee,

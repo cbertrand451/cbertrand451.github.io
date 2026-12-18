@@ -13,29 +13,37 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / ".illini-archive-source"
 ART = "../../assets/art/extracurriculars/trail/"
 
-SCENES = {
-    "2022-08-27": ("", ["../../education-alma-v02.png", "vintage-shield-v03.webp", "flamingo:peek"]),
+DRUMLINE_SCENES = {
+    "2022-08-21": ("", ["../../education-alma-v02.png"]),
+    "2022-08-27": ("", ["sticker:pennant"]),
+    "2022-09-10": ("", ["sticker:orange-block", "flamingo:shako"]),
     "2022-09-22": ("", ["flamingo:football-kick"]),
+    "2022-09-25": ("chicago-bears-halftime", ["../soldier-field.webp", "../../extras-claw-v02.png", "flamingo:football"]),
+    "2022-10-08": ("", ["flamingo:cymbal"]),
+    "2022-10-22": ("", ["flamingo:bass-drum"]),
     "2023-01-01": ("reliaquest-bowl", ["flamingo-float.webp", "reliaquest-logo.webp", "clearwater.webp"]),
+    "2023-10-08": ("", ["flamingo:trumpet"]),
     "2023-10-21": ("", ["vintage-illinois-block-v02.webp", "flamingo:march"]),
-    "2023-11-10": ("", ["flamingo:football"]),
-    "2024-09-07": ("", ["flamingo:football-carry"]),
-    "2024-10-19": ("", ["illinois-wordmark-v02.webp", "flamingo:sticks"]),
+    "2023-11-10": ("", ["flamingo:sticks"]),
+    "2024-09-07": ("", ["flamingo:football-carry", "sticker:helmet"]),
+    "2024-10-19": ("", ["illinois-wordmark-v02.webp", "../illini-memorial-stadium-v02.webp"]),
     "2024-12-31": ("citrus-bowl", ["flamingo-oranges.webp", "citrus-logo.webp", "citrus.webp"]),
-    "2025-08-24": ("", ["illini-cape-v03.webp", "flamingo:reach"]),
+    "2025-08-24": ("", ["sticker:cheer"]),
+    "2025-09-26": ("", ["illini-cape-v03.webp", "flamingo:drum-major"]),
     "2025-09-27": ("", ["flamingo:football-tee"]),
     "2025-10-11": ("", ["flamingo:football-tuck"]),
+    "2025-11-01": ("", ["metallica.webp"]),
+    "posted:2025-11-28": ("", ["flamingo:backwards-cap"]),
     "2025-12-29": ("music-city-bowl", ["flamingo-guitar.webp", "music-city-logo.webp", "nashville.webp"]),
-    "2026-03-15": ("ireland-tour", ["kilkenny.webp", "ireland-logo.webp", "dublin.webp"]),
+    "2026-03-15": ("ireland-tour", ["kilkenny.webp", "ireland-logo.webp"]),
+    "2026-03-17": ("dublin-parade", ["dublin.webp", "flamingo:dublin-suitcase"]),
 }
-STICKERS = ["wordmark", "pennant", "orange-block", "helmet", "cheer", "shield", "script", "navy-block", "foam-finger"]
-DRUMLINE_FLAMINGOS = [
-    "look-back", "preen", "cone", "orange", "snare", "backwards-cap",
-    "shako", "bow", "whistle", "asleep", "spool", "wings", "sideline-marker", "cymbal",
-    "pennant", "umbrella", "hop", "binoculars",
-    "drum-major", "flower", "high-step", "drum-bag", "bass-drum", "turnaround", "flag",
-]
-HOOPS_FLAMINGOS = ["basketball", "megaphone", "lawn-chair", "trumpet"]
+HOOPS_SCENES = {
+    "2025-11-07": ("", ["sticker:foam-finger"]),
+    "2025-11-09": ("", ["sticker:script"]),
+    "2025-12-13": ("", ["sticker:cheer", "flamingo:megaphone"]),
+    "2026-02-15": ("", ["flamingo:basketball"]),
+}
 
 
 def read_archive(path):
@@ -100,36 +108,9 @@ def artwork(pieces, variant):
     return lines + ["                </figure>"]
 
 
-def place_decorations(stops, court):
-    rng = Random(120157 if court else 154157)
-    open_stops = [key for key in stops if court or key[1] not in SCENES or key[2]]
-    designs = ["cheer", "script", "foam-finger"] if court else STICKERS
-    birds = HOOPS_FLAMINGOS if court else DRUMLINE_FLAMINGOS.copy()
-    if not court:
-        rng.shuffle(birds)
-    spacing = 2 if court else 3
-    count = min(len(birds), (len(open_stops) + spacing - 1) // spacing)
-    positions = [
-        rng.choice(open_stops[i * len(open_stops) // count:(i + 1) * len(open_stops) // count])
-        for i in range(count)
-    ]
-    placements = {}
-    if positions:
-        logo_positions = {int((i + .5) * len(positions) / len(designs)): logo for i, logo in enumerate(designs)}
-        for i, (key, bird) in enumerate(zip(positions, birds)):
-            pieces = [f"flamingo:{bird}"]
-            if i in logo_positions:
-                sticker = f"sticker:{logo_positions[i]}"
-                pieces = [sticker, *pieces] if rng.random() < .5 else [*pieces, sticker]
-            placements[key] = pieces
-    return placements
-
-
 def render(seasons, court):
     navigation, route = [], []
-    all_stops = [(band, day, posted) for band in sorted(seasons) for day, posted in seasons[band]]
-    all_stops.sort(key=lambda stop: (stop[0], not stop[1], stop[1], stop[2]))
-    decorated = place_decorations(all_stops, court)
+    scenes = HOOPS_SCENES if court else DRUMLINE_SCENES
     for band, stops in sorted(seasons.items()):
         if band == float("inf"):
             anchor, label, title = "undated", "Undated", "Undated"
@@ -141,8 +122,8 @@ def render(seasons, court):
         route.extend([f'          <section class="trail-season" id="{anchor}">',
                       f"            <h3>{title}</h3>", '            <ol class="trail-stops" role="list">'])
         for day, posted in sorted(stops, key=lambda key: (not key[0], *key)):
-            stop_anchor, pieces = SCENES.get(day, ("", [])) if not posted and not court else ("", [])
-            pieces = pieces or decorated.get((band, day, posted))
+            scene_key = f"posted:{day}" if posted else day
+            stop_anchor, pieces = scenes.get(scene_key, ("", []))
             classes = "trail-stop trail-stop--illustrated" if pieces else "trail-stop"
             ident = f' id="{stop_anchor}"' if stop_anchor else ""
             heading = "Date unknown"

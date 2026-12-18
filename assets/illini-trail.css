@@ -48,15 +48,15 @@
   position: relative;
   isolation: isolate;
   display: inline-block;
-  padding-inline-end: calc(var(--mascot-width) - .16em);
 }
 
 .trail-mascot {
   position: absolute;
   z-index: -1;
-  inset-inline-end: .4em;
+  inset-inline-start: 50%;
   bottom: -.52em;
   width: var(--mascot-width);
+  transform: translateX(-50%);
   height: auto;
   max-width: none;
   image-rendering: pixelated;
@@ -381,7 +381,6 @@
   }
 
   .trail-mascot {
-    inset-inline-end: 0;
     top: -.05em;
     bottom: auto;
   }
