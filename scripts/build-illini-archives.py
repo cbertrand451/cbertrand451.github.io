@@ -24,7 +24,7 @@ SCENES = {
     "2026-03-15": ("ireland-tour", ["kilkenny.webp", "ireland-logo.webp", "dublin.webp"]),
 }
 STICKERS = ["wordmark", "pennant", "orange-block", "helmet", "cheer", "shield", "script", "navy-block", "foam-finger"]
-FLAMINGOS = ["peek", "look-back", "reach", "march", "preen", "cone", "orange", "sticks", "snare", "megaphone", "basketball", "rain"]
+FLAMINGOS = ["peek", "look-back", "reach", "march", "preen", "cone", "orange", "sticks", "snare", "megaphone", "football", "backwards-cap"]
 
 
 def read_archive(path):

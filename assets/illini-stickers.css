@@ -1,15 +1,17 @@
 .illini-sticker, .trail-flamingo {
-  /* The four measurements crop a single piece from the 1254px square sheet. */
+  /* The crop measurements are in source pixels. */
+  --sheet-width: 1254;
+  --sheet-height: 1254;
   display: block;
   width: min(100%, var(--sticker-display-width, 172px));
   aspect-ratio: var(--sticker-width) / var(--sticker-height);
   background-repeat: no-repeat;
   background-size:
-    calc(125400% / var(--sticker-width))
-    calc(125400% / var(--sticker-height));
+    calc(100% * var(--sheet-width) / var(--sticker-width))
+    calc(100% * var(--sheet-height) / var(--sticker-height));
   background-position:
-    calc(100% * var(--sticker-x) / (1254 - var(--sticker-width)))
-    calc(100% * var(--sticker-y) / (1254 - var(--sticker-height)));
+    calc(100% * var(--sticker-x) / (var(--sheet-width) - var(--sticker-width)))
+    calc(100% * var(--sticker-y) / (var(--sheet-height) - var(--sticker-height)));
 }
 
 .illini-sticker {
@@ -181,10 +183,24 @@
   clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%, 0 42%, 14% 33%);
 }
 
-.trail-flamingo--rain {
-  --sticker-x: 951;
-  --sticker-y: 832;
-  --sticker-width: 240;
-  --sticker-height: 386;
-  --sticker-display-width: 96px;
+.trail-flamingo--football {
+  --sheet-width: 1199;
+  --sheet-height: 1312;
+  --sticker-x: 230;
+  --sticker-y: 58;
+  --sticker-width: 751;
+  --sticker-height: 1193;
+  --sticker-display-width: 102px;
+  background-image: url("art/extracurriculars/trail/yard-flamingo-football.png");
+}
+
+.trail-flamingo--backwards-cap {
+  --sheet-width: 1024;
+  --sheet-height: 1536;
+  --sticker-x: 113;
+  --sticker-y: 48;
+  --sticker-width: 784;
+  --sticker-height: 1438;
+  --sticker-display-width: 88px;
+  background-image: url("art/extracurriculars/trail/yard-flamingo-backwards-cap.png");
 }
