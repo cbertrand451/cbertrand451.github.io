@@ -13,7 +13,7 @@ async function collect(relative) {
   if(info.isDirectory()) return collect(path.join(relative,'index.html'));
   const normalized=path.relative(root,absolute);
   if(files.has(normalized)) return;
-  if(!/\.(html|css|js|png|jpg|jpeg|webp|svg|ttf|woff2?|txt)$/i.test(normalized)) throw new Error(`Non-public type: ${relative}`);
+  if(!/\.(html|css|js|png|jpg|jpeg|webp|svg|ttf|woff2?|txt|csv)$/i.test(normalized)) throw new Error(`Non-public type: ${relative}`);
   files.add(normalized);
   if(!/\.(html|css)$/i.test(normalized)) return;
   const source=await readFile(absolute,'utf8');

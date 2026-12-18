@@ -3,14 +3,13 @@
 
   const route = document.querySelector('.trail-route');
   const walker = route.querySelector('.trail-walker');
-  const stops = [...route.querySelectorAll('.trail-stop')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let positions = [];
   let frame = 0;
 
   function measure() {
     const origin = route.getBoundingClientRect();
-    positions = stops.map(stop => {
+    positions = [...route.querySelectorAll('.trail-stop')].map(stop => {
       const box = stop.getBoundingClientRect();
       const shape = getComputedStyle(stop, '::before');
       const dot = getComputedStyle(stop, '::after');
@@ -71,6 +70,7 @@
     if (!frame) frame = requestAnimationFrame(render);
   }
 
+  route.addEventListener('archive:rendered', measure);
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', measure);
   addEventListener('pageshow', measure);

@@ -1,0 +1,83 @@
+.illini-sticker {
+  /* The four measurements crop a single piece from the 1254px square sheet. */
+  display: block;
+  width: min(100%, var(--sticker-display-width, 172px));
+  aspect-ratio: var(--sticker-width) / var(--sticker-height);
+  background: url("art/extracurriculars/trail/illini-sticker-sheet.png") no-repeat;
+  background-size:
+    calc(125400% / var(--sticker-width))
+    calc(125400% / var(--sticker-height));
+  background-position:
+    calc(100% * var(--sticker-x) / (1254 - var(--sticker-width)))
+    calc(100% * var(--sticker-y) / (1254 - var(--sticker-height)));
+}
+
+.illini-sticker--wordmark {
+  --sticker-x: 33;
+  --sticker-y: 108;
+  --sticker-width: 402;
+  --sticker-height: 230;
+  --sticker-display-width: 235px;
+}
+
+.illini-sticker--orange-block {
+  --sticker-x: 500;
+  --sticker-y: 57;
+  --sticker-width: 253;
+  --sticker-height: 321;
+  --sticker-display-width: 106px;
+}
+
+.illini-sticker--helmet {
+  --sticker-x: 851;
+  --sticker-y: 62;
+  --sticker-width: 358;
+  --sticker-height: 330;
+}
+
+.illini-sticker--pennant {
+  --sticker-x: 14;
+  --sticker-y: 506;
+  --sticker-width: 435;
+  --sticker-height: 241;
+  --sticker-display-width: 240px;
+}
+
+.illini-sticker--navy-block {
+  --sticker-x: 492;
+  --sticker-y: 452;
+  --sticker-width: 271;
+  --sticker-height: 342;
+  --sticker-display-width: 106px;
+}
+
+.illini-sticker--foam-finger {
+  --sticker-x: 910;
+  --sticker-y: 419;
+  --sticker-width: 260;
+  --sticker-height: 399;
+  --sticker-display-width: 112px;
+}
+
+.illini-sticker--script {
+  --sticker-x: 17;
+  --sticker-y: 921;
+  --sticker-width: 399;
+  --sticker-height: 245;
+  --sticker-display-width: 212px;
+}
+
+.illini-sticker--cheer {
+  --sticker-x: 445;
+  --sticker-y: 871;
+  --sticker-width: 358;
+  --sticker-height: 347;
+}
+
+.illini-sticker--shield {
+  --sticker-x: 896;
+  --sticker-y: 863;
+  --sticker-width: 279;
+  --sticker-height: 349;
+  --sticker-display-width: 120px;
+}
