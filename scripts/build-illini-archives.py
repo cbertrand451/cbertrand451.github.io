@@ -117,12 +117,22 @@ def season_headings(band):
 def archive_sections(seasons):
     undated = []
     for band, stops in sorted(seasons.items()):
-        dated = []
-        for (day, posted), rows in sorted(stops.items()):
-            destination = dated if day else undated
-            destination.append((band, day, posted, rows))
-        if dated:
-            yield (*season_headings(band), dated)
+        season_stops = []
+        recaps = []
+        for (day, posted), rows in sorted(stops.items(), key=lambda item: (not item[0][0], *item[0])):
+            entries = []
+            for row in rows:
+                if band != float("inf") and row.get("ensemble_or_context", "").strip().casefold() == "season recap":
+                    recaps.append(row)
+                else:
+                    entries.append(row)
+            destination = season_stops if day or band != float("inf") else undated
+            if entries:
+                destination.append((band, day, posted, entries, "Date unknown"))
+        if recaps:
+            season_stops.append((band, "", False, recaps, "Season recap"))
+        if season_stops:
+            yield (*season_headings(band), season_stops)
     if undated:
         yield ("undated", "Undated", "Undated", undated)
 
@@ -134,12 +144,11 @@ def render(seasons, court):
         navigation.append(f'            <a href="#{anchor}">{label}</a>')
         route.extend([f'          <section class="trail-season" id="{anchor}">',
                       f"            <h3>{title}</h3>", '            <ol class="trail-stops" role="list">'])
-        for band, day, posted, rows in stops:
+        for band, day, posted, rows, heading in stops:
             scene_key = f"posted:{day}" if posted else day
             stop_anchor, pieces = scenes.get(scene_key, ("", []))
             classes = "trail-stop trail-stop--illustrated" if pieces else "trail-stop"
             ident = f' id="{stop_anchor}"' if stop_anchor else ""
-            heading = season_headings(band)[2] if band != float("inf") else "Date unknown"
             if day:
                 parsed = date.fromisoformat(day)
                 formatted = f"{parsed:%b} {parsed.day}, {parsed.year}"
