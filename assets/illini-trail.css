@@ -293,6 +293,15 @@
   image-rendering: pixelated;
 }
 
+#chicago-bears-halftime .trail-art {
+  grid-column: 1 / -1;
+}
+
+#chicago-bears-halftime .trail-art img {
+  max-width: 300px;
+  max-height: 190px;
+}
+
 .trail-return {
   display: flex;
   width: fit-content;

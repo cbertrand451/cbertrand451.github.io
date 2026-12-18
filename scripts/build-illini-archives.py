@@ -18,7 +18,7 @@ DRUMLINE_SCENES = {
     "2022-08-27": ("", ["sticker:pennant"]),
     "2022-09-10": ("", ["sticker:orange-block", "flamingo:shako"]),
     "2022-09-22": ("", ["flamingo:football-kick"]),
-    "2022-09-25": ("chicago-bears-halftime", ["staley-da-bear.png", "flamingo:football"]),
+    "2022-09-25": ("chicago-bears-halftime", ["staley-flamingo-football-toss.png"]),
     "2022-10-22": ("", ["flamingo:bass-drum"]),
     "2023-01-01": ("reliaquest-bowl", ["flamingo-float.webp", "reliaquest-logo.webp", "clearwater.webp"]),
     "2023-10-21": ("", ["vintage-illinois-block-v02.webp", "flamingo:march"]),
@@ -106,32 +106,47 @@ def artwork(pieces, variant):
     return lines + ["                </figure>"]
 
 
+def season_headings(band):
+    if band == float("inf"):
+        return "season-unknown", "Season unknown", "Season unknown"
+    year = band + 1868
+    label = f"{year}–{str(year + 1)[-2:]}"
+    return f"band-{band}", label, f"{label} · Band {band}"
+
+
+def archive_sections(seasons):
+    undated = []
+    for band, stops in sorted(seasons.items()):
+        dated = []
+        for (day, posted), rows in sorted(stops.items()):
+            destination = dated if day else undated
+            destination.append((band, day, posted, rows))
+        if dated:
+            yield (*season_headings(band), dated)
+    if undated:
+        yield ("undated", "Undated", "Undated", undated)
+
+
 def render(seasons, court):
     navigation, route = [], []
     scenes = HOOPS_SCENES if court else DRUMLINE_SCENES
-    for band, stops in sorted(seasons.items()):
-        if band == float("inf"):
-            anchor, label, title = "undated", "Undated", "Undated"
-        else:
-            year = band + 1868
-            anchor, label = f"band-{band}", f"{year}–{str(year + 1)[-2:]}"
-            title = f"{label} · Band {band}"
+    for anchor, label, title, stops in archive_sections(seasons):
         navigation.append(f'            <a href="#{anchor}">{label}</a>')
         route.extend([f'          <section class="trail-season" id="{anchor}">',
                       f"            <h3>{title}</h3>", '            <ol class="trail-stops" role="list">'])
-        for day, posted in sorted(stops, key=lambda key: (not key[0], *key)):
+        for band, day, posted, rows in stops:
             scene_key = f"posted:{day}" if posted else day
             stop_anchor, pieces = scenes.get(scene_key, ("", []))
             classes = "trail-stop trail-stop--illustrated" if pieces else "trail-stop"
             ident = f' id="{stop_anchor}"' if stop_anchor else ""
-            heading = "Date unknown"
+            heading = season_headings(band)[2] if band != float("inf") else "Date unknown"
             if day:
                 parsed = date.fromisoformat(day)
                 formatted = f"{parsed:%b} {parsed.day}, {parsed.year}"
                 heading = ("Posted " if posted else "") + f'<time datetime="{day}">{formatted}</time>'
             route.extend([f'              <li class="{classes}"{ident}>',
                           f"                <h4>{heading}</h4>", '                <ul class="trail-entries" role="list">'])
-            route.extend(media_entry(row) for row in stops[(day, posted)])
+            route.extend(media_entry(row) for row in rows)
             route.append("                </ul>")
             if pieces:
                 variant = Random(f"{band}-{day}-{posted}").choice(["lean", "dip", "rise", "tilt", "drift"])
