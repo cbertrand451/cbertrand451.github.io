@@ -216,6 +216,15 @@
   background-image: url("art/extracurriculars/trail/yard-flamingo-dublin-suitcase.png");
 }
 
+.trail-flamingo--nashville-snare {
+  --sticker-x: 301;
+  --sticker-y: 70;
+  --sticker-width: 656;
+  --sticker-height: 1114;
+  --sticker-display-width: 94px;
+  background-image: url("art/extracurriculars/trail/yard-flamingo-nashville-snare.png");
+}
+
 .trail-flamingo--football-kick,
 .trail-flamingo--football-carry,
 .trail-flamingo--football-tee,
@@ -257,7 +266,6 @@
 
 .trail-flamingo--drum-major,
 .trail-flamingo--flower,
-.trail-flamingo--trumpet,
 .trail-flamingo--lawn-chair,
 .trail-flamingo--high-step,
 .trail-flamingo--drum-bag,
@@ -281,14 +289,6 @@
   --sticker-width: 351;
   --sticker-height: 254;
   --sticker-display-width: 160px;
-}
-
-.trail-flamingo--trumpet {
-  --sticker-x: 875;
-  --sticker-y: 123;
-  --sticker-width: 312;
-  --sticker-height: 282;
-  --sticker-display-width: 144px;
 }
 
 .trail-flamingo--lawn-chair {
@@ -346,7 +346,6 @@
 .trail-flamingo--spool,
 .trail-flamingo--wings,
 .trail-flamingo--sideline-marker,
-.trail-flamingo--cymbal,
 .trail-flamingo--pennant,
 .trail-flamingo--umbrella,
 .trail-flamingo--hop,
@@ -408,14 +407,6 @@
   --sticker-width: 187;
   --sticker-height: 363;
   --sticker-display-width: 86px;
-}
-
-.trail-flamingo--cymbal {
-  --sticker-x: 979;
-  --sticker-y: 491;
-  --sticker-width: 227;
-  --sticker-height: 320;
-  --sticker-display-width: 113px;
 }
 
 .trail-flamingo--pennant {
