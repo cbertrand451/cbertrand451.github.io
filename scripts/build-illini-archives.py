@@ -15,16 +15,27 @@ ART = "../../assets/art/extracurriculars/trail/"
 
 SCENES = {
     "2022-08-27": ("", ["../../education-alma-v02.png", "vintage-shield-v03.webp", "flamingo:peek"]),
+    "2022-09-22": ("", ["flamingo:football-kick"]),
     "2023-01-01": ("reliaquest-bowl", ["flamingo-float.webp", "reliaquest-logo.webp", "clearwater.webp"]),
     "2023-10-21": ("", ["vintage-illinois-block-v02.webp", "flamingo:march"]),
+    "2023-11-10": ("", ["flamingo:football"]),
+    "2024-09-07": ("", ["flamingo:football-carry"]),
     "2024-10-19": ("", ["illinois-wordmark-v02.webp", "flamingo:sticks"]),
     "2024-12-31": ("citrus-bowl", ["flamingo-oranges.webp", "citrus-logo.webp", "citrus.webp"]),
     "2025-08-24": ("", ["illini-cape-v03.webp", "flamingo:reach"]),
+    "2025-09-27": ("", ["flamingo:football-tee"]),
+    "2025-10-11": ("", ["flamingo:football-tuck"]),
     "2025-12-29": ("music-city-bowl", ["flamingo-guitar.webp", "music-city-logo.webp", "nashville.webp"]),
     "2026-03-15": ("ireland-tour", ["kilkenny.webp", "ireland-logo.webp", "dublin.webp"]),
 }
 STICKERS = ["wordmark", "pennant", "orange-block", "helmet", "cheer", "shield", "script", "navy-block", "foam-finger"]
-FLAMINGOS = ["peek", "look-back", "reach", "march", "preen", "cone", "orange", "sticks", "snare", "megaphone", "football", "backwards-cap"]
+DRUMLINE_FLAMINGOS = [
+    "look-back", "preen", "cone", "orange", "snare", "backwards-cap",
+    "shako", "bow", "whistle", "asleep", "spool", "wings", "sideline-marker", "cymbal",
+    "pennant", "umbrella", "hop", "binoculars",
+    "drum-major", "flower", "high-step", "drum-bag", "bass-drum", "turnaround", "flag",
+]
+HOOPS_FLAMINGOS = ["basketball", "megaphone", "lawn-chair", "trumpet"]
 
 
 def read_archive(path):
@@ -93,14 +104,20 @@ def place_decorations(stops, court):
     rng = Random(120157 if court else 154157)
     open_stops = [key for key in stops if court or key[1] not in SCENES or key[2]]
     designs = ["cheer", "script", "foam-finger"] if court else STICKERS
-    birds = ["basketball", "megaphone", "peek", "preen"] if court else FLAMINGOS
+    birds = HOOPS_FLAMINGOS if court else DRUMLINE_FLAMINGOS.copy()
+    if not court:
+        rng.shuffle(birds)
     spacing = 2 if court else 3
-    positions = [rng.choice(open_stops[i:i + spacing]) for i in range(0, len(open_stops), spacing)]
+    count = min(len(birds), (len(open_stops) + spacing - 1) // spacing)
+    positions = [
+        rng.choice(open_stops[i * len(open_stops) // count:(i + 1) * len(open_stops) // count])
+        for i in range(count)
+    ]
     placements = {}
     if positions:
         logo_positions = {int((i + .5) * len(positions) / len(designs)): logo for i, logo in enumerate(designs)}
-        for i, key in enumerate(positions):
-            pieces = [f"flamingo:{birds[i % len(birds)]}"]
+        for i, (key, bird) in enumerate(zip(positions, birds)):
+            pieces = [f"flamingo:{bird}"]
             if i in logo_positions:
                 sticker = f"sticker:{logo_positions[i]}"
                 pieces = [sticker, *pieces] if rng.random() < .5 else [*pieces, sticker]
@@ -115,7 +132,7 @@ def render(seasons, court):
     decorated = place_decorations(all_stops, court)
     for band, stops in sorted(seasons.items()):
         if band == float("inf"):
-            anchor, label, title = "undated", "Season unknown", "Season unknown"
+            anchor, label, title = "undated", "Undated", "Undated"
         else:
             year = band + 1868
             anchor, label = f"band-{band}", f"{year}–{str(year + 1)[-2:]}"

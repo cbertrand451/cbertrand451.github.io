@@ -204,3 +204,239 @@
   --sticker-display-width: 88px;
   background-image: url("art/extracurriculars/trail/yard-flamingo-backwards-cap.png");
 }
+
+.trail-flamingo--football-kick,
+.trail-flamingo--football-carry,
+.trail-flamingo--football-tee,
+.trail-flamingo--football-tuck {
+  background-image: url("art/extracurriculars/trail/yard-flamingo-football-poses.png");
+}
+
+.trail-flamingo--football-kick {
+  --sticker-x: 50;
+  --sticker-y: 71;
+  --sticker-width: 552;
+  --sticker-height: 519;
+  --sticker-display-width: 153px;
+}
+
+.trail-flamingo--football-carry {
+  --sticker-x: 713;
+  --sticker-y: 81;
+  --sticker-width: 473;
+  --sticker-height: 503;
+  --sticker-display-width: 144px;
+}
+
+.trail-flamingo--football-tee {
+  --sticker-x: 44;
+  --sticker-y: 721;
+  --sticker-width: 484;
+  --sticker-height: 470;
+  --sticker-display-width: 149px;
+}
+
+.trail-flamingo--football-tuck {
+  --sticker-x: 742;
+  --sticker-y: 708;
+  --sticker-width: 402;
+  --sticker-height: 476;
+  --sticker-display-width: 130px;
+}
+
+.trail-flamingo--drum-major,
+.trail-flamingo--flower,
+.trail-flamingo--trumpet,
+.trail-flamingo--lawn-chair,
+.trail-flamingo--high-step,
+.trail-flamingo--drum-bag,
+.trail-flamingo--bass-drum,
+.trail-flamingo--turnaround,
+.trail-flamingo--flag {
+  background-image: url("art/extracurriculars/trail/yard-flamingo-band-poses.png");
+}
+
+.trail-flamingo--drum-major {
+  --sticker-x: 67;
+  --sticker-y: 7;
+  --sticker-width: 306;
+  --sticker-height: 400;
+  --sticker-display-width: 120px;
+}
+
+.trail-flamingo--flower {
+  --sticker-x: 444;
+  --sticker-y: 149;
+  --sticker-width: 351;
+  --sticker-height: 254;
+  --sticker-display-width: 160px;
+}
+
+.trail-flamingo--trumpet {
+  --sticker-x: 875;
+  --sticker-y: 123;
+  --sticker-width: 312;
+  --sticker-height: 282;
+  --sticker-display-width: 144px;
+}
+
+.trail-flamingo--lawn-chair {
+  --sticker-x: 67;
+  --sticker-y: 476;
+  --sticker-width: 272;
+  --sticker-height: 324;
+  --sticker-display-width: 130px;
+}
+
+.trail-flamingo--high-step {
+  --sticker-x: 451;
+  --sticker-y: 437;
+  --sticker-width: 267;
+  --sticker-height: 371;
+  --sticker-display-width: 114px;
+}
+
+.trail-flamingo--drum-bag {
+  --sticker-x: 845;
+  --sticker-y: 510;
+  --sticker-width: 362;
+  --sticker-height: 278;
+  --sticker-display-width: 158px;
+}
+
+.trail-flamingo--bass-drum {
+  --sticker-x: 49;
+  --sticker-y: 848;
+  --sticker-width: 351;
+  --sticker-height: 380;
+  --sticker-display-width: 136px;
+}
+
+.trail-flamingo--turnaround {
+  --sticker-x: 503;
+  --sticker-y: 857;
+  --sticker-width: 216;
+  --sticker-height: 370;
+  --sticker-display-width: 92px;
+}
+
+.trail-flamingo--flag {
+  --sticker-x: 880;
+  --sticker-y: 840;
+  --sticker-width: 313;
+  --sticker-height: 386;
+  --sticker-display-width: 121px;
+}
+
+.trail-flamingo--shako,
+.trail-flamingo--bow,
+.trail-flamingo--whistle,
+.trail-flamingo--asleep,
+.trail-flamingo--spool,
+.trail-flamingo--wings,
+.trail-flamingo--sideline-marker,
+.trail-flamingo--cymbal,
+.trail-flamingo--pennant,
+.trail-flamingo--umbrella,
+.trail-flamingo--hop,
+.trail-flamingo--binoculars {
+  background-image: url("art/extracurriculars/trail/yard-flamingo-field-poses.png");
+}
+
+.trail-flamingo--shako {
+  --sticker-x: 60;
+  --sticker-y: 18;
+  --sticker-width: 222;
+  --sticker-height: 402;
+  --sticker-display-width: 90px;
+}
+
+.trail-flamingo--bow {
+  --sticker-x: 374;
+  --sticker-y: 163;
+  --sticker-width: 197;
+  --sticker-height: 256;
+  --sticker-display-width: 114px;
+}
+
+.trail-flamingo--whistle {
+  --sticker-x: 664;
+  --sticker-y: 77;
+  --sticker-width: 251;
+  --sticker-height: 343;
+  --sticker-display-width: 117px;
+}
+
+.trail-flamingo--asleep {
+  --sticker-x: 989;
+  --sticker-y: 129;
+  --sticker-width: 196;
+  --sticker-height: 290;
+  --sticker-display-width: 103px;
+}
+
+.trail-flamingo--spool {
+  --sticker-x: 16;
+  --sticker-y: 582;
+  --sticker-width: 305;
+  --sticker-height: 236;
+  --sticker-display-width: 157px;
+}
+
+.trail-flamingo--wings {
+  --sticker-x: 320;
+  --sticker-y: 476;
+  --sticker-width: 311;
+  --sticker-height: 335;
+  --sticker-display-width: 143px;
+}
+
+.trail-flamingo--sideline-marker {
+  --sticker-x: 674;
+  --sticker-y: 452;
+  --sticker-width: 187;
+  --sticker-height: 363;
+  --sticker-display-width: 86px;
+}
+
+.trail-flamingo--cymbal {
+  --sticker-x: 979;
+  --sticker-y: 491;
+  --sticker-width: 227;
+  --sticker-height: 320;
+  --sticker-display-width: 113px;
+}
+
+.trail-flamingo--pennant {
+  --sticker-x: 40;
+  --sticker-y: 871;
+  --sticker-width: 277;
+  --sticker-height: 358;
+  --sticker-display-width: 120px;
+  clip-path: polygon(0 0, 100% 0, 100% 25%, 90% 27%, 90% 100%, 0 100%);
+}
+
+.trail-flamingo--umbrella {
+  --sticker-x: 291;
+  --sticker-y: 940;
+  --sticker-width: 336;
+  --sticker-height: 289;
+  --sticker-display-width: 155px;
+  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%, 0 44%, 8% 38%);
+}
+
+.trail-flamingo--hop {
+  --sticker-x: 659;
+  --sticker-y: 874;
+  --sticker-width: 230;
+  --sticker-height: 277;
+  --sticker-display-width: 125px;
+}
+
+.trail-flamingo--binoculars {
+  --sticker-x: 970;
+  --sticker-y: 881;
+  --sticker-width: 236;
+  --sticker-height: 348;
+  --sticker-display-width: 104px;
+}

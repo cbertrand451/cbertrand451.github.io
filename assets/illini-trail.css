@@ -40,18 +40,27 @@
   margin-bottom: clamp(42px, 7vw, 82px);
 }
 
+.trail-archive-header--mascot {
+  --mascot-width: clamp(90px, 14vw, 188px);
+}
+
 .trail-archive-word {
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(10px, 1.8vw, 24px);
-  vertical-align: middle;
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding-inline-end: calc(var(--mascot-width) - .16em);
 }
 
 .trail-mascot {
-  display: block;
-  width: clamp(62px, 10vw, 120px);
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: .4em;
+  bottom: -.52em;
+  width: var(--mascot-width);
   height: auto;
+  max-width: none;
   image-rendering: pixelated;
+  pointer-events: none;
 }
 
 .performance-trail h2 {
@@ -66,6 +75,10 @@
   gap: 0 clamp(.9rem, 2.3vw, 1.4rem);
   margin: .65rem 0 0;
   font-size: clamp(.85rem, 3vw, 1rem);
+}
+
+.trail-archive-header--mascot .trail-navigation {
+  margin-top: clamp(1.4rem, 3vw, 2.15rem);
 }
 
 .trail-navigation a, .trail-return {
@@ -357,4 +370,23 @@
   }
 
   .trail-walker { --walker-height: 38px; }
+}
+
+@media (max-width: 520px) {
+  .trail-archive-header--mascot { --mascot-width: clamp(102px, 28vw, 128px); }
+
+  .trail-archive-word {
+    display: block;
+    width: max-content;
+  }
+
+  .trail-mascot {
+    inset-inline-end: 0;
+    top: -.05em;
+    bottom: auto;
+  }
+
+  .trail-archive-header--mascot .trail-navigation {
+    margin-top: calc(var(--mascot-width) * 1.1 - 1rem);
+  }
 }
