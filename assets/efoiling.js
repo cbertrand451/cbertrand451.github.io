@@ -40,9 +40,9 @@
       anchor.setAttribute('x', x - 2.5);
       anchor.setAttribute('y', y - 2.5);
     });
-    // Identical source pixels at the shared target coordinates keep the final
-    // dissolve aligned; the single complete image removes all clipping seams.
-    const mergeRaw = clamp((progress - .68) / .14);
+    // Complete component sprites converge on their mount positions, then blend
+    // into the intact target illustration as the water rises.
+    const mergeRaw = clamp((progress - .62) / .2);
     const merge = mergeRaw * mergeRaw * (3 - 2 * mergeRaw);
     document.getElementById('foil-moving-parts').setAttribute('opacity', 1 - merge);
     document.getElementById('foil-assembled').setAttribute('opacity', merge);

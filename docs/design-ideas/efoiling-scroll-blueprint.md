@@ -45,3 +45,11 @@ Visually reviewed both states after compositing to confirm clean transparency an
 Rebuilt the artwork from the user's latest Waydoo product reference, mirrored horizontally. Generated using the built-in image tool with the attached reference: chunky pixel-art gray deck, dark grip/battery hatch, side-rail carry handle, shallow three-quarter view, tail left/nose right, mast near left rear third, guarded propeller left, larger swept front wing right and rear stabilizer left, transparent cutout without labels or branding. Artwork: `efoil-assembled-v06.png`.
 
 Remapped the shared moving image regions and blueprint attachment points to the new geometry. Shifted the exploded front wing right and its label to the lower right, keeping it separate from the mast and rear stabilizer. Final riding labels follow the new silhouette. Desktop/mobile screenshots reviewed and animation/reversal, no overflow/errors, part descriptions and reduced-motion checks passed.
+
+## Complete generated parts (v07)
+
+Replaced all shape-cutting masks with individually generated complete components, following the user's request for natural silhouettes rather than cropped assembled-image regions. Built-in image generation used v06 as reference for a transparent 3×2 sheet containing board/battery/mast/motor/front wing/stabilizer. Prompt required rounded tips, continuous wings, finished mast mount/socket, complete motor pod, no occlusion notches, no fragments of neighboring parts, consistent pixel shading and perspective. Artwork: `efoil-components-v07.png`.
+
+Each viewport now encloses a complete sprite with transparent padding; no clip paths define component silhouettes. Components approach their mounting locations and dissolve into the retained v06 assembled target over 62–82% scroll. Recalibrated board/mast/motor leaders and kept endpoint tracking. Reduced-motion/no-JS fallback still uses the intact target.
+
+Checks: build, syntax, whitespace, desktop/mobile scroll phases and reversal, no overflow/errors, expandable descriptions and reduced motion. Verified six complete sprites and zero clip paths in moving artwork, intermediate blend states and final target visibility. Visually reviewed desktop/mobile exploded views and intermediate blend.
