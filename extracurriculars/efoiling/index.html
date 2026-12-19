@@ -7,7 +7,7 @@
   <title>eFoiling · Colin Bertrand</title>
   <link rel="stylesheet" href="../../assets/pixel-feed.css?v=6">
   <link rel="stylesheet" href="../../assets/activity-profile.css?v=1">
-  <link rel="stylesheet" href="../../assets/efoiling.css?v=5">
+  <link rel="stylesheet" href="../../assets/efoiling.css?v=6">
   <script src="../../assets/efoiling.js?v=9" defer></script>
   <noscript><style>.foil-scroll{height:auto}.foil-stage{position:relative}#foil-labels{display:none}</style></noscript>
   <script src="../../assets/pixel-transition.js?v=20261214-1"></script>
@@ -29,7 +29,7 @@
         </header>
         <svg class="foil-diagram" viewBox="0 0 1000 800" role="img" aria-labelledby="foil-svg-title foil-svg-desc" shape-rendering="crispEdges">
           <title id="foil-svg-title">An electric hydrofoil, from separate parts to riding on water</title>
-          <desc id="foil-svg-desc">A pixel blueprint of the board, battery, mast, motor, front wing and stabilizer. Scrolling assembles the parts as water rises. The board remains above the surface while the mast, motor and wings sit underwater. Part descriptions follow the illustration.</desc>
+          <desc id="foil-svg-desc">A pixel blueprint of the board, battery, mast, motor, front wing and stabilizer. Scrolling assembles the parts as water rises. The board remains above the surface while the mast, motor and wings sit underwater.</desc>
           <defs>
             <linearGradient id="water-depth" x2="0" y2="1"><stop stop-color="#246b77" stop-opacity=".7"/><stop offset="1" stop-color="#0b3148"/></linearGradient>
             <pattern id="water-pixels" width="84" height="50" patternUnits="userSpaceOnUse"><path d="M8 16h16m32 24h8" stroke="#85c9c8" stroke-opacity=".12" stroke-width="3"/></pattern>
@@ -88,26 +88,15 @@
             <text x="70" y="525">Stabilizer</text>
           </g>
         </svg>
+        <a class="foil-scroll-hint" href="#foil-ride" aria-label="Scroll down to the photo"><span aria-hidden="true">↓</span></a>
         <div class="foil-progress" aria-hidden="true"></div>
       </div>
     </section>
-    <section class="profile-wrap foil-parts" aria-labelledby="parts-title">
-      <h2 id="parts-title">eFoil parts</h2>
-      <div class="foil-parts-grid">
-        <details><summary>Board</summary><p>The platform I stand on. It floats at rest and rises clear of the water once the foil generates enough lift.</p></details>
-        <details><summary>Battery</summary><p>The battery sits inside the board and supplies power to the electric motor.</p></details>
-        <details><summary>Mast</summary><p>The mast connects the board to the underwater foil assembly.</p></details>
-        <details><summary>Motor</summary><p>The electric motor drives a propeller to push the board forward.</p></details>
-        <details><summary>Front wing</summary><p>As water flows over the front wing, it generates lift that supports the board above the surface.</p></details>
-        <details><summary>Stabilizer</summary><p>The smaller rear wing helps balance the foil and control its pitch.</p></details>
-      </div>
-    </section>
-    <div class="profile-wrap lake-layout foil-ride">
+    <div class="profile-wrap lake-layout foil-ride" id="foil-ride">
       <img class="profile-photo" src="../../assets/art/extracurriculars/efoiling.webp" width="1800" height="1200" alt="Colin riding an electric hydrofoil above Lake Michigan at sunset." fetchpriority="high">
       <section class="profile-story">
         <h2>On the water</h2>
-        <p>A motor pushes the board forward. As I pick up speed, the underwater wing lifts the board above the surface. Shifting my weight helps me keep the board level as it rises.</p>
-        <div class="profile-links"><a href="https://www.youtube.com/watch?v=fShrScFKLcY" target="_blank" rel="noopener noreferrer">Watch me ride ↗</a></div>
+        <p>More info coming soon.</p>
       </section>
     </div>
   </main>

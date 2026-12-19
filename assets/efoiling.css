@@ -11,14 +11,8 @@
 .foil-sprite { image-rendering: pixelated; }
 .foil-guide { fill: none; stroke: #83b6b5; stroke-width: 2; stroke-dasharray: 5 8; }
 .foil-progress { position: absolute; bottom: 0; left: 0; height: 3px; background: #acd7bc; width: var(--progress, 0%); }
-.foil-parts { padding-block: 65px; }
-.foil-parts h2, .foil-ride h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0 0 12px; color: #e7efda; }
-.foil-parts > p { color: #9cbdbf; }
-.foil-parts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
-.foil-parts details { border: 1px solid #31505b; padding: 18px; background: #0d242e; }
-.foil-parts summary { cursor: pointer; color: #bce1d7; min-height: 32px; }
-.foil-parts details p { color: #b5c7ca; line-height: 1.6; margin-bottom: 0; }
-.foil-ride { padding-bottom: 80px; }
+.foil-ride h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0 0 12px; color: #e7efda; }
+.foil-ride { padding-block: 65px 80px; }
 .foil-ride .profile-story { padding-block: 26px; }
 .foil-ride .profile-photo { border: 1px solid #31505b; }
 @media(max-width: 680px) {
@@ -27,8 +21,6 @@
  .foil-diagram text { font-size: 28px; }
  .foil-heading { left: 16px; }
  .foil-heading h1 { font-size: 3rem; }
- .foil-parts-grid { grid-template-columns: 1fr 1fr; }
- .foil-parts details { padding: 12px; }
 }
 @media(prefers-reduced-motion: reduce) {
  .foil-scroll { height: auto; }
@@ -39,3 +31,6 @@
 #foil-labels .foil-guide { filter: drop-shadow(0 1px 1px #071820); }
 #foil-labels text { paint-order: stroke; stroke: #071820; stroke-width: 5px; stroke-linejoin: round; }
 .foil-anchor { fill: #e8c88e; stroke: #071820; stroke-width: 1px; }
+
+.foil-scroll-hint { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); padding: 12px 24px; font-size: 25px; line-height: 1; color: #c0cbb6; text-decoration: none; z-index: 3; }
+.foil-scroll-hint:hover, .foil-scroll-hint:focus-visible { color: #fff; }
