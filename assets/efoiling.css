@@ -1,0 +1,39 @@
+.profile-lake { background: #071820; --profile-ground: #071820; }
+.foil-main { padding: 0; }
+.foil-scroll { position: relative; height: 290svh; }
+.foil-stage { position: sticky; top: 0; height: 100svh; min-height: 620px; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 50% 42%, #153940 0, #071820 72%); }
+.foil-stage::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: var(--grid-opacity, .6); background: linear-gradient(#72b4b811 1px, transparent 1px), linear-gradient(90deg, #72b4b811 1px, transparent 1px); background-size: 32px 32px; }
+.foil-heading { position: absolute; top: clamp(22px, 4vh, 42px); left: max(22px, calc((100% - 1100px)/2)); z-index: 2; pointer-events: none; }
+.foil-heading h1 { margin: 6px 0 0; font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; color: #edf6de; }
+.foil-heading p { margin: 0; color: #9fddd9; }
+.foil-diagram { display: block; position: absolute; width: min(100%, 1100px); height: calc(100% - 120px); left: 50%; top: 100px; transform: translateX(-50%); overflow: visible; }
+.foil-diagram text { font-family: 'Portfolio Pixel', 'Pixelify Sans', monospace; font-size: 23px; fill: #c7e6df; }
+.foil-diagram .part-number { fill: #e8c88e; }
+.foil-guide { fill: none; stroke: #83b6b5; stroke-width: 2; stroke-dasharray: 5 8; }
+.foil-caption { position: absolute; bottom: 22px; left: 22px; right: 22px; display: flex; justify-content: space-between; gap: 16px; color: #a7cecc; font-size: .85rem; }
+.foil-caption p { margin: 0; }
+.foil-progress { position: absolute; bottom: 0; left: 0; height: 3px; background: #acd7bc; width: var(--progress, 0%); }
+.foil-parts { padding-block: 65px; }
+.foil-parts h2, .foil-ride h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 0 0 12px; color: #e7efda; }
+.foil-parts > p { color: #9cbdbf; }
+.foil-parts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+.foil-parts details { border: 1px solid #31505b; padding: 18px; background: #0d242e; }
+.foil-parts summary { cursor: pointer; color: #bce1d7; min-height: 32px; }
+.foil-parts details p { color: #b5c7ca; line-height: 1.6; margin-bottom: 0; }
+.foil-ride { padding-bottom: 80px; }
+.foil-ride .profile-story { padding-block: 26px; }
+.foil-ride .profile-photo { border: 1px solid #31505b; }
+@media(max-width: 680px) {
+ .foil-stage { min-height: 560px; }
+ .foil-diagram { top: 115px; height: calc(100% - 170px); }
+ .foil-diagram text { font-size: 28px; }
+ .foil-heading { left: 16px; }
+ .foil-heading h1 { font-size: 3rem; }
+ .foil-parts-grid { grid-template-columns: 1fr 1fr; }
+ .foil-parts details { padding: 12px; }
+ .foil-caption { left: 16px; right: 16px; font-size: .75rem; }
+}
+@media(prefers-reduced-motion: reduce) {
+ .foil-scroll { height: auto; }
+ .foil-stage { position: relative; }
+}

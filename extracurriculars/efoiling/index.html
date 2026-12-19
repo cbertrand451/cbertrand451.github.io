@@ -7,6 +7,9 @@
   <title>eFoiling · Colin Bertrand</title>
   <link rel="stylesheet" href="../../assets/pixel-feed.css?v=6">
   <link rel="stylesheet" href="../../assets/activity-profile.css?v=1">
+  <link rel="stylesheet" href="../../assets/efoiling.css?v=1">
+  <script src="../../assets/efoiling.js?v=1" defer></script>
+  <noscript><style>.foil-scroll{height:auto}.foil-stage{position:relative}#foil-labels,#foil-battery,.foil-caption{display:none}</style></noscript>
   <script src="../../assets/pixel-transition.js?v=20261214-1"></script>
 </head>
 <body class="activity-profile profile-lake">
@@ -17,14 +20,99 @@
       <a href="../../#portfolio">Portfolio ↗</a>
     </nav>
   </header>
-  <main class="profile-wrap profile-main" id="profile-main" tabindex="-1">
-    <header class="profile-intro">
-      <span class="activity-icon icon-efoiling" aria-hidden="true"></span>
-      <p class="profile-context">Lake Michigan</p>
-      <h1>eFoiling</h1>
-      <p class="profile-lead">I ride an electric hydrofoil board on Lake Michigan, usually along the lake’s east shore.</p>
-    </header>
-    <div class="lake-layout">
+  <main class="foil-main" id="profile-main" tabindex="-1">
+    <section class="foil-scroll" aria-labelledby="foil-title">
+      <div class="foil-stage">
+        <header class="foil-heading">
+          <p>Lake Michigan / Electric hydrofoil</p>
+          <h1 id="foil-title">eFoiling</h1>
+        </header>
+        <svg class="foil-diagram" viewBox="0 0 1000 800" role="img" aria-labelledby="foil-svg-title foil-svg-desc" shape-rendering="crispEdges">
+          <title id="foil-svg-title">An electric hydrofoil, from separate parts to riding on water</title>
+          <desc id="foil-svg-desc">A pixel blueprint of the board, battery, mast, motor, front wing and stabilizer. Scrolling assembles the parts as water rises. The board remains above the surface while the mast, motor and wings sit underwater. Part descriptions follow the illustration.</desc>
+          <defs>
+            <linearGradient id="water-depth" x2="0" y2="1"><stop stop-color="#246b77" stop-opacity=".7"/><stop offset="1" stop-color="#0b3148"/></linearGradient>
+            <pattern id="water-pixels" width="84" height="50" patternUnits="userSpaceOnUse"><path d="M8 16h16m32 24h8" stroke="#85c9c8" stroke-opacity=".12" stroke-width="3"/></pattern>
+          </defs>
+          <rect id="foil-water" opacity="0" x="-500" y="790" width="2000" height="60" fill="url(#water-depth)"/>
+          <g id="foil-labels">
+            <path class="foil-guide" d="M330 170L280 150H80 M505 110L580 80H690 M490 400H735L780 370H920 M660 540H760L800 520H950 M400 690H240L200 710H70 M795 690H930"/>
+            <text x="80" y="138"><tspan class="part-number">01</tspan> Board</text>
+            <text x="690" y="68"><tspan class="part-number">02</tspan> Battery</text>
+            <text x="780" y="358"><tspan class="part-number">03</tspan> Mast</text>
+            <text x="800" y="508"><tspan class="part-number">04</tspan> Motor</text>
+            <text x="70" y="745"><tspan class="part-number">05</tspan> Front wing</text>
+            <text x="760" y="735"><tspan class="part-number">06</tspan> Stabilizer</text>
+            <path class="foil-guide" d="M495 180V265 M490 325V500 M500 550V680"/>
+          </g>
+          <!-- Parts share their assembled coordinates; only the exploded offsets move. -->
+          <g data-explode="0,50">
+            <path fill="#172b35" stroke="#82b9b7" stroke-width="3" d="M480 294h24v218h-24z"/>
+            <path fill="#35545d" d="M480 294h8v218h-8z"/>
+            <path fill="#10232e" d="M504 294l12-8v218l-12 8z"/>
+            <path fill="#adcac3" d="M466 292h55v12h-55z"/>
+          </g>
+          <g data-explode="150,45">
+            <path fill="#142c38" stroke="#77aaa8" stroke-width="3" d="M460 502h135v8h18v30h-18v8H460v-8h-12v-30h12z"/>
+            <path fill="#47636a" d="M460 502h125v10H460z"/>
+            <path fill="#aac9c2" d="M590 506h7v38h-7z"/>
+            <path fill="#071820" d="M610 503h8v45h-8z"/>
+            <path fill="#e6c48a" d="M620 494h8v18h-8zM620 538h8v18h-8z"/>
+          </g>
+          <g data-explode="170,135">
+            <path fill="#294a55" stroke="#a5c9be" stroke-width="3" d="M494 543l189-18 74 15v10l-74 10-189-3z"/>
+            <path fill="#112c37" stroke="#6d999b" stroke-width="3" d="M642 539l26-53 26-7 5 57 63 48-26 9-71-40z"/>
+            <path fill="#6a9396" d="M669 490l17-6 3 45-13 2z"/>
+          </g>
+          <g data-explode="-80,135">
+            <path fill="#41636a" stroke="#a1c5ba" stroke-width="3" d="M492 540l-116-75-30 2 4 18 103 70-144 59-6 18 29 1 170-64 54-8-4-13z"/>
+            <path fill="#16333f" d="M350 485l103 70-144 59-6 18 29 1 170-64 54-8v-8l-61 3-174 65 1-5 147-61-112-76z"/>
+            <path fill="#c7d5bb" d="M477 533h36v18h-36z"/>
+          </g>
+          <g data-explode="-35,-80">
+            <path fill="#183d48" stroke="#b0d4c5" stroke-width="3" d="M288 278l52-25 335-20 49 10 21 19-12 19-42 19-341 22-49-15-13-16z"/>
+            <path fill="#79b8b0" d="M288 278l52-25 335-20 49 10 21 19-48 21-348 22-48-14z"/>
+            <path fill="#a7d5c3" d="M315 274l33-13 323-20 29 6-31 9-321 21z"/>
+            <path fill="#254f59" d="M369 279l45-15 228-14 41 10-33 14-237 16z"/>
+            <path fill="#346773" d="M394 278l24-8 221-14 22 5-19 8-225 15z"/>
+            <path fill="#d8c491" d="M696 246l13 4-22 28-13 1z"/>
+            <path fill="#0a2530" d="M443 268l91-6 14 4-14 9-92 5-9-5z"/>
+          </g>
+          <g id="foil-battery" data-explode="-40,-150">
+            <path fill="#17323c" stroke="#a7c9b9" stroke-width="3" d="M446 251l75-5 19 10v17l-76 7-18-12z"/>
+            <path fill="#607f7d" d="M446 251l75-5 19 10-76 7z"/>
+            <path fill="#bfd2b4" d="M476 250l23-2v-6l-23 2z"/>
+            <path fill="#f1d69c" d="M483 254h14v4h-14z"/>
+          </g>
+          <g id="foil-surface" opacity="0" transform="translate(0 790)">
+            <path fill="#a5dcd4" d="M-500 0H80v-5h80v5h120v5h120V0h90v-5h80v5h130v5h100V0h120v-5h80v5h500v5H-500z"/>
+            <path fill="url(#water-pixels)" d="M-500 12h2000v800H-500z"/>
+          </g>
+          <g id="foil-riding-labels" opacity="0">
+            <path class="foil-guide" d="M743 285h32v-25h150 M530 575h190v40h205"/>
+            <text x="770" y="236">Above / Board</text>
+            <text x="720" y="650">Below / Foil</text>
+            <path fill="none" stroke="#bad7b5" stroke-width="3" d="M370 577v-42m-9 10 9-10 9 10 M404 592v-42m-9 10 9-10 9 10"/>
+            <text x="300" y="632">Lift ↑</text>
+          </g>
+        </svg>
+        <div class="foil-caption"><p id="foil-phase">01 / Explore the parts · Scroll to assemble ↓</p><p>Electric hydrofoil / Schematic</p></div>
+        <div class="foil-progress" aria-hidden="true"></div>
+      </div>
+    </section>
+    <section class="profile-wrap foil-parts" aria-labelledby="parts-title">
+      <h2 id="parts-title">Inside the ride</h2>
+      <p>Explore the parts of an electric hydrofoil.</p>
+      <div class="foil-parts-grid">
+        <details><summary>01 / Board</summary><p>The platform I stand on. It floats at rest and rises clear of the water once the foil generates enough lift.</p></details>
+        <details><summary>02 / Battery</summary><p>The battery sits inside the board and supplies power to the electric motor.</p></details>
+        <details><summary>03 / Mast</summary><p>The mast connects the board to the underwater foil assembly.</p></details>
+        <details><summary>04 / Motor</summary><p>The electric motor drives a propeller to push the board forward.</p></details>
+        <details><summary>05 / Front wing</summary><p>As water flows over the front wing, it generates lift that supports the board above the surface.</p></details>
+        <details><summary>06 / Stabilizer</summary><p>The smaller rear wing helps balance the foil and control its pitch.</p></details>
+      </div>
+    </section>
+    <div class="profile-wrap lake-layout foil-ride">
       <img class="profile-photo" src="../../assets/art/extracurriculars/efoiling.webp" width="1800" height="1200" alt="Colin riding an electric hydrofoil above Lake Michigan at sunset." fetchpriority="high">
       <section class="profile-story">
         <h2>On the water</h2>
