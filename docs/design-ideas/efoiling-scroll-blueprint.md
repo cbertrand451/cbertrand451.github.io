@@ -39,3 +39,9 @@ Updated shared board/mast clipping boundaries to follow the new underside, adjus
 Flattened the deck to a horizontal long axis following user feedback that v04 pointed down too steeply. Built-in image edit retained vertical mast and underwater hardware positions; a second edit cleaned the transparent cutout. Updated board/mast region boundaries at the level underside and moved the board leader attachment to its new left edge. Both exploded pieces and final target share `efoil-assembled-v05.png`.
 
 Visually reviewed both states after compositing to confirm clean transparency and level deck. Desktop/mobile scroll, reversal, descriptions, no overflow/JS errors and reduced-motion checks passed.
+
+## Mirrored product reference (v06)
+
+Rebuilt the artwork from the user's latest Waydoo product reference, mirrored horizontally. Generated using the built-in image tool with the attached reference: chunky pixel-art gray deck, dark grip/battery hatch, side-rail carry handle, shallow three-quarter view, tail left/nose right, mast near left rear third, guarded propeller left, larger swept front wing right and rear stabilizer left, transparent cutout without labels or branding. Artwork: `efoil-assembled-v06.png`.
+
+Remapped the shared moving image regions and blueprint attachment points to the new geometry. Shifted the exploded front wing right and its label to the lower right, keeping it separate from the mast and rear stabilizer. Final riding labels follow the new silhouette. Desktop/mobile screenshots reviewed and animation/reversal, no overflow/errors, part descriptions and reduced-motion checks passed.
