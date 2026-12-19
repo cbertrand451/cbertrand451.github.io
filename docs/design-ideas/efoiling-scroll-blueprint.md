@@ -15,3 +15,11 @@ Replaced the flat SVG component shapes with six shaded, stepped pixel sprites fr
 Artwork: `assets/art/extracurriculars/efoil-parts-v02.png`. Generated using the built-in image tool: transparent 3×2 sprite sheet, board/battery/mast on the first row and motor/front wing/rear stabilizer on the second; consistent three-quarter perspective, silver-gray deck with textured grip, dark foil components, rounded motor nose right and guarded propeller left, broad main wing and smaller parallel rear wing, chunky 16-bit stepped edges and grouped pixel shading, no labels or logos.
 
 Rechecked desktop/mobile assembly and reversal, expandable descriptions, overflow, JavaScript errors and reduced-motion behavior. Visually reviewed exploded and assembled screenshots.
+
+## Shared assembled target (v03)
+
+User requested clean joins, especially at the mast, and a final image the parts can morph into. Generated `efoil-assembled-v03.png` from the v02 sprite sheet: one connected pixel eFoil, flush mast mounting under the gray deck, mast connected to the motor, guarded propeller left, large front wing right and smaller stabilizer left, battery inside the board, consistent perspective, transparent background and no text/water.
+
+Moving board, mast, motor and wing regions now reference this same complete artwork, with SVG clip paths in a shared coordinate system. Scroll translations converge on those identical source positions. A smooth dissolve at 68–82% scroll replaces the moving regions with the uncut assembled image, eliminating join seams. The separate battery fades into the deck. Reduced motion and no-JavaScript fallback use the complete target. The dissolve reverses on upward scroll.
+
+Verified intermediate dissolve states, complementary opacity, final full-image state and reversal using instant scripted scroll positioning. Existing desktop/mobile, descriptions, overflow, errors and reduced-motion checks passed. Build and diff checks passed; exploded, intermediate and assembled screenshots reviewed.

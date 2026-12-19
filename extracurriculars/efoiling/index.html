@@ -7,9 +7,9 @@
   <title>eFoiling · Colin Bertrand</title>
   <link rel="stylesheet" href="../../assets/pixel-feed.css?v=6">
   <link rel="stylesheet" href="../../assets/activity-profile.css?v=1">
-  <link rel="stylesheet" href="../../assets/efoiling.css?v=2">
-  <script src="../../assets/efoiling.js?v=2" defer></script>
-  <noscript><style>.foil-scroll{height:auto}.foil-stage{position:relative}#foil-labels,#foil-battery,.foil-caption{display:none}</style></noscript>
+  <link rel="stylesheet" href="../../assets/efoiling.css?v=3">
+  <script src="../../assets/efoiling.js?v=3" defer></script>
+  <noscript><style>.foil-scroll{height:auto}.foil-stage{position:relative}#foil-labels,#foil-moving-parts,.foil-caption{display:none}#foil-assembled{opacity:1}</style></noscript>
   <script src="../../assets/pixel-transition.js?v=20261214-1"></script>
 </head>
 <body class="activity-profile profile-lake">
@@ -36,46 +36,54 @@
           </defs>
           <rect id="foil-water" opacity="0" x="-500" y="790" width="2000" height="60" fill="url(#water-depth)"/>
           <g id="foil-labels">
-            <path class="foil-guide" d="M330 170H280V150H80 M480 105H580V80H690 M510 410H735V370H920 M660 590H760V520H950 M500 710H240V730H70 M260 650H100V610H70"/>
+            <path class="foil-guide" d="M330 170H280V150H80 M480 105H580V80H690 M510 410H735V370H920 M700 490H760V460H950 M500 710H240V730H70 M260 650H100V540H70"/>
             <text x="80" y="138"><tspan class="part-number">01</tspan> Board</text>
             <text x="690" y="68"><tspan class="part-number">02</tspan> Battery</text>
             <text x="780" y="358"><tspan class="part-number">03</tspan> Mast</text>
-            <text x="800" y="508"><tspan class="part-number">04</tspan> Motor</text>
+            <text x="800" y="448"><tspan class="part-number">04</tspan> Motor</text>
             <text x="70" y="745"><tspan class="part-number">05</tspan> Front wing</text>
-            <text x="70" y="600"><tspan class="part-number">06</tspan> Stabilizer</text>
+            <text x="70" y="525"><tspan class="part-number">06</tspan> Stabilizer</text>
             <path class="foil-guide" d="M495 160V230 M510 330V500 M630 610V680"/>
           </g>
-          <!-- Pixel sprites share one transparent sheet; their viewports keep each part independent. -->
+          <!-- Every moving part is a region of the same assembled target image. -->
+<g id="foil-moving-parts">
           <g id="foil-mast" data-explode="0,50">
-            <svg x="490" y="290" width="40" height="260" viewBox="1175 35 195 455" preserveAspectRatio="none" overflow="hidden">
-              <image class="foil-sprite" href="../../assets/art/extracurriculars/efoil-parts-v02.png" width="1536" height="1024"/>
+            <svg x="160" y="160" width="740" height="500" viewBox="0 0 1536 1024" preserveAspectRatio="none" overflow="hidden">
+              <defs><clipPath id="clip-mast" clipPathUnits="userSpaceOnUse"><path d="M552 355L675 325L660 350V690L640 710H565V370Z"/></clipPath></defs>
+              <image class="foil-sprite" href="../../assets/art/extracurriculars/efoil-assembled-v03.png" width="1536" height="1024" clip-path="url(#clip-mast)"/>
             </svg>
           </g>
-          <g id="foil-motor" data-explode="150,-15">
-            <svg x="440" y="520" width="180" height="85" viewBox="44 670 440 220" preserveAspectRatio="none" overflow="hidden">
-              <image class="foil-sprite" href="../../assets/art/extracurriculars/efoil-parts-v02.png" width="1536" height="1024"/>
+          <g id="foil-motor" data-explode="210,-100">
+            <svg x="160" y="160" width="740" height="500" viewBox="0 0 1536 1024" preserveAspectRatio="none" overflow="hidden">
+              <defs><clipPath id="clip-motor" clipPathUnits="userSpaceOnUse"><path d="M430 640H550V700H650V690H800L850 720V780H870V795H600V850H430Z"/></clipPath></defs>
+              <image class="foil-sprite" href="../../assets/art/extracurriculars/efoil-assembled-v03.png" width="1536" height="1024" clip-path="url(#clip-motor)"/>
             </svg>
           </g>
-          <g id="foil-stabilizer" data-explode="-150,95">
-            <svg x="350" y="530" width="300" height="110" viewBox="1048 660 460 245" preserveAspectRatio="none" overflow="hidden">
-              <image class="foil-sprite" href="../../assets/art/extracurriculars/efoil-parts-v02.png" width="1536" height="1024"/>
+          <g id="foil-stabilizer" data-explode="-120,95">
+            <svg x="160" y="160" width="740" height="500" viewBox="0 0 1536 1024" preserveAspectRatio="none" overflow="hidden">
+              <defs><clipPath id="clip-stabilizer" clipPathUnits="userSpaceOnUse"><path d="M0 600H430V1024H0Z"/></clipPath></defs>
+              <image class="foil-sprite" href="../../assets/art/extracurriculars/efoil-assembled-v03.png" width="1536" height="1024" clip-path="url(#clip-stabilizer)"/>
             </svg>
           </g>
-          <g id="foil-front-wing" data-explode="-100,100">
-            <svg x="520" y="510" width="240" height="180" viewBox="545 600 465 365" preserveAspectRatio="none" overflow="hidden">
-              <image class="foil-sprite" href="../../assets/art/extracurriculars/efoil-parts-v02.png" width="1536" height="1024"/>
+          <g id="foil-front-wing" data-explode="-100,70">
+            <svg x="160" y="160" width="740" height="500" viewBox="0 0 1536 1024" preserveAspectRatio="none" overflow="hidden">
+              <defs><clipPath id="clip-front-wing" clipPathUnits="userSpaceOnUse"><path d="M870 550H1536V1024H700V860H870Z"/></clipPath></defs>
+              <image class="foil-sprite" href="../../assets/art/extracurriculars/efoil-assembled-v03.png" width="1536" height="1024" clip-path="url(#clip-front-wing)"/>
             </svg>
           </g>
           <g id="foil-board" data-explode="-35,-80">
-            <svg x="300" y="180" width="460" height="160" viewBox="25 165 505 250" preserveAspectRatio="none" overflow="hidden">
-              <image class="foil-sprite" href="../../assets/art/extracurriculars/efoil-parts-v02.png" width="1536" height="1024"/>
+            <svg x="160" y="160" width="740" height="500" viewBox="0 0 1536 1024" preserveAspectRatio="none" overflow="hidden">
+              <defs><clipPath id="clip-board" clipPathUnits="userSpaceOnUse"><path d="M0 0H1536V310H700L540 370H0Z"/></clipPath></defs>
+              <image class="foil-sprite" href="../../assets/art/extracurriculars/efoil-assembled-v03.png" width="1536" height="1024" clip-path="url(#clip-board)"/>
             </svg>
           </g>
           <g id="foil-battery" data-explode="-40,-150">
-            <svg x="455" y="225" width="95" height="60" viewBox="615 180 380 240" preserveAspectRatio="none" overflow="hidden">
+            <svg x="425" y="235" width="95" height="60" viewBox="615 180 380 240" preserveAspectRatio="none" overflow="hidden">
               <image class="foil-sprite" href="../../assets/art/extracurriculars/efoil-parts-v02.png" width="1536" height="1024"/>
             </svg>
           </g>
+          </g>
+          <image id="foil-assembled" class="foil-sprite" href="../../assets/art/extracurriculars/efoil-assembled-v03.png" x="160" y="160" width="740" height="500" preserveAspectRatio="none" opacity="0"/>
           <g id="foil-surface" opacity="0" transform="translate(0 790)">
             <path fill="#a5dcd4" d="M-500 0H80v-5h80v5h120v5h120V0h90v-5h80v5h130v5h100V0h120v-5h80v5h500v5H-500z"/>
             <path fill="url(#water-pixels)" d="M-500 12h2000v800H-500z"/>

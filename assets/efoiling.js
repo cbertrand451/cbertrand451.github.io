@@ -22,6 +22,12 @@
       const [x, y] = part.dataset.explode.split(',').map(Number);
       part.setAttribute('transform', `translate(${Math.round(x * (1 - assembled))} ${Math.round(y * (1 - assembled))})`);
     });
+    // Identical source pixels at the shared target coordinates keep the final
+    // dissolve aligned; the single complete image removes all clipping seams.
+    const mergeRaw = clamp((progress - .68) / .14);
+    const merge = mergeRaw * mergeRaw * (3 - 2 * mergeRaw);
+    document.getElementById('foil-moving-parts').setAttribute('opacity', 1 - merge);
+    document.getElementById('foil-assembled').setAttribute('opacity', merge);
     const waterProgress = clamp((progress - .22) / .62);
     const waterY = Math.round(790 - 405 * waterProgress);
     water.setAttribute('y', waterY);
