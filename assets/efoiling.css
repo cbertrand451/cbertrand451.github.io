@@ -8,6 +8,7 @@
 .foil-heading p { margin: 0; color: #9fddd9; }
 .foil-diagram { display: block; position: absolute; width: min(100%, 1100px); height: calc(100% - 120px); left: 50%; top: 100px; transform: translateX(-50%); overflow: visible; }
 .foil-diagram text { font-family: 'Portfolio Pixel', 'Pixelify Sans', monospace; font-size: 23px; fill: #c7e6df; }
+.foil-sprite { image-rendering: pixelated; }
 .foil-diagram .part-number { fill: #e8c88e; }
 .foil-guide { fill: none; stroke: #83b6b5; stroke-width: 2; stroke-dasharray: 5 8; }
 .foil-caption { position: absolute; bottom: 22px; left: 22px; right: 22px; display: flex; justify-content: space-between; gap: 16px; color: #a7cecc; font-size: .85rem; }
