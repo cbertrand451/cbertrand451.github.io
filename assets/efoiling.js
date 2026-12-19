@@ -8,8 +8,6 @@
   const labels = document.getElementById('foil-labels');
   const water = document.getElementById('foil-water');
   const surface = document.getElementById('foil-surface');
-  const riding = document.getElementById('foil-riding-labels');
-  const caption = document.getElementById('foil-phase');
   const leaders = [...document.querySelectorAll('[data-leader]')].map(leader => ({
     group: leader,
     path: leader.querySelector('path'),
@@ -47,11 +45,9 @@
     surface.setAttribute('transform', `translate(0 ${waterY})`);
     surface.setAttribute('opacity', waterProgress > 0 ? 1 : 0);
     labels.setAttribute('opacity', 1 - clamp((progress - .16) / .34));
-    riding.setAttribute('opacity', clamp((progress - .76) / .18));
     stage.style.setProperty('--progress', `${progress * 100}%`);
     stage.style.setProperty('--grid-opacity', .6 * (1 - waterProgress));
     stage.dataset.phase = progress < .22 ? 'exploded' : progress < .8 ? 'assembling' : 'riding';
-    caption.textContent = reduced.matches ? 'Assembled · Above & below the water' : progress < .22 ? '01 / Explore the parts · Scroll to assemble ↓' : progress < .8 ? '02 / Coming together · Keep scrolling ↓' : '03 / Above & below the water';
   }
   function schedule() { if (!pending) { pending = true; requestAnimationFrame(render); } }
   addEventListener('scroll', schedule, { passive: true });
