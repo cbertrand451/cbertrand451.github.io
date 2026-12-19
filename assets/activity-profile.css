@@ -119,6 +119,17 @@
   background: linear-gradient(180deg, #120e1bd9 0%, #16101b65 27%, transparent 48%, #20130a25 69%, var(--profile-ground) 100%);
 }
 
+.profile-bears .drumline-field { background: #15251e; }
+.profile-bears .drumline-field img { image-rendering: pixelated; }
+.profile-bears .drumline-field::after {
+  background: linear-gradient(180deg, #081323d9 0%, #08132365 22%, transparent 47%, #11182526 71%, var(--profile-ground) 100%);
+}
+.profile-bears .drumline-story {
+  background: #111825;
+  border-top: 3px solid var(--profile-accent);
+}
+.profile-bears .drumline-story .profile-lead { margin-bottom: 1.2rem; }
+
 .profile-design .profile-intro { border-bottom: 1px solid var(--profile-rule); padding-bottom: 24px; }
 .design-gallery ul {
   display: grid;

@@ -1,0 +1,9 @@
+# Chicago Bears Drumline profile
+
+Uses the shared Illini Drumline / Hoops Band stadium hero layout, with Bears navy and orange. No event trail or archive is included. Summary supplied by the user: joined May 2026 after college graduation, plays tenors, performs at a majority of home games plus some Bears fan and Chicagoland events.
+
+`assets/art/extracurriculars/bears-soldier-field-v01.webp` is original generated pixel artwork based on the user's two attached Soldier Field aerial references. Generated with the built-in image tool and exported as WebP.
+
+Generation prompt: Create a new wide landscape pixel-art illustration for a personal portfolio webpage hero. Use the two attached photos only as reference for Soldier Field layout and Chicago Bears field markings. Create an original illustration, not a photo edit. High overhead aerial view of Soldier Field, field horizontal across the canvas, end zones on left and right, surrounding navy/gray seating bowl visible around all four edges. Grass with alternating green stripes, crisp white football yard lines and hash marks, navy endzones with orange CHICAGO on left and BEARS on right, orange outlined Bears C at midfield. No people, no extra text, no watermark. Authentic carefully drawn retro 16-bit pixel art with visible square pixels, stepped edges, limited muted palette, navy and orange accents. Field fills most of image. Match a pixel-art portfolio stadium background, broad readable shapes and understated shadows, not photorealistic, no UI, no title overlay. Landscape 2:1 composition.
+
+Verification: public export and diff checks passed. Headless Chromium checked desktop (1440px) and mobile (390px), image loading, no horizontal overflow, no JavaScript errors, no archive, and the feed return link. Both full-page screenshots were visually reviewed.
