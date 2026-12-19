@@ -120,7 +120,7 @@
 }
 
 .profile-bears .drumline-field { background: #15251e; }
-.profile-bears .drumline-field img { image-rendering: pixelated; }
+.profile-bears .drumline-field img { image-rendering: auto; object-position: center 60%; }
 .profile-bears .drumline-field::after {
   background: linear-gradient(180deg, #081323d9 0%, #08132365 22%, transparent 47%, #11182526 71%, var(--profile-ground) 100%);
 }
