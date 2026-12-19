@@ -23,3 +23,7 @@ User requested clean joins, especially at the mast, and a final image the parts 
 Moving board, mast, motor and wing regions now reference this same complete artwork, with SVG clip paths in a shared coordinate system. Scroll translations converge on those identical source positions. A smooth dissolve at 68–82% scroll replaces the moving regions with the uncut assembled image, eliminating join seams. The separate battery fades into the deck. Reduced motion and no-JavaScript fallback use the complete target. The dissolve reverses on upward scroll.
 
 Verified intermediate dissolve states, complementary opacity, final full-image state and reversal using instant scripted scroll positioning. Existing desktop/mobile, descriptions, overflow, errors and reduced-motion checks passed. Build and diff checks passed; exploded, intermediate and assembled screenshots reviewed.
+
+## Blueprint leader alignment
+
+Rerouted all six leaders through open space to explicit attachment points on the current artwork. Moved the mast label to the left to avoid the motor, removed obsolete assembly guides, and placed labels/leaders after the artwork in SVG paint order. Small endpoint markers identify the exact part. Leader endpoints track each part's scroll translation until the blueprint fades; label text has a dark outline for contrast. Desktop/mobile screenshots reviewed, all six attachment coordinates verified at initial/intermediate/reversed scroll positions, existing interaction checks and build passed.

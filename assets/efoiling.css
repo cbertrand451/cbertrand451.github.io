@@ -38,3 +38,8 @@
  .foil-scroll { height: auto; }
  .foil-stage { position: relative; }
 }
+
+#foil-labels { pointer-events: none; }
+#foil-labels .foil-guide { filter: drop-shadow(0 1px 1px #071820); }
+#foil-labels text { paint-order: stroke; stroke: #071820; stroke-width: 5px; stroke-linejoin: round; }
+.foil-anchor { fill: #e8c88e; stroke: #071820; stroke-width: 1px; }

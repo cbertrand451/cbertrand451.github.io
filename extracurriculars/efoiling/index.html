@@ -7,8 +7,8 @@
   <title>eFoiling · Colin Bertrand</title>
   <link rel="stylesheet" href="../../assets/pixel-feed.css?v=6">
   <link rel="stylesheet" href="../../assets/activity-profile.css?v=1">
-  <link rel="stylesheet" href="../../assets/efoiling.css?v=3">
-  <script src="../../assets/efoiling.js?v=3" defer></script>
+  <link rel="stylesheet" href="../../assets/efoiling.css?v=4">
+  <script src="../../assets/efoiling.js?v=4" defer></script>
   <noscript><style>.foil-scroll{height:auto}.foil-stage{position:relative}#foil-labels,#foil-moving-parts,.foil-caption{display:none}#foil-assembled{opacity:1}</style></noscript>
   <script src="../../assets/pixel-transition.js?v=20261214-1"></script>
 </head>
@@ -35,16 +35,6 @@
             <pattern id="water-pixels" width="84" height="50" patternUnits="userSpaceOnUse"><path d="M8 16h16m32 24h8" stroke="#85c9c8" stroke-opacity=".12" stroke-width="3"/></pattern>
           </defs>
           <rect id="foil-water" opacity="0" x="-500" y="790" width="2000" height="60" fill="url(#water-depth)"/>
-          <g id="foil-labels">
-            <path class="foil-guide" d="M330 170H280V150H80 M480 105H580V80H690 M510 410H735V370H920 M700 490H760V460H950 M500 710H240V730H70 M260 650H100V540H70"/>
-            <text x="80" y="138"><tspan class="part-number">01</tspan> Board</text>
-            <text x="690" y="68"><tspan class="part-number">02</tspan> Battery</text>
-            <text x="780" y="358"><tspan class="part-number">03</tspan> Mast</text>
-            <text x="800" y="448"><tspan class="part-number">04</tspan> Motor</text>
-            <text x="70" y="745"><tspan class="part-number">05</tspan> Front wing</text>
-            <text x="70" y="525"><tspan class="part-number">06</tspan> Stabilizer</text>
-            <path class="foil-guide" d="M495 160V230 M510 330V500 M630 610V680"/>
-          </g>
           <!-- Every moving part is a region of the same assembled target image. -->
 <g id="foil-moving-parts">
           <g id="foil-mast" data-explode="0,50">
@@ -87,6 +77,20 @@
           <g id="foil-surface" opacity="0" transform="translate(0 790)">
             <path fill="#a5dcd4" d="M-500 0H80v-5h80v5h120v5h120V0h90v-5h80v5h130v5h100V0h120v-5h80v5h500v5H-500z"/>
             <path fill="url(#water-pixels)" d="M-500 12h2000v800H-500z"/>
+          </g>
+          <g id="foil-labels">
+            <g data-leader="board" data-end="319,287" data-start="80,150" data-via="250"><path class="foil-guide"/><rect class="foil-anchor" width="5" height="5"/></g>
+            <g data-leader="battery" data-end="510,244" data-start="690,80" data-via="540"><path class="foil-guide"/><rect class="foil-anchor" width="5" height="5"/></g>
+            <g data-leader="mast" data-end="432,404" data-start="80,370" data-via="360"><path class="foil-guide"/><rect class="foil-anchor" width="5" height="5"/></g>
+            <g data-leader="motor" data-end="568,525" data-start="780,370" data-via="840"><path class="foil-guide"/><rect class="foil-anchor" width="5" height="5"/></g>
+            <g data-leader="front-wing" data-end="545,624" data-start="70,730" data-via="380"><path class="foil-guide"/><rect class="foil-anchor" width="5" height="5"/></g>
+            <g data-leader="stabilizer" data-end="276,565" data-start="70,540" data-via="110"><path class="foil-guide"/><rect class="foil-anchor" width="5" height="5"/></g>
+            <text x="80" y="138"><tspan class="part-number">01</tspan> Board</text>
+            <text x="690" y="68"><tspan class="part-number">02</tspan> Battery</text>
+            <text x="80" y="358"><tspan class="part-number">03</tspan> Mast</text>
+            <text x="780" y="358"><tspan class="part-number">04</tspan> Motor</text>
+            <text x="70" y="765"><tspan class="part-number">05</tspan> Front wing</text>
+            <text x="70" y="525"><tspan class="part-number">06</tspan> Stabilizer</text>
           </g>
           <g id="foil-riding-labels" opacity="0">
             <path class="foil-guide" d="M743 285h32v-25h150 M660 620h60v30h205"/>
