@@ -33,3 +33,9 @@ Rerouted all six leaders through open space to explicit attachment points on the
 User requested the deck point down-right rather than up-right. Edited the shared assembled target with the built-in image tool, turning only the gray deck's long axis clockwise: squared tail upper-left, rounded nose lower-right, with the mast remaining vertical and the underwater assembly retained. New artwork: `efoil-assembled-v04.png`.
 
 Updated shared board/mast clipping boundaries to follow the new underside, adjusted the board's blueprint anchor and raised the exploded battery to keep it separate from the deck. Both moving regions and final dissolve use the same revised image. Desktop/mobile animation, reverse scroll, reduced motion, expandable descriptions, overflow, console and build checks passed. Exploded and assembled screenshots visually reviewed.
+
+## Level deck (v05)
+
+Flattened the deck to a horizontal long axis following user feedback that v04 pointed down too steeply. Built-in image edit retained vertical mast and underwater hardware positions; a second edit cleaned the transparent cutout. Updated board/mast region boundaries at the level underside and moved the board leader attachment to its new left edge. Both exploded pieces and final target share `efoil-assembled-v05.png`.
+
+Visually reviewed both states after compositing to confirm clean transparency and level deck. Desktop/mobile scroll, reversal, descriptions, no overflow/JS errors and reduced-motion checks passed.
