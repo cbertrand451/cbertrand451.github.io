@@ -27,3 +27,9 @@ Verified intermediate dissolve states, complementary opacity, final full-image s
 ## Blueprint leader alignment
 
 Rerouted all six leaders through open space to explicit attachment points on the current artwork. Moved the mast label to the left to avoid the motor, removed obsolete assembly guides, and placed labels/leaders after the artwork in SVG paint order. Small endpoint markers identify the exact part. Leader endpoints track each part's scroll translation until the blueprint fades; label text has a dark outline for contrast. Desktop/mobile screenshots reviewed, all six attachment coordinates verified at initial/intermediate/reversed scroll positions, existing interaction checks and build passed.
+
+## Deck direction correction (v04)
+
+User requested the deck point down-right rather than up-right. Edited the shared assembled target with the built-in image tool, turning only the gray deck's long axis clockwise: squared tail upper-left, rounded nose lower-right, with the mast remaining vertical and the underwater assembly retained. New artwork: `efoil-assembled-v04.png`.
+
+Updated shared board/mast clipping boundaries to follow the new underside, adjusted the board's blueprint anchor and raised the exploded battery to keep it separate from the deck. Both moving regions and final dissolve use the same revised image. Desktop/mobile animation, reverse scroll, reduced motion, expandable descriptions, overflow, console and build checks passed. Exploded and assembled screenshots visually reviewed.
