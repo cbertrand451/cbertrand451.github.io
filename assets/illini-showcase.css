@@ -1,0 +1,167 @@
+.illini-showcase {
+  background: #091322;
+  color: #f8efe0;
+  --orange: #ffc078;
+  --line: #3d526e;
+  --muted: #bdc8d6;
+}
+.arena { max-width: 1440px; margin: auto; padding: 0 clamp(14px, 4vw, 54px); }
+.arena-nav, .arena-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+}
+.arena a { color: var(--orange); }
+.arena-nav a, .arena-footer a, .source-notes a { text-decoration: underline; text-underline-offset: .22em; }
+.arena-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: space-between;
+  aspect-ratio: 1.75;
+  min-height: 470px;
+  border: 5px solid #476589;
+  box-shadow: 0 0 0 4px #182a43, 8px 8px #050a12;
+  background: #101f34;
+}
+.arena-art {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  image-rendering: pixelated;
+}
+.arena-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #071021f5, #07102170 42%, transparent 74%);
+}
+.arena-title { padding: clamp(20px, 5vw, 70px); }
+.arena-title p { color: var(--orange); margin: 0 0 12px; font-size: clamp(15px, 2vw, 22px); }
+.arena h1 { font-size: clamp(41px, 7vw, 104px); font-weight: 650; line-height: .94; margin: 0 0 25px; text-shadow: 4px 4px #061024; }
+.arena .arena-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 10px 16px;
+  background: #ffb96f;
+  color: #11233b;
+  box-shadow: 4px 4px #0b1421;
+  font-size: 18px;
+}
+.arena-cta:hover { background: #ffce94; }
+.arena-stations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: min(94%, 720px);
+  margin: 0 auto 22px;
+  padding: 7px;
+  background: #12223a;
+  border: 2px solid #7892b1;
+  box-shadow: 4px 4px #071021;
+}
+.arena-stations a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  min-height: 44px;
+  background: #203651;
+  font-size: clamp(14px, 2vw, 20px);
+}
+.arena-stations a:hover { background: #344e6b; }
+.arena-section {
+  margin: clamp(40px, 7vw, 88px) auto 0;
+  max-width: 1100px;
+  scroll-margin-top: 20px;
+}
+.section-lead { border-top: 2px solid var(--line); padding: 18px 0; }
+.section-lead h2 { margin: 0 0 10px; font-size: clamp(30px, 4.7vw, 56px); font-weight: 600; line-height: 1.05; }
+.section-lead p, .arena-note, .source-notes { font-size: 18px; line-height: 1.45; }
+.section-lead p, .arena-note { margin: 0; color: var(--muted); max-width: 65ch; }
+.season-board, .recruit-board {
+  background: #142239;
+  border: 3px solid #466386;
+  padding: clamp(14px, 3vw, 28px);
+  box-shadow: 6px 6px #050b13;
+}
+.board-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 16px; }
+.board-top label, .scouting-picks label { display: grid; gap: 6px; }
+.arena select {
+  font: inherit;
+  min-height: 44px;
+  max-width: 100%;
+  border: 2px solid #7495b6;
+  padding: 6px 8px;
+  color: #fff5e7;
+  background: #203650;
+}
+.arena select:focus-visible, .arena summary:focus-visible { outline: 2px solid var(--orange); outline-offset: 4px; }
+.season-record { display: grid; text-align: right; color: var(--orange); }
+.season-record strong { font-size: clamp(35px, 5.5vw, 66px); line-height: 1; }
+.arena-table { width: 100%; border-collapse: collapse; font-size: clamp(16px, 3vw, 22px); margin-bottom: 14px; }
+.arena-table th, .arena-table td { padding: 10px 6px; border-bottom: 1px solid #4b6380; text-align: right; }
+.arena-table th:first-child { text-align: left; }
+.arena-table th { font-weight: 500; }
+.arena-table td:nth-child(2) { color: var(--orange); }
+.scouting-book {
+  background: #efdfbc;
+  color: #18283b;
+  border: 7px solid #8f512d;
+  padding: clamp(12px, 3vw, 28px);
+  box-shadow: 6px 6px #050b13;
+}
+.scouting-season { margin: 0 0 14px; }
+.scouting-season a { color: #573112; text-decoration: underline; }
+.scouting-picks, .matchup-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.scouting-picks select { width: 100%; }
+.matchup-line h3 { text-align: center; margin: 17px 0 4px; font-size: 18px; }
+.matchup-bars span {
+  padding: 5px 7px;
+  color: white;
+  background: linear-gradient(to left, #975027 var(--fill), #273848 var(--fill));
+  text-align: right;
+}
+.matchup-bars span + span { background: linear-gradient(to right, #356581 var(--fill), #273848 var(--fill)); text-align: left; }
+.recruit-layout, .film-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.recruit-board h3 { margin: 0 0 8px; font-size: 25px; }
+.recruit-board ol { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.recruit-board li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: linear-gradient(to right, #7c4930 var(--fill), #203551 var(--fill));
+}
+.arena figure { margin: 0; }
+.arena figure a { display: block; }
+.arena figure img { display: block; width: 100%; height: auto; border: 3px solid #466386; }
+.arena figcaption { color: var(--muted); margin-top: 7px; }
+.source-notes {
+  margin-top: 26px;
+  padding: 14px 18px;
+  background: #152239;
+  border: 2px solid #466386;
+}
+.source-notes summary { cursor: pointer; color: var(--orange); padding: 6px 0; }
+.source-notes li + li { margin-top: 8px; }
+.arena-footer { max-width: 1100px; margin: 34px auto 0; border-top: 2px solid var(--line); }
+@media (max-width: 680px) {
+  .arena-hero { aspect-ratio: auto; min-height: 0; }
+  .arena-title { padding: 20px 13px; background: #101e34; }
+  .arena-art { position: static; grid-row: 2; aspect-ratio: 1.5; height: auto; }
+  .arena-hero::after { display: none; }
+  .arena-stations { margin: 0; width: 100%; gap: 4px; padding: 4px; }
+  .arena-stations a { padding: 5px 4px; justify-content: center; text-align: center; }
+  .arena-stations span { display: none; }
+  .recruit-layout, .film-gallery { grid-template-columns: 1fr; }
+}

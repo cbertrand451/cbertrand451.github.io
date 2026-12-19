@@ -3,56 +3,107 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the dashboard from a courtside scouting desk. Pick a spot on the floor to see what each view is for.">
+  <meta name="description" content="A courtside tour of the Illini Basketball Dashboard. Explore Illinois seasons, player careers, and recruiting geography.">
   <title>Illini Basketball Dashboard · Colin Bertrand</title>
   <link rel="stylesheet" href="../../assets/site.css?v=20261212-4">
-  <link rel="stylesheet" href="../../assets/project-showcases.css?v=1">
+  <link rel="stylesheet" href="../../assets/illini-showcase.css?v=1">
   <script src="../../assets/pixel-transition.js?v=20261214-1"></script>
-  <script src="../../assets/project-showcases.js?v=1" defer></script>
+  <script src="../../assets/illini-showcase-data.js?v=1" defer></script>
+  <script src="../../assets/illini-showcase.js?v=1" defer></script>
 </head>
-<body class="showcase-body courtside">
-  <main class="showcase" id="main">
-    <a class="showcase-back" href="../">← Back to projects</a>
-    <header class="showcase-heading">
-      <div>
-        <h1>Illini Basketball Dashboard</h1>
-        <p>Explore the dashboard from a courtside scouting desk. Pick a spot on the floor to see what each view is for.</p>
+<body class="illini-showcase">
+  <main class="arena" id="main">
+    <nav class="arena-nav" aria-label="Project links">
+      <a href="../">← All projects</a>
+      <a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard">Source code ↗</a>
+    </nav>
+    <header class="arena-hero">
+      <img class="arena-art" src="../../assets/art/illini-courtside-v01.webp" alt="" fetchpriority="high">
+      <div class="arena-title">
+        <p>Illinois men’s basketball</p>
+        <h1>Illini Basketball<br>Dashboard</h1>
+        <a class="arena-cta" href="https://illini-basketball.streamlit.app">Open the live dashboard ↗</a>
       </div>
-      <img class="showcase-card" src="../../assets/art/illini-basketball-card-v03.png" alt="" width="84" height="112">
+      <nav class="arena-stations" aria-label="Scout a part of the dashboard">
+        <a href="#season">Scoreboard <span>↘</span></a>
+        <a href="#players">Scouting desk <span>↘</span></a>
+        <a href="#recruiting">Recruiting wall <span>↘</span></a>
+      </nav>
     </header>
-    <div class="court-desk">
-      <div class="court" role="group" aria-label="Court views">
-        <span class="paint paint-left" aria-hidden="true"></span>
-        <span class="paint paint-right" aria-hidden="true"></span>
-        <button type="button" class="court-team" data-view="team" aria-controls="court-team" aria-pressed="true">Team stats</button>
-        <button type="button" class="court-players" data-view="players" aria-controls="court-players" aria-pressed="false">Player stats</button>
-        <button type="button" class="court-compare" data-view="compare" aria-controls="court-compare" aria-pressed="false">Compare</button>
+
+    <section class="arena-section" id="season" aria-labelledby="season-title">
+      <div class="section-lead">
+        <h2 id="season-title">Read the scoreboard</h2>
+        <p>The dashboard’s home page tracks program history and all-time leaders. The Team Overviews page zooms in on a season, adding opponent stats, roster makeup, awards, and milestones.</p>
       </div>
-      <section class="clipboard" aria-label="Scouting clipboard" aria-live="polite">
-        <article id="court-team">
-          <h2>Team stats</h2>
-          <p>Start with the team view to put individual performances in context. What does the overall Illinois stat line tell you about how the team scores and creates possessions?</p>
-          <p class="scout-prompt">Scouting prompt: Look at scoring alongside assists and turnovers.</p>
-        </article>
-        <article id="court-players">
-          <h2>Player stats</h2>
-          <p>Switch to the player view to see how individuals contribute. A scoring line tells one part of the story. Rebounds and assists help show other roles.</p>
-          <p class="scout-prompt">Scouting prompt: Find two players with different roles.</p>
-        </article>
-        <article id="court-compare">
-          <h2>Compare</h2>
-          <p>Bring two player stat lines together. Start with playing time, then look for differences in how each player contributes.</p>
-          <div class="comparison" aria-label="Illustrative comparison">
-            <span>Example role</span><span>What to check</span>
-            <span>Ball handler</span><span>Assists, turnovers</span>
-            <span>Frontcourt player</span><span>Rebounds, scoring</span>
-          </div>
-        </article>
-      </section>
-    </div>
-    <footer class="showcase-footer">
-      <a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard">Explore the repository ↗</a>
-    </footer>
+      <div class="season-board" data-interactive hidden>
+        <div class="board-top">
+          <label for="season-select">Season <select id="season-select"></select></label>
+          <div class="season-record"><span>Illinois record</span><strong id="season-record"></strong></div>
+        </div>
+        <table class="arena-table">
+          <caption class="sr-only">Illinois and opponent per-game averages</caption>
+          <thead><tr><th scope="col">Per game</th><th scope="col">Illinois</th><th scope="col">Opponents</th></tr></thead>
+          <tbody id="season-stats"></tbody>
+        </table>
+        <p class="arena-note" id="season-note" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="arena-section player-section" id="players" aria-labelledby="players-title">
+      <div class="section-lead">
+        <h2 id="players-title">Open the scouting desk</h2>
+        <p>Compare two stat lines from the same roster. The full Player Dashboards add career totals, season-by-season charts, and links back to team seasons.</p>
+      </div>
+      <div class="scouting-book" data-interactive hidden>
+        <p class="scouting-season">Roster for <strong id="roster-season"></strong> · <a href="#season">Change season ↑</a></p>
+        <div class="scouting-picks">
+          <label for="player-a">Player one <select id="player-a"></select></label>
+          <label for="player-b">Player two <select id="player-b"></select></label>
+        </div>
+        <div class="matchup" id="matchup" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="arena-section recruiting-section" id="recruiting" aria-labelledby="recruiting-title">
+      <div class="section-lead">
+        <h2 id="recruiting-title">Trace the recruiting pipeline</h2>
+        <p>Player hometowns become a geography dataset. The live view lets you filter by year and examine how Illinois’s recruiting footprint changes across states and countries.</p>
+      </div>
+      <div class="recruit-layout">
+        <div class="recruit-board" data-interactive hidden>
+          <h3>Most common U.S. hometown states</h3>
+          <p class="arena-note">One entry per player with a geocoded U.S. hometown in the repository snapshot.</p>
+          <ol id="state-list"></ol>
+        </div>
+        <figure class="recruit-shot">
+          <a href="../../assets/art/illini-dashboard-geo.webp"><img src="../../assets/art/illini-dashboard-geo.webp" alt="Recruiting and Geography dashboard with year filters and a map" loading="lazy" width="1300" height="582"></a>
+          <figcaption>Recruiting and Geography in Streamlit</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="arena-section film-room" aria-labelledby="film-title">
+      <div class="section-lead">
+        <h2 id="film-title">Inside the dashboard</h2>
+        <p>Open a screenshot for a closer look at the full team and player views. Media Showcase in the live dashboard also collects available action photos in a browsable gallery.</p>
+      </div>
+      <div class="film-gallery">
+        <figure><a href="../../assets/art/illini-dashboard-team_overviews.webp"><img src="../../assets/art/illini-dashboard-team_overviews.webp" alt="Team Overviews page in Streamlit" loading="lazy" width="1300" height="572"></a><figcaption>Team Overviews</figcaption></figure>
+        <figure><a href="../../assets/art/illini-dashboard-player_dashboard.webp"><img src="../../assets/art/illini-dashboard-player_dashboard.webp" alt="Player Dashboards page in Streamlit" loading="lazy" width="1300" height="580"></a><figcaption>Player Dashboards</figcaption></figure>
+      </div>
+      <details class="source-notes">
+        <summary>How the data reaches Streamlit</summary>
+        <ol>
+          <li><strong>Collect.</strong> Python scrapers pull season tables, roster indexes, player bios, and program history.</li>
+          <li><strong>Prepare.</strong> The full build creates cleaned season and player tables and derives recruiting locations from hometowns. It stages and validates updates before replacing saved data.</li>
+          <li><strong>Explore.</strong> Streamlit and Plotly use the processed tables for season trends, career views, and the recruiting map.</li>
+        </ol>
+        <p>This page uses five completed seasons and a hometown summary from the dashboard repository snapshot. Older coverage and current-season totals vary by source.</p>
+        <a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard/tree/57ac4bf">View the data and code snapshot ↗</a>
+      </details>
+    </section>
+    <footer class="arena-footer"><a href="../">← All projects</a><a href="https://illini-basketball.streamlit.app">Open the live dashboard ↗</a></footer>
   </main>
 </body>
 </html>
