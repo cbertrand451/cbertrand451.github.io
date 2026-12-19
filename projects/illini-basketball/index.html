@@ -1,15 +1,58 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Illini Basketball Dashboard · Colin Bertrand</title><meta name="description" content="A basketball dashboard for exploring Illinois team and player statistics.">
-<link rel="stylesheet" href="../../assets/site.css?v=20261212-4"><link rel="stylesheet" href="../../assets/project-detail.css?v=20261219-1"></head>
-<body class="project-detail-body"><main class="project-detail" id="main">
-<a class="back-link" href="../">← Back to projects</a>
-<section class="project-build-notice" aria-labelledby="project-build-title">
-<span class="project-build-icon" aria-hidden="true">⚒</span>
-<div><h2 id="project-build-title">Project page under construction</h2>
-<p>This project’s webpage is still being built. Check back soon for the full project experience.</p></div>
-</section>
-<div class="project-detail-layout"><figure><img src="../../assets/art/illini-basketball-card-v03.png" alt="Illini Basketball Dashboard pixel-art project card"><figcaption>Illini Basketball Dashboard</figcaption></figure>
-<article><p class="detail-eyebrow">Project</p><h1>Illini Basketball Dashboard</h1><p class="detail-intro">A basketball dashboard for exploring Illinois team and player statistics.</p><p>Explore team and player views through an interactive basketball-focused interface.</p><a class="detail-repo" href="https://github.com/cbertrand451/Illini-Basketball-Dashboard">Explore the repository →</a></article></div>
-</main></body></html>
-
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the dashboard from a courtside scouting desk. Pick a spot on the floor to see what each view is for.">
+  <title>Illini Basketball Dashboard · Colin Bertrand</title>
+  <link rel="stylesheet" href="../../assets/site.css?v=20261212-4">
+  <link rel="stylesheet" href="../../assets/project-showcases.css?v=1">
+  <script src="../../assets/pixel-transition.js?v=20261214-1"></script>
+  <script src="../../assets/project-showcases.js?v=1" defer></script>
+</head>
+<body class="showcase-body courtside">
+  <main class="showcase" id="main">
+    <a class="showcase-back" href="../">← Back to projects</a>
+    <header class="showcase-heading">
+      <div>
+        <h1>Illini Basketball Dashboard</h1>
+        <p>Explore the dashboard from a courtside scouting desk. Pick a spot on the floor to see what each view is for.</p>
+      </div>
+      <img class="showcase-card" src="../../assets/art/illini-basketball-card-v03.png" alt="" width="84" height="112">
+    </header>
+    <div class="court-desk">
+      <div class="court" role="group" aria-label="Court views">
+        <span class="paint paint-left" aria-hidden="true"></span>
+        <span class="paint paint-right" aria-hidden="true"></span>
+        <button type="button" class="court-team" data-view="team" aria-controls="court-team" aria-pressed="true">Team stats</button>
+        <button type="button" class="court-players" data-view="players" aria-controls="court-players" aria-pressed="false">Player stats</button>
+        <button type="button" class="court-compare" data-view="compare" aria-controls="court-compare" aria-pressed="false">Compare</button>
+      </div>
+      <section class="clipboard" aria-label="Scouting clipboard" aria-live="polite">
+        <article id="court-team">
+          <h2>Team stats</h2>
+          <p>Start with the team view to put individual performances in context. What does the overall Illinois stat line tell you about how the team scores and creates possessions?</p>
+          <p class="scout-prompt">Scouting prompt: Look at scoring alongside assists and turnovers.</p>
+        </article>
+        <article id="court-players">
+          <h2>Player stats</h2>
+          <p>Switch to the player view to see how individuals contribute. A scoring line tells one part of the story. Rebounds and assists help show other roles.</p>
+          <p class="scout-prompt">Scouting prompt: Find two players with different roles.</p>
+        </article>
+        <article id="court-compare">
+          <h2>Compare</h2>
+          <p>Bring two player stat lines together. Start with playing time, then look for differences in how each player contributes.</p>
+          <div class="comparison" aria-label="Illustrative comparison">
+            <span>Example role</span><span>What to check</span>
+            <span>Ball handler</span><span>Assists, turnovers</span>
+            <span>Frontcourt player</span><span>Rebounds, scoring</span>
+          </div>
+        </article>
+      </section>
+    </div>
+    <footer class="showcase-footer">
+      <a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard">Explore the repository ↗</a>
+    </footer>
+  </main>
+</body>
+</html>
