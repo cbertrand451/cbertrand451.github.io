@@ -40,18 +40,10 @@
       anchor.setAttribute('x', x - 2.5);
       anchor.setAttribute('y', y - 2.5);
     });
-    // Complete component sprites converge on their mount positions, then blend
-    // into the intact target illustration as the water rises.
-    const mergeRaw = clamp((progress - .62) / .2);
-    const merge = mergeRaw * mergeRaw * (3 - 2 * mergeRaw);
-    document.getElementById('foil-moving-parts').setAttribute('opacity', 1 - merge);
-    document.getElementById('foil-assembled').setAttribute('opacity', merge);
     const waterProgress = clamp((progress - .22) / .62);
     const waterY = Math.round(790 - 405 * waterProgress);
     water.setAttribute('y', waterY);
-    water.setAttribute('height', 2000);
     water.setAttribute('opacity', waterProgress > 0 ? 1 : 0);
-    document.getElementById('foil-battery').setAttribute('opacity', 1 - clamp((progress - .55) / .2));
     surface.setAttribute('transform', `translate(0 ${waterY})`);
     surface.setAttribute('opacity', waterProgress > 0 ? 1 : 0);
     labels.setAttribute('opacity', 1 - clamp((progress - .16) / .34));
