@@ -3,7 +3,18 @@
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => entry.target.classList.toggle('in-view', entry.isIntersecting));
   }, { threshold: 0.25 });
-  chapters.forEach(chapter => observer.observe(chapter));
+  chapters.forEach(chapter => {
+    observer.observe(chapter);
+    chapter.querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', () => {
+        const art = chapter.querySelector('.scene-art');
+        art.animate(
+          [{ filter: 'brightness(1.25)' }, { filter: 'brightness(1)' }],
+          { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450 }
+        );
+      });
+    });
+  });
 
   const extracted = new Set();
   document.querySelectorAll('[data-field]').forEach(button => {
