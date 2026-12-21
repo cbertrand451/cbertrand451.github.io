@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A courtside tour of the Illini Basketball Dashboard. Explore Illinois seasons, player careers, and recruiting geography.">
+  <meta name="description" content="Follow the story of how basketball source pages become connected datasets and an interactive dashboard.">
   <title>Illini Basketball Dashboard · Colin Bertrand</title>
   <link rel="stylesheet" href="../../assets/site.css?v=20261212-4">
-  <link rel="stylesheet" href="../../assets/illini-showcase.css?v=2">
+  <link rel="stylesheet" href="../../assets/illini-showcase.css?v=3">
   <script src="../../assets/pixel-transition.js?v=20261214-1"></script>
 
-  <script src="../../assets/illini-showcase.js?v=2" defer></script>
+  <script src="../../assets/illini-showcase.js?v=3" defer></script>
 </head>
 <body class="illini-showcase">
   <main class="arena" id="main">
@@ -17,21 +17,43 @@
       <a href="../">← All projects</a>
       <a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard">Source code ↗</a>
     </nav>
-    <header class="arena-hero">
-      <img class="arena-art" src="../../assets/art/illini-newspaper-v01.webp" alt="" fetchpriority="high">
-      <div class="arena-title">
-        <p>Illinois men’s basketball</p>
-        <h1>Basketball<br>Dashboard</h1>
-        <a class="arena-cta" href="https://illini-basketball.streamlit.app">Open the live dashboard ↗</a>
-      </div>
-      <nav class="arena-stations" aria-label="Scout a part of the dashboard">
-        <a href="#process-0">Collect <span>↘</span></a>
-        <a href="#process-2">Build <span>↘</span></a>
-        <a href="#process-5">Explore <span>↘</span></a>
-      </nav>
+    <header class="newspaper-hero">
+      <h1 class="sr-only">Basketball Dashboard</h1>
+      <img src="../../assets/art/illini-newspaper-v01.webp" alt="Pixel art newspaper held in an arena, reading Basketball Dashboard" fetchpriority="high">
+      <a class="hero-scroll" href="#process-0">Follow the story ↓</a>
     </header>
-
-<section class="arena-section"><div class="section-lead"><h2>From source pages to courtside</h2><p>Follow the ball through the build. Select a stage to inspect the code and the files it produces.</p></div><button id="motion-toggle" type="button" aria-pressed="false">Pause court animation</button><div class="pipeline-court" aria-hidden="true"><span class="runner">▟<br>█<br>╱╲</span><span class="dribble">●</span><span class="runner defender">▟<br>█<br>╱╲</span></div><div class="process-stages"><details class="source-notes process-step" open><summary>Collect the source pages</summary><p>Python requests downloads Fighting Illini season tables, roster indexes, player biographies, and history pages. BeautifulSoup extracts their structured content. Roster links are validated before entering the player index.</p><p class="output-file">Output · season_stats.csv</p><a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard/blob/main/scrapers/team_stats_scraper.py">Inspect the source ↗</a></details><details class="source-notes process-step" ><summary>Build the player index</summary><p>Roster indexes connect players to the seasons they played. The build merges season memberships with saved players, rejects ad links, and retains cached entries when a historical roster is missing.</p><p class="output-file">Output · player_list.json</p><a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard/blob/main/scrapers/roster_index_scraper.py">Inspect the source ↗</a></details><details class="source-notes process-step" ><summary>Create the datasets</summary><p>Player bios become profile JSON files. Per-season player statistics become CSV tables. Season summaries, team metadata, and program history tables give the app related records to explore.</p><p class="output-file">Output · player_stats/ · players/ · teams/</p><a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard/blob/main/scrapers/full_data_build.py">Inspect the source ↗</a></details><details class="source-notes process-step" ><summary>Add recruiting geography</summary><p>Hometowns from player metadata are enriched with geocoding. Latitude, longitude, state, and country tags turn the player list into a recruiting geography dataset. Geocoding can be disabled during a build.</p><p class="output-file">Output · recruiting_geography.csv</p><a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard/blob/main/scrapers/geocode_enrichment.py">Inspect the source ↗</a></details><details class="source-notes process-step" ><summary>Validate and publish</summary><p>The full build stages changes in a temporary copy. Validation checks reject empty downloads and shrinking history tables. A recovery snapshot is saved before publication, with rollback for ordinary write failures.</p><p class="output-file">Output · Validated processed datasets</p><a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard/blob/main/scrapers/build_transaction.py">Inspect the source ↗</a></details><details class="source-notes process-step" ><summary>Explore in Streamlit</summary><p>Home, Team Overviews, Player Dashboards, Recruiting and Geography, and Media Showcase load the saved outputs. Pandas prepares the views and Plotly supplies interactive charts.</p><p class="output-file">Output · Streamlit dashboard</p><a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard/blob/main/Home.py">Inspect the source ↗</a></details></div></section><section class="arena-section"><div class="section-lead"><h2>Run the full build</h2><p>The repository orchestrates the pipeline with one command. Each stage prepares the saved datasets that the live dashboard reads.</p></div><pre class="source-notes">python scrapers/full_data_build.py</pre><a class="arena-cta" href="https://github.com/cbertrand451/Illini-Basketball-Dashboard#full-data-build-one-command">Read the build instructions ↗</a></section>
+    <div class="story-intro"><p>Behind the dashboard</p><h2>Every season starts<br>with a collection of stories.</h2><p>Here’s how scattered basketball records become one connected place to explore Illinois men’s basketball.</p></div>
+    <div class="court-stage">
+      <div class="court-play" aria-hidden="true"><div class="athlete"><span class="player-sprite"></span><span class="court-ball"></span></div><div class="athlete second"><span class="player-sprite"></span></div></div>
+      <button id="motion-toggle" type="button" aria-pressed="false">Pause court animation</button>
+    </div>
+    <div class="process-story">
+      <section class="story-chapter" id="process-0">
+        <div class="story-cue" aria-hidden="true"><span class="story-ball"></span></div>
+        <div><h2>Find the game behind the pages</h2><p>The journey begins on the Fighting Illini website. Season tables, roster lists, player biographies, and program history each hold a different part of the story. Python downloads those pages and BeautifulSoup extracts the records hidden in their HTML.</p><p class="story-flow">Source pages → structured records</p></div>
+      </section>
+      <section class="story-chapter" id="process-1">
+        <div class="story-cue" aria-hidden="true"><span class="story-ball"></span></div>
+        <div><h2>Give every player a place in the story</h2><p>The roster becomes the connection between a player and the seasons they played. The pipeline checks biography links, merges season memberships with saved records, and keeps cached entries when an older roster is unavailable.</p><p class="story-flow">Roster entries → connected player index</p></div>
+      </section>
+      <section class="story-chapter" id="process-2">
+        <div class="story-cue" aria-hidden="true"><span class="story-ball"></span></div>
+        <div><h2>Turn separate records into a shared collection</h2><p>Biographies become player profiles. Season statistics become consistent tables. Team summaries and program achievements add context. Pandas helps organize the information so the dashboard can move between teams, seasons, and careers.</p><p class="story-flow">Profiles + season tables + team history</p></div>
+      </section>
+      <section class="story-chapter" id="process-3">
+        <div class="story-cue" aria-hidden="true"><span class="story-ball"></span></div>
+        <div><h2>Put hometowns on the map</h2><p>Recruiting starts with the hometown in a player’s biography. Geocoding adds coordinates and geographic labels, creating a dataset that can show how the program’s recruiting footprint changes across places and eras.</p><p class="story-flow">Hometowns → recruiting geography</p></div>
+      </section>
+      <section class="story-chapter" id="process-4">
+        <div class="story-cue" aria-hidden="true"><span class="story-ball"></span></div>
+        <div><h2>Check the work before it goes live</h2><p>The build prepares updates in a temporary copy. It validates downloads and checks for missing or unexpectedly shrinking tables before replacing saved data. A recovery snapshot and rollback protect the existing collection if publication fails.</p><p class="story-flow">Stage → validate → publish</p></div>
+      </section>
+      <section class="story-chapter" id="process-5">
+        <div class="story-cue" aria-hidden="true"><span class="story-ball"></span></div>
+        <div><h2>Bring the collection courtside</h2><p>Streamlit reads the prepared datasets. Pandas shapes the views and Plotly turns them into interactive charts. Visitors can explore program history, team seasons, player careers, recruiting geography, and the media gallery in the live dashboard.</p><p class="story-flow">Prepared data → interactive dashboard</p></div>
+      </section>
+    </div>
+    <section class="story-finish"><h2>The next play is yours.</h2><p>Explore the finished dashboard, or follow the complete build in the repository.</p><div><a class="arena-cta" href="https://illini-basketball.streamlit.app">Open the live dashboard ↗</a><a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard">Explore the project code ↗</a></div></section>
     <footer class="arena-footer"><a href="../">← All projects</a><a href="https://illini-basketball.streamlit.app">Open the live dashboard ↗</a></footer>
   </main>
 </body>
