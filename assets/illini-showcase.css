@@ -292,3 +292,36 @@
  .chapter-copy { order:0; }
 }
 @media(prefers-reduced-motion:reduce) { .process-visual * { transition:none!important; transform:none!important; opacity:1!important; } }
+.newspaper-hero .hero-scroll { background:none; border:0; box-shadow:none; padding:12px 24px; font-size:25px; line-height:1; color:#c0cbb6; }
+.process-visual { position:relative; border:6px solid #355477; background:#0f223b; min-height:340px; box-shadow:inset 0 0 0 2px #f0b970,7px 7px #040c16; }
+.process-visual button { min-height:44px; padding:9px 10px; font-size:16px; background:#203f61; color:#ffe7c0; border:2px solid #6481a0; box-shadow:3px 3px #081727; }
+.process-visual button:hover { background:#34597b; }
+.process-visual button[aria-pressed="true"] { background:#f49a47; border-color:#ffd39e; color:#10233b; }
+.process-visual p { font-size:17px; line-height:1.45; }
+.process-visual strong { font-size:20px; letter-spacing:.03em; }
+.field-buttons,.season-buttons,.pass-options,.city-buttons,.check-buttons,.view-buttons { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; justify-content:center; }
+.scout-sheet,.playbook,.jersey-profile,.recruiting-board,.referee-board,.arena-scoreboard { width:100%; text-align:center; }
+.scout-sheet { background:#eee0bc; padding:18px 12px; color:#152b45; border-top:12px solid #9c6039; }
+.scout-sheet strong { color:#172f4e; }
+.extracted-record { min-height:85px; border:2px dashed #8b613d; padding:14px 8px; text-align:left; font-size:17px; }
+.pixel-jersey { width:100px; height:110px; margin:0 auto 15px; clip-path:polygon(25% 0,40% 0,40% 15%,60% 15%,60% 0,75% 0,100% 20%,82% 45%,75% 38%,75% 100%,25% 100%,25% 38%,18% 45%,0 20%); background:#ed7d29; color:#102746; font-size:58px; line-height:110px; text-shadow:2px 2px #fff0cf; }
+.career-line { padding:12px; border-top:3px solid #d78943; color:#ffcb8c; min-height:65px; }
+.playbook { padding:8px 0; }
+.pass-court { --lane:0; position:relative; min-height:115px; padding:65px 6px 6px; border:3px solid #f4dcb3; background:repeating-linear-gradient(90deg,#9b6036 0 26px,#ae7241 26px 52px); }
+.pass-ball,.recruit-ball { position:absolute; width:24px; height:24px; border:2px solid #382212; border-radius:50%; background:linear-gradient(90deg,transparent 45%,#442514 45% 55%,transparent 55%),linear-gradient(0deg,transparent 45%,#442514 45% 55%,transparent 55%),#ff9b37; }
+.pass-ball { top:20px; left:calc(12% + var(--lane) * 32%); transition:left .5s; }
+.pass-destination { display:block; background:#112641; padding:6px; }
+.illinois-map { position:relative; width:150px; height:185px; margin:auto; background:#cc823c; clip-path:polygon(24% 0,88% 0,92% 18%,85% 40%,94% 60%,76% 74%,73% 88%,48% 100%,34% 82%,8% 59%,0 40%,18% 25%); }
+.recruit-ball { top:var(--pin-top,53%); left:var(--pin-left,59%); opacity:0; transition:top .5s,left .5s; }
+.located .recruit-ball { opacity:1; }
+.city-result { min-height:50px; color:#ffcc90; }
+.ref-whistle { display:block; color:#f1ddba; font-size:48px; }
+.ref-call { padding:16px 8px; min-height:85px; border:3px solid #e8ba7a; color:#c4e7b8; font-size:21px; }
+.rejected .ref-call { color:#ffc0a2; border-color:#ff996d; }
+.saved-state { color:#bcd0df; }
+.arena-scoreboard { border:4px solid #a87b4a; padding:16px 10px; background:#080f1c; }
+.scoreboard-preview { min-height:160px; padding:10px; background:#152a44; }
+.preview-symbol { display:block; font-size:42px; color:#f3a156; }
+.scoreboard-preview h3 { margin:8px 0; font-size:23px; }
+.scoreboard-preview p { margin:0; }
+@media(prefers-reduced-motion:reduce) { .pass-ball,.recruit-ball { transition:none; } }
