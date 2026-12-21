@@ -6,10 +6,10 @@
   <meta name="description" content="Follow the story of how basketball source pages become connected datasets and an interactive dashboard.">
   <title>Illini Basketball Dashboard · Colin Bertrand</title>
   <link rel="stylesheet" href="../../assets/site.css?v=20261212-4">
-  <link rel="stylesheet" href="../../assets/illini-showcase.css?v=3">
+  <link rel="stylesheet" href="../../assets/illini-showcase.css?v=4">
   <script src="../../assets/pixel-transition.js?v=20261214-1"></script>
 
-  <script src="../../assets/illini-showcase.js?v=3" defer></script>
+  <script src="../../assets/illini-showcase.js?v=4" defer></script>
 </head>
 <body class="illini-showcase">
   <main class="arena" id="main">
@@ -23,35 +23,31 @@
       <a class="hero-scroll" href="#process-0">Follow the story ↓</a>
     </header>
     <div class="story-intro"><p>Behind the dashboard</p><h2>Every season starts<br>with a collection of stories.</h2><p>Here’s how scattered basketball records become one connected place to explore Illinois men’s basketball.</p></div>
-    <div class="court-stage">
-      <div class="court-play" aria-hidden="true"><div class="athlete"><span class="player-sprite"></span><span class="court-ball"></span></div><div class="athlete second"><span class="player-sprite"></span></div></div>
-      <button id="motion-toggle" type="button" aria-pressed="false">Pause court animation</button>
-    </div>
     <div class="process-story">
-      <section class="story-chapter" id="process-0">
-        <div class="story-cue" aria-hidden="true"><span class="story-ball"></span></div>
-        <div><h2>Find the game behind the pages</h2><p>The journey begins on the Fighting Illini website. Season tables, roster lists, player biographies, and program history each hold a different part of the story. Python downloads those pages and BeautifulSoup extracts the records hidden in their HTML.</p><p class="story-flow">Source pages → structured records</p></div>
-      </section>
-      <section class="story-chapter" id="process-1">
-        <div class="story-cue" aria-hidden="true"><span class="story-ball"></span></div>
-        <div><h2>Give every player a place in the story</h2><p>The roster becomes the connection between a player and the seasons they played. The pipeline checks biography links, merges season memberships with saved records, and keeps cached entries when an older roster is unavailable.</p><p class="story-flow">Roster entries → connected player index</p></div>
-      </section>
-      <section class="story-chapter" id="process-2">
-        <div class="story-cue" aria-hidden="true"><span class="story-ball"></span></div>
-        <div><h2>Turn separate records into a shared collection</h2><p>Biographies become player profiles. Season statistics become consistent tables. Team summaries and program achievements add context. Pandas helps organize the information so the dashboard can move between teams, seasons, and careers.</p><p class="story-flow">Profiles + season tables + team history</p></div>
-      </section>
-      <section class="story-chapter" id="process-3">
-        <div class="story-cue" aria-hidden="true"><span class="story-ball"></span></div>
-        <div><h2>Put hometowns on the map</h2><p>Recruiting starts with the hometown in a player’s biography. Geocoding adds coordinates and geographic labels, creating a dataset that can show how the program’s recruiting footprint changes across places and eras.</p><p class="story-flow">Hometowns → recruiting geography</p></div>
-      </section>
-      <section class="story-chapter" id="process-4">
-        <div class="story-cue" aria-hidden="true"><span class="story-ball"></span></div>
-        <div><h2>Check the work before it goes live</h2><p>The build prepares updates in a temporary copy. It validates downloads and checks for missing or unexpectedly shrinking tables before replacing saved data. A recovery snapshot and rollback protect the existing collection if publication fails.</p><p class="story-flow">Stage → validate → publish</p></div>
-      </section>
-      <section class="story-chapter" id="process-5">
-        <div class="story-cue" aria-hidden="true"><span class="story-ball"></span></div>
-        <div><h2>Bring the collection courtside</h2><p>Streamlit reads the prepared datasets. Pandas shapes the views and Plotly turns them into interactive charts. Visitors can explore program history, team seasons, player careers, recruiting geography, and the media gallery in the live dashboard.</p><p class="story-flow">Prepared data → interactive dashboard</p></div>
-      </section>
+      <section class="story-chapter" id="process-0"><figure class="process-visual visual-0" aria-label="From a web page to a record"><div class="web-paper"><span class="window-dots">● ● ●</span><strong>Team roster</strong><span>Name · Season · Hometown</span><i></i><i></i><i></i></div><span class="flow-arrow">→</span><div class="record-stack"><strong>Extract the fields</strong><span>Player name</span><span>Season played</span><span>Hometown</span></div></figure><div class="chapter-copy">
+
+        <div><h2>Find the game behind the pages</h2><p>The scraper reads a web page and pulls out useful fields, such as a player’s name and hometown. This turns page content into records the project can work with.</p></div>
+      </div></section>
+      <section class="story-chapter" id="process-1"><figure class="process-visual visual-1" aria-label="Connect a player across seasons"><div class="relation"><span>Earlier season</span><span>Later season</span><div class="relation-lines">↘ &nbsp; ↙</div><strong>One player profile</strong><small>Season memberships stay connected</small></div></figure><div class="chapter-copy">
+
+        <div><h2>Give every player a place in the story</h2><p>Roster entries from different years are linked to a shared player profile. The same player can now be followed across multiple seasons.</p></div>
+      </div></section>
+      <section class="story-chapter" id="process-2"><figure class="process-visual visual-2" aria-label="Organize records into related datasets"><div class="dataset-branches"><span>Biographies</span><span>Game tables</span><span>Team records</span><b>↓</b><b>↓</b><b>↓</b><strong>Players</strong><strong>Seasons</strong><strong>Teams</strong></div><p class="diagram-caption">Shared player and season references connect the collection.</p></figure><div class="chapter-copy">
+
+        <div><h2>Turn separate records into a shared collection</h2><p>The records are organized into player profiles, season tables, and team summaries. Their connections let the dashboard move from a team to its roster and a player’s career.</p></div>
+      </div></section>
+      <section class="story-chapter" id="process-3"><figure class="process-visual visual-3" aria-label="Turn a hometown into a location"><div class="geo-transform"><span class="hometown">Player hometown</span><span class="flow-arrow">↓</span><div class="pixel-map"><span class="map-pin">●</span><span class="map-label">Location found</span></div><strong>Coordinates + state + country</strong></div></figure><div class="chapter-copy">
+
+        <div><h2>Put hometowns on the map</h2><p>A hometown is translated into a map location. Geographic labels make it possible to explore where players came from.</p></div>
+      </div></section>
+      <section class="story-chapter" id="process-4"><figure class="process-visual visual-4" aria-label="Keep the saved collection safe"><div class="validation-path"><span>New download</span><b>↓</b><strong>Check the records</strong><div class="validation-branches"><span class="pass-path">Pass<br>↓<br>Publish update</span><span class="fail-path">Fail<br>↓<br>Keep saved data</span></div></div><button class="validation-demo" type="button" aria-pressed="false">Try an empty download</button><p class="validation-status" role="status">Valid records can move forward after checks.</p></figure><div class="chapter-copy">
+
+        <div><h2>Check the work before it goes live</h2><p>New downloads are checked before they replace the saved collection. Failed checks keep the existing data available.</p></div>
+      </div></section>
+      <section class="story-chapter" id="process-5"><figure class="process-visual visual-5" aria-label="The datasets become the interface"><div class="dashboard-diagram"><div class="data-shelf"><span>Players</span><span>Seasons</span><span>Places</span></div><span class="flow-arrow">↓</span><div class="app-window"><strong>Basketball Dashboard</strong><div class="app-views"><span>Player careers</span><span>Team seasons</span><span>Recruiting map</span></div></div></div></figure><div class="chapter-copy">
+
+        <div><h2>Bring the collection courtside</h2><p>The prepared collection powers the dashboard’s team, player, and recruiting views. Visitors choose what to explore in the live app.</p></div>
+      </div></section>
     </div>
     <section class="story-finish"><h2>The next play is yours.</h2><p>Explore the finished dashboard, or follow the complete build in the repository.</p><div><a class="arena-cta" href="https://illini-basketball.streamlit.app">Open the live dashboard ↗</a><a href="https://github.com/cbertrand451/Illini-Basketball-Dashboard">Explore the project code ↗</a></div></section>
     <footer class="arena-footer"><a href="../">← All projects</a><a href="https://illini-basketball.streamlit.app">Open the live dashboard ↗</a></footer>
