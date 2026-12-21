@@ -1,105 +1,86 @@
 (() => {
-  const chapters = [...document.querySelectorAll('.story-chapter')];
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => entry.target.classList.toggle('in-view', entry.isIntersecting));
-  }, { threshold: 0.25 });
-  chapters.forEach(chapter => {
-    observer.observe(chapter);
-    chapter.querySelectorAll('button').forEach(button => {
-      button.addEventListener('click', () => {
-        const art = chapter.querySelector('.scene-art');
-        art.animate(
-          [{ filter: 'brightness(1.25)' }, { filter: 'brightness(1)' }],
-          { duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450 }
-        );
-      });
+  const chapters = [...document.querySelectorAll('.play-chapter')];
+  const nodes = [...document.querySelectorAll('.play-node')];
+  const board = document.querySelector('.pipeline-board');
+  const ball = document.querySelector('.data-ball');
+  const positions = [[22,12],[75,27],[22,42],[75,57],[22,72],[75,87]];
+  let scheduled = false;
+  function updatePlay() {
+    scheduled = false;
+    const mobile = matchMedia('(max-width:760px)').matches;
+    const target = mobile ? board.getBoundingClientRect().bottom + (innerHeight - board.offsetHeight) * .35 : innerHeight * .45;
+    const tops = chapters.map(chapter => chapter.getBoundingClientRect().top);
+    let progress = 0;
+    for (let i=0; i<tops.length-1; i++) {
+      if (target >= tops[i]) progress = i + Math.min(1, (target-tops[i])/(tops[i+1]-tops[i]));
+    }
+    const current = Math.round(progress);
+    nodes.forEach((node,index) => {
+      if (index===current) node.setAttribute('aria-current','step');
+      else node.removeAttribute('aria-current');
+      chapters[index].classList.toggle('is-active',index===current);
     });
-  });
-
-  const extracted = new Set();
-  document.querySelectorAll('[data-field]').forEach(button => {
-    button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('click', () => {
-      const field = button.dataset.field;
-      if (extracted.has(field)) extracted.delete(field);
-      else extracted.add(field);
-      button.setAttribute('aria-pressed', String(extracted.has(field)));
-      document.querySelector('.extracted-record').textContent = extracted.size
-        ? 'Roster record → ' + [...extracted].join(' + ')
-        : 'The extracted record will appear here.';
-    });
-  });
-  const linked = new Set();
-  document.querySelectorAll('[data-season]').forEach(button => {
-    button.addEventListener('click', () => {
-      const season = button.dataset.season;
-      if (linked.has(season)) linked.delete(season);
-      else linked.add(season);
-      button.setAttribute('aria-pressed', String(linked.has(season)));
-      document.querySelector('.career-line').textContent = linked.size
-        ? [...linked].join(' ↔ ') + ' → shared player profile'
-        : 'Select a season to link it to the player.';
-    });
-  });
-
-  function selectButton(button, selector) {
-    document.querySelectorAll(selector).forEach(item => {
-      item.setAttribute('aria-pressed', String(item === button));
-    });
+    const first = Math.floor(progress);
+    const last = Math.min(first+1,positions.length-1);
+    const fraction = progress-first;
+    const x = positions[first][0] + (positions[last][0]-positions[first][0])*fraction;
+    const y = positions[first][1] + (positions[last][1]-positions[first][1])*fraction;
+    ball.style.left=x+'%';
+    ball.style.top=y+'%';
+    document.querySelector('.play-position').textContent=nodes[current].innerText.trim();
   }
+  function schedule() {
+    if (!scheduled) { scheduled=true; requestAnimationFrame(updatePlay); }
+  }
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  updatePlay();
 
-  const destinations = {
-    'Player biography': 'Player profiles',
-    'Season table': 'Season datasets',
-    'Team history': 'Team summaries',
-  };
-  document.querySelectorAll('[data-pass]').forEach((button, index) => {
-    button.addEventListener('click', () => {
-      selectButton(button, '[data-pass]');
-      document.querySelector('.pass-court').style.setProperty('--lane', index);
-      document.querySelector('.pass-destination').textContent =
-        button.dataset.pass + ' → ' + destinations[button.dataset.pass];
-    });
+  let collected=false;
+  document.getElementById('collect-record').addEventListener('click',() => {
+    collected=!collected;
+    document.getElementById('collect-output').textContent=collected
+      ? 'Roster entry collected → player name + season played + hometown'
+      : 'No entry collected yet.';
+    document.getElementById('collect-record').textContent=collected?'Reset collection':'Collect a roster entry';
   });
-
-  document.querySelectorAll('[data-city]').forEach(button => {
-    button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('click', () => {
-      selectButton(button, '[data-city]');
-      const chicago = button.dataset.city === 'Chicago';
-      const map = document.querySelector('.illinois-map');
-      map.classList.add('located');
-      map.style.setProperty('--pin-top', chicago ? '20%' : '53%');
-      map.style.setProperty('--pin-left', chicago ? '74%' : '59%');
-      document.querySelector('.city-result').textContent = chicago
-        ? 'Chicago → Illinois, United States · 41.88° N, 87.63° W'
-        : 'Champaign → Illinois, United States · 40.12° N, 88.24° W';
+  document.getElementById('build-table').addEventListener('click',() => {
+    const output=document.getElementById('table-output');
+    output.replaceChildren();
+    const table=document.createElement('table');
+    const caption=document.createElement('caption');
+    caption.textContent='Illustrative table structure';
+    table.append(caption);
+    const head=table.createTHead().insertRow();
+    ['Player','Season','Hometown'].forEach(label => {
+      const cell=document.createElement('th');cell.scope='col';cell.textContent=label;head.append(cell);
     });
+    const row=table.createTBody().insertRow();
+    ['Name from roster','Season membership','Place from biography'].forEach(text => {
+      row.insertCell().textContent=text;
+    });
+    output.append(table);
   });
-
+  document.getElementById('store-records').addEventListener('click',() => {
+    document.getElementById('store-output').textContent='Saved collection → player profiles + season tables + team records';
+  });
   document.querySelectorAll('[data-check]').forEach(button => {
-    button.addEventListener('click', () => {
-      selectButton(button, '[data-check]');
-      const valid = button.dataset.check === 'valid';
-      document.querySelector('.referee-board').classList.toggle('rejected', !valid);
-      document.querySelector('.ref-call').textContent = valid
-        ? 'Checks passed → publish the update'
-        : 'Download rejected → keep saved collection';
+    button.addEventListener('click',() => {
+      document.querySelectorAll('[data-check]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      document.getElementById('check-output').textContent=button.dataset.check==='valid'
+        ? 'Validation passed → new collection published'
+        : 'Empty download rejected → saved collection retained';
     });
   });
-
-  const views = {
-    players: ['I', 'Player careers', 'Player profiles and season records connect a career.'],
-    teams: ['⌂', 'Team seasons', 'Season tables and roster memberships connect a team to its players.'],
-    places: ['⊕', 'Recruiting geography', 'Hometowns and map locations connect players to places.'],
+  const flows={
+    players:'Player records → grouped by player → career view',
+    teams:'Team records → grouped by season → team overview',
+    places:'Hometowns → geographic coordinates → recruiting map',
   };
-  document.querySelectorAll('[data-view]').forEach(button => {
-    button.addEventListener('click', () => {
-      selectButton(button, '[data-view]');
-      const [symbol, title, description] = views[button.dataset.view];
-      document.querySelector('.preview-symbol').textContent = symbol;
-      document.querySelector('.scoreboard-preview h3').textContent = title;
-      document.querySelector('.scoreboard-preview p').textContent = description;
+  document.querySelectorAll('[data-analysis]').forEach(button => {
+    button.addEventListener('click',() => {
+      document.querySelectorAll('[data-analysis]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      document.querySelector('.analysis-flow').textContent=flows[button.dataset.analysis];
     });
   });
 })();
